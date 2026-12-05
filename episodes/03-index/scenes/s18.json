@@ -1,0 +1,152 @@
+{
+ "els": [
+  {
+   "type": "dag",
+   "r": 26,
+   "nodes": [
+    {
+     "id": "a",
+     "x": 360,
+     "y": 250,
+     "label": "3156463",
+     "sub": "v1",
+     "at": 0.3
+    },
+    {
+     "id": "b",
+     "x": 700,
+     "y": 250,
+     "label": "37ed8e2",
+     "sub": "v2",
+     "parents": [
+      "a"
+     ],
+     "at": 0.3,
+     "dim": "Branch, index and working tree"
+    }
+   ],
+   "refs": [
+    {
+     "name": "main",
+     "node": "b",
+     "at": 0.4,
+     "moves": [
+      {
+       "node": "a",
+       "at": "Branch, index and working tree"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "matrix",
+   "x": 880,
+   "y": 160,
+   "label_w": 150,
+   "rh": 96,
+   "size": 28,
+   "at": 0.3,
+   "cols": [
+    {
+     "title": "HEAD",
+     "tone": "commit",
+     "w": 250
+    },
+    {
+     "title": "index",
+     "tone": "tree",
+     "w": 250
+    },
+    {
+     "title": "work",
+     "tone": "blob",
+     "w": 250
+    }
+   ],
+   "rows": [
+    "app.py"
+   ],
+   "cells": [
+    [
+     [
+      {
+       "text": "v2"
+      },
+      {
+       "text": "v1",
+       "tone": "commit",
+       "at": "Branch, index and working tree"
+      }
+     ],
+     [
+      {
+       "text": "v2"
+      },
+      {
+       "text": "v1",
+       "tone": "tree",
+       "at": "Branch, index and working tree"
+      }
+     ],
+     [
+      {
+       "text": "v2"
+      },
+      {
+       "text": "v1",
+       "tone": "blob",
+       "at": "Branch, index and working tree"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 450,
+   "w": 1600,
+   "size": 28,
+   "title": "~/reset-hard",
+   "at": "Branch, index and working tree",
+   "lines": [
+    {
+     "cmd": "git reset --hard HEAD~1",
+     "at": "Branch, index and working tree"
+    },
+    {
+     "cmd": "git log --oneline",
+     "at": "Branch, index and working tree",
+     "delay": 0.9
+    },
+    {
+     "print": "3156463 v1",
+     "at": "Branch, index and working tree",
+     "delay": 1.4
+    },
+    {
+     "cmd": "git status --short",
+     "at": "status is clean"
+    },
+    {
+     "print": "(clean)",
+     "tone": "muted",
+     "at": "status is clean",
+     "delay": 0.4
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 770,
+   "w": 1600,
+   "h": 70,
+   "size": 26,
+   "text": "the commit v2 isn't gone: episode 04",
+   "tone": "ref",
+   "at": "The commit v two itself"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "els": [
+  {
+   "type": "statement",
+   "y": 150,
+   "size": 44,
+   "text": "The rule lives in your config: a *refspec*.",
+   "at": "The rule that maps"
+  },
+  {
+   "type": "hexdump",
+   "x": 160,
+   "y": 300,
+   "bytes": "+ refs/heads/* : refs/remotes/origin/*",
+   "cell": 380,
+   "cell_h": 90,
+   "gap": 20,
+   "size": 30,
+   "at": "Plus refs heads star",
+   "groups": [
+    {
+     "from": 0,
+     "to": 0,
+     "label": "force",
+     "tone": "commit",
+     "at": "The plus means"
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "label": "every branch on the remote",
+     "tone": "ref",
+     "at": "take every branch on"
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "label": "stored here, same name",
+     "tone": "tree",
+     "at": "and store it locally"
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 200,
+   "y": 620,
+   "w": 1500,
+   "size": 28,
+   "title": "~/app",
+   "at": "Plus refs heads star",
+   "lines": [
+    {
+     "cmd": "git config --get remote.origin.fetch",
+     "at": "Plus refs heads star"
+    },
+    {
+     "print": "+refs/heads/*:refs/remotes/origin/*",
+     "tone": "ref",
+     "at": "Read it as"
+    }
+   ]
+  }
+ ]
+}

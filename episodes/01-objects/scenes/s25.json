@@ -1,0 +1,8 @@
+{"els": [
+ {"type": "statement", "y": 160, "size": 56, "text": "The same in *every* repository.", "at": "some are the same"},
+ {"type": "hash", "x": 160, "y": 320, "size": 40, "text": "{{empty_blob}}", "tone": "blob", "short": 7, "label": "THE EMPTY FILE", "at": "The empty file always"},
+ {"type": "hash", "x": 160, "y": 470, "size": 40, "text": "{{empty_tree}}", "tone": "tree", "short": 7, "label": "THE EMPTY TREE", "at": "The empty tree"},
+ {"type": "term", "x": 160, "y": 620, "w": 1600, "size": 26, "title": "any repository", "at": "Git even uses the empty",
+  "lines": [{"cmd": "git diff --stat {{empty_tree_short}} {{c1_short}}", "at": "Git even uses the empty"},
+            {"print": "{{diff_empty_c1}}", "at": "it compares it against"}]}
+]}

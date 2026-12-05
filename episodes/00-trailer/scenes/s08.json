@@ -1,0 +1,7 @@
+{"els": [
+ {"type": "box", "x": 160, "y": 190, "w": 760, "h": 190, "title": "Special · How did we get here?", "sub": "SCCS 1972 → RCS → CVS → SVN → BitKeeper → git, 2005", "tone": "tag", "at": "there is a special"},
+ {"type": "term", "x": 980, "y": 190, "w": 780, "size": 24, "title": "~/hello", "at": "real repositories",
+  "lines": [{"cmd": "ls .git", "at": "real repositories"},
+            {"print": "{{ls_git}}", "at": "real hashes"}]},
+ {"type": "statement", "y": 520, "size": 96, "text": "Let's open the *box*.", "at": "Let's open the box"}
+]}

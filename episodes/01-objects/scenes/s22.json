@@ -1,0 +1,66 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 160,
+   "w": 1600,
+   "size": 25,
+   "title": "~/hello · plumbing only",
+   "at": 0.3,
+   "lines": [
+    {
+     "cmd": "echo 'hello, plumbing' | git hash-object -w --stdin",
+     "at": "hash-object dash w stores"
+    },
+    {
+     "print": "{{hand_blob}}",
+     "tone": "blob",
+     "at": "stores a blob"
+    },
+    {
+     "cmd": "printf '100644 blob {{hand_blob}}\\tnote.txt\\n' | git mktree",
+     "at": "git mktree builds"
+    },
+    {
+     "print": "{{hand_tree}}",
+     "tone": "tree",
+     "at": "naming that blob"
+    },
+    {
+     "cmd": "git commit-tree {{hand_tree_short}} -p {{c2_short}} -m \"Made by hand\"",
+     "at": "git commit-tree wraps"
+    },
+    {
+     "print": "{{hand_commit}}",
+     "tone": "commit",
+     "at": "with our latest commit"
+    },
+    {
+     "cmd": "git update-ref refs/heads/by-hand {{hand_commit_short}}",
+     "at": "Finally update-ref"
+    },
+    {
+     "cmd": "git log --oneline by-hand",
+     "at": "Run git log"
+    },
+    {
+     "print": "{{log_by_hand}}",
+     "at": "and there it is",
+     "hl": [
+      {
+       "at": "made by hand",
+       "tone": "commit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "camera",
+   "at": "Run git log",
+   "zoom": 0.05,
+   "origin": "50% 80%"
+  }
+ ]
+}

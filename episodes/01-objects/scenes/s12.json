@@ -1,0 +1,10 @@
+{"els": [
+ {"type": "object", "x": 560, "y": 190, "w": 800, "kind": "blob", "title": "{{hellopy_short}}", "hash": "{{hellopy_hash}}", "hash_size": 26, "lines": ["print('hello')"], "lang": "python", "size": 34, "at": "A blob stores the contents"},
+ {"type": "chip", "x": 160, "y": 470, "w": 360, "h": 84, "size": 32, "text": "name", "tone": "commit", "strike": true, "at": "Not its name"},
+ {"type": "chip", "x": 560, "y": 470, "w": 360, "h": 84, "size": 32, "text": "folder", "tone": "commit", "strike": true, "at": "not its folder"},
+ {"type": "chip", "x": 960, "y": 470, "w": 360, "h": 84, "size": 32, "text": "permissions", "tone": "commit", "strike": true, "at": "not its permissions"},
+ {"type": "chip", "x": 1360, "y": 470, "w": 400, "h": 84, "size": 32, "text": "modified date", "tone": "commit", "strike": true, "at": "not when it was changed"},
+ {"type": "statement", "y": 620, "size": 64, "text": "Just *bytes*.", "at": "Just bytes", "out": "Not in the blob"},
+ {"type": "statement", "y": 620, "size": 56, "text": "So a rename doesn't touch the blob.", "at": "Not in the blob"},
+ {"type": "camera", "at": "exactly why a rename", "zoom": 0.07}
+]}

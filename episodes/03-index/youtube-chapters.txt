@@ -1,0 +1,20 @@
+0:00 Welcome
+0:23 Three trees
+0:47 Edit a file
+1:08 git add
+1:36 Three different versions
+2:02 Two diffs
+2:24 The index is a file
+2:51 An entry
+3:16 The stat cache
+3:46 Racy git
+4:13 What git status does
+4:36 What git commit does
+5:00 Staging part of a file
+5:26 Unstaging
+5:43 Reset, three ways
+6:11 reset --soft
+6:34 reset --mixed
+6:51 reset --hard
+7:14 The index during a merge
+7:43 Recap

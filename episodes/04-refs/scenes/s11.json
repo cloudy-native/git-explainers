@@ -1,0 +1,82 @@
+{
+ "els": [
+  {
+   "type": "assemble",
+   "n": 7,
+   "x": 1000,
+   "y": 180,
+   "w": 760,
+   "h": 240,
+   "cw": 120,
+   "ch": 50,
+   "tones": [
+    "ref",
+    "tag"
+   ],
+   "pack": "moves them into a single",
+   "pack_x": 1060,
+   "pack_y": 300,
+   "pack_w": 640,
+   "at": "thousands of tiny files"
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 170,
+   "w": 800,
+   "size": 20,
+   "title": ".git/packed-refs",
+   "at": "called packed refs",
+   "lines": [
+    {
+     "cmd": "git pack-refs --all && cat .git/packed-refs",
+     "at": "Git pack refs, which"
+    },
+    {
+     "print": "# pack-refs with: peeled fully-peeled sorted \nbe8ba996751c282d355f705eba8400e8597503e2 refs/heads/feature\n13ecba3c85532275dbf14b3ba87c867ee9ce0126 refs/heads/main\nbe8ba996751c282d355f705eba8400e8597503e2 refs/remotes/origin/feature\n13ecba3c85532275dbf14b3ba87c867ee9ce0126 refs/remotes/origin/main\nba7494f3a729fb604c61885d3bbc38299d4d5454 refs/tags/v0.1\n50e74386ee231b889d03ee97135c51bfefdb930e refs/tags/v1.0\n^13ecba3c85532275dbf14b3ba87c867ee9ce0126",
+     "at": "called packed refs"
+    }
+   ]
+  },
+  {
+   "type": "files",
+   "x": 1000,
+   "y": 520,
+   "w": 760,
+   "size": 28,
+   "rows": [
+    {
+     "name": ".git/refs/heads/",
+     "kind": "dir",
+     "note": "(empty)",
+     "tone": "muted",
+     "at": "The refs heads folder is now"
+    }
+   ]
+  },
+  {
+   "type": "flow",
+   "x": 1000,
+   "y": 640,
+   "w": 760,
+   "h": 110,
+   "gap": 40,
+   "title_size": 24,
+   "sub_size": 20,
+   "items": [
+    {
+     "title": "loose file?",
+     "sub": "refs/heads/main",
+     "tone": "ref",
+     "at": "Git checks for a loose"
+    },
+    {
+     "title": "then packed-refs",
+     "sub": "one line per ref",
+     "tone": "tree",
+     "at": "then the packed file"
+    }
+   ]
+  }
+ ]
+}

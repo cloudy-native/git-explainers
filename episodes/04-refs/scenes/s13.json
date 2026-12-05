@@ -1,0 +1,99 @@
+{
+ "els": [
+  {
+   "type": "statement",
+   "y": 150,
+   "size": 52,
+   "text": "The part that *saves careers*.",
+   "at": "Now the part that saves",
+   "out": "Someone runs reset"
+  },
+  {
+   "type": "dag",
+   "r": 28,
+   "nodes": [
+    {
+     "id": "c1",
+     "x": 360,
+     "y": 330,
+     "label": "ba7494f",
+     "sub": "Start the app",
+     "at": "Here is a fresh repository",
+     "delay": 0.0
+    },
+    {
+     "id": "c2",
+     "x": 690,
+     "y": 330,
+     "label": "863136a",
+     "sub": "Add login",
+     "at": "Here is a fresh repository",
+     "delay": 0.15,
+     "parents": [
+      "c1"
+     ]
+    },
+    {
+     "id": "c3",
+     "x": 1020,
+     "y": 330,
+     "label": "13ecba3",
+     "sub": "Add logout",
+     "at": "Here is a fresh repository",
+     "delay": 0.3,
+     "parents": [
+      "c2"
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "name": "main",
+     "node": "c3",
+     "at": "Here is a fresh repository",
+     "moves": [
+      {
+       "node": "c1",
+       "at": "Someone runs reset"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 520,
+   "w": 1600,
+   "size": 28,
+   "title": "~/oops",
+   "at": "Someone runs reset",
+   "lines": [
+    {
+     "cmd": "git reset --hard HEAD~2",
+     "at": "Someone runs reset"
+    },
+    {
+     "cmd": "git log --oneline",
+     "at": "Git log now shows"
+    },
+    {
+     "print": "ba7494f Start the app",
+     "tone": "commit",
+     "at": "Git log now shows",
+     "delay": 0.5
+    }
+   ]
+  },
+  {
+   "type": "marker",
+   "x": 640,
+   "y": 280,
+   "w": 440,
+   "h": 140,
+   "style": "circle",
+   "tone": "red",
+   "at": "seem to be gone"
+  }
+ ]
+}

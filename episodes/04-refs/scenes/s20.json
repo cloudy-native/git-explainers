@@ -1,0 +1,102 @@
+{
+ "els": [
+  {
+   "type": "branchline",
+   "num": "04",
+   "branch": "ep/04-refs",
+   "commits": [
+    [
+     "a981c74",
+     "A branch is a file"
+    ],
+    [
+     "3ed7b24",
+     "Creating a branch"
+    ],
+    [
+     "0141c7b",
+     "HEAD"
+    ],
+    [
+     "3b4576f",
+     "Switching and committing"
+    ],
+    [
+     "8aabc4a",
+     "Detached HEAD"
+    ],
+    [
+     "0758a66",
+     "Two kinds of tag"
+    ],
+    [
+     "2da24b0",
+     "Remote-tracking refs"
+    ],
+    [
+     "a9a1df5",
+     "Refspecs"
+    ],
+    [
+     "40e3db1",
+     "Every ref at once"
+    ],
+    [
+     "4cb1f93",
+     "packed-refs"
+    ],
+    [
+     "54a13cc",
+     "reftable"
+    ],
+    [
+     "f977fa9",
+     "Oops"
+    ],
+    [
+     "4462d1b",
+     "Unreachable"
+    ],
+    [
+     "2fcc78f",
+     "The reflog"
+    ],
+    [
+     "57197b7",
+     "The rescue"
+    ],
+    [
+     "613cfd2",
+     "A deleted branch"
+    ],
+    [
+     "5e28799",
+     "How long is forever?"
+    ],
+    [
+     "1537c1b",
+     "What the reflog is not"
+    ],
+    [
+     "740feec",
+     "Recap"
+    ]
+   ],
+   "merge_hash": "74c3787",
+   "labels": [
+    0,
+    3,
+    7,
+    11,
+    15,
+    18
+   ],
+   "mode": "end",
+   "at": 0.3,
+   "fill_at": "So, refs are just names",
+   "fill_every": 0.55,
+   "merge_at": "Next time, episode five",
+   "next_at": "how git actually calculates"
+  }
+ ]
+}

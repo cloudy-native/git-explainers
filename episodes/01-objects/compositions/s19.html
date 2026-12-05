@@ -1,0 +1,362 @@
+<template>
+<style>
+/* How Git Works: the "Plumbing" look.
+   Light and airy but low-glare: dim paper (never white), soft ink (never black), muted accents, no bright flashes.
+   Every git object type owns one colour: blob amber, tree teal, commit vermilion, tag violet, ref blue.
+   Inter for words, JetBrains Mono for hashes/paths/terminal, Playfair Display italic for the emphasised word.
+   Inlined into every scene by tools/build.py; rules on root.L or root.V (with the hash) apply to one format only. */
+#root {
+  --ground: #e5dfd2;
+  --paper: #ece6da;
+  --panel: #f1ece2;
+  --line: #d3cab8;
+  --ink: #2e323c;
+  --ink2: #4a4e58;
+  --muted: #625b4f;
+  --blob: #8a5a08;
+  --tree: #11655f;
+  --commit: #a83a22;
+  --tag: #6a52b0;
+  --ref: #2a5e88;
+  --sans: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --serif: "Playfair Display", serif;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+#root * {
+  box-sizing: border-box;
+}
+.abs {
+  position: absolute;
+}
+em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--commit);
+  letter-spacing: 0;
+}
+
+/* running header: a small branch glyph + series name; episode pill + scene title */
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 600 22px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tag b {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 19px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 19px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mark i {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+  margin-right: 6px;
+  background:
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 0 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 12px 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--tree) 4px, transparent 4.6px) 24px 0 / 10px 10px no-repeat;
+}
+#root .tag { left: 96px; top: 52px; }
+#root .mark { right: 96px; top: 62px; }
+/* labels, chips, panels, notes */
+.lbl {
+  position: absolute;
+  font: 600 22px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.panel {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(60, 50, 30, 0.08);
+}
+.note {
+  position: absolute;
+  font: 400 30px/1.35 var(--sans);
+  color: var(--ink);
+}
+
+/* git objects: a card with a coloured type tab */
+.obj {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #f3eee5;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(60, 50, 30, 0.09);
+}
+.objtype {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  font: 700 18px/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: #f3eee5;
+}
+.ficon {
+  display: inline-block;
+  height: 22px;
+  border: 2px solid;
+}
+.fguide {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  background: var(--line);
+}
+.term { background: #f4efe6; }
+.dagdot {
+  position: absolute;
+  border-radius: 50%;
+  border: 5px solid;
+}
+.refpill {
+  height: 44px;
+  border: 2px solid;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 22px/1 var(--mono);
+}
+.refstem {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+}
+
+/* bar chart rows */
+.bar-track {
+  position: absolute;
+  border-radius: 10px;
+  background: rgba(125, 118, 104, 0.12);
+}
+.bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px;
+  transform-origin: left center;
+}
+
+/* subtitles (drafts only until narration): soft paper pill, ink text */
+.sub {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0;
+}
+.sub span {
+  padding: 8px 20px;
+  border-radius: 10px;
+  background: rgba(241, 236, 226, 0.92);
+  box-shadow: 0 6px 18px rgba(60, 50, 30, 0.1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#root .sub {
+  left: 192px;
+  width: 1536px;
+  top: 880px;
+  height: 92px;
+  font: 500 34px/1.45 var(--sans);
+}
+/* ambient: a warm wash blooms behind each scene and breathes a little */
+.lvglow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(201, 138, 30, 0.09), rgba(201, 138, 30, 0) 62%); opacity: 0; pointer-events: none; }
+
+/* camera rig (build.py): three nested full-frame wrappers so entry/exit, drift and punch-ins never fight */
+.cam { position: absolute; inset: 0; }
+.yt-cm-defocus { position: absolute; inset: 0; pointer-events: none; opacity: 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%); }
+
+.d{opacity:0}
+</style>
+<div id="root" data-composition-id="s19" data-start="0" data-duration="28.13" data-width="1920" data-height="1080">
+<div class="mark" data-layout-ignore><i></i>How Git Works</div>
+<div class="tag"><b>Ep 01</b>The chain of hashes</div>
+<div class="lvglow" id="s19-glow" style="left:260px;top:-160px;width:1400px;height:1400px"></div>
+<div class="cam" id="s19-cam"><div class="cam" id="s19-drift"><div class="cam" id="s19-punch">
+<div id="s19-e1" class="abs" data-layout-ignore style="left:80px;top:600px;white-space:nowrap;font:700 360px/1 var(--sans);letter-spacing:-0.04em;color:rgba(46,50,60,0.032);opacity:0">merkle</div>
+<div id="s19-e2" class="obj d" style="left:160px;top:170px;width:470px;height:170px;border-color:#a83a22"><div class="abs" style="left:0;top:0;width:470px;height:58px;background:rgba(196,73,46,0.11);border-bottom:2px solid #a83a22"></div><div class="abs objtype" style="left:20px;top:13px;background:#a83a22">COMMIT</div><div class="abs" style="left:160px;top:0;height:58px;display:flex;align-items:center;font:600 26px/1 var(--mono);color:#2e323c;white-space:nowrap">dfd261b</div><div id="s19-e2-l0" class="abs" style="left:22px;top:72px;width:426px;white-space:pre;overflow:hidden;font:400 26px/38px var(--mono);color:#2e323c">tree   2105dc7</div><div id="s19-e2-l1" class="abs" style="left:22px;top:110px;width:426px;white-space:pre;overflow:hidden;font:400 26px/38px var(--mono);color:#2e323c">parent 2ea39e1</div></div>
+<div id="s19-e3" class="obj d" style="left:160px;top:470px;width:470px;height:170px;border-color:#a83a22"><div class="abs" style="left:0;top:0;width:470px;height:58px;background:rgba(196,73,46,0.11);border-bottom:2px solid #a83a22"></div><div class="abs objtype" style="left:20px;top:13px;background:#a83a22">COMMIT</div><div class="abs" style="left:160px;top:0;height:58px;display:flex;align-items:center;font:600 26px/1 var(--mono);color:#2e323c;white-space:nowrap">2ea39e1</div><div id="s19-e3-l0" class="abs" style="left:22px;top:72px;width:426px;white-space:pre;overflow:hidden;font:400 26px/38px var(--mono);color:#2e323c">tree   f01e909</div><div id="s19-e3-l1" class="abs" style="left:22px;top:110px;width:426px;white-space:pre;overflow:hidden;font:400 26px/38px var(--mono);color:#2e323c">(root)</div></div>
+<div id="s19-e4" class="abs d" style="left:0;top:0;width:1920px;height:1080px"><svg width="1920" height="1080" viewBox="0 0 1920 1080"><path id="s19-e4-p" d="M395 330 L395 460 M387.2 443.8 L395 460 L402.8 443.8" stroke="#a83a22" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="190" stroke-dashoffset="190"/></svg><div class="lbl" style="left:235px;top:355px;width:320px;text-align:center;font-size:22px;color:#a83a22">parent</div></div>
+<div id="s19-e5" class="obj d" style="left:760px;top:170px;width:470px;height:170px;border-color:#11655f"><div class="abs" style="left:0;top:0;width:470px;height:58px;background:rgba(31,127,121,0.11);border-bottom:2px solid #11655f"></div><div class="abs objtype" style="left:20px;top:13px;background:#11655f">TREE</div><div class="abs" style="left:130px;top:0;height:58px;display:flex;align-items:center;font:600 26px/1 var(--mono);color:#2e323c;white-space:nowrap">2105dc7</div><div id="s19-e5-l0" class="abs" style="left:22px;top:72px;width:426px;white-space:pre;overflow:hidden;font:400 26px/38px var(--mono);color:#2e323c">README.md</div><div id="s19-e5-l1" class="abs" style="left:22px;top:110px;width:426px;white-space:pre;overflow:hidden;font:400 26px/38px var(--mono);color:#2e323c">greet.py</div></div>
+<div id="s19-e6" class="abs d" style="left:0;top:0;width:1920px;height:1080px"><svg width="1920" height="1080" viewBox="0 0 1920 1080"><path id="s19-e6-p" d="M640 240 L750 240 M733.8 247.8 L750 240 L733.8 232.2" stroke="#11655f" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="170" stroke-dashoffset="170"/></svg></div>
+<div id="s19-e7" class="obj d" style="left:1320px;top:140px;width:440px;height:129px;border-color:#8a5a08"><div class="abs" style="left:0;top:0;width:440px;height:58px;background:rgba(201,138,30,0.13);border-bottom:2px solid #8a5a08"></div><div class="abs objtype" style="left:20px;top:13px;background:#8a5a08">BLOB</div><div class="abs" style="left:130px;top:0;height:58px;display:flex;align-items:center;font:600 26px/1 var(--mono);color:#2e323c;white-space:nowrap">c4fd6dc</div><div id="s19-e7-l0" class="abs" style="left:22px;top:72px;width:396px;white-space:pre;overflow:hidden;font:400 24px/35px var(--mono);color:#2e323c">README.md</div></div>
+<div id="s19-e8" class="obj d" style="left:1320px;top:330px;width:440px;height:129px;border-color:#8a5a08"><div class="abs" style="left:0;top:0;width:440px;height:58px;background:rgba(201,138,30,0.13);border-bottom:2px solid #8a5a08"></div><div class="abs objtype" style="left:20px;top:13px;background:#8a5a08">BLOB</div><div class="abs" style="left:130px;top:0;height:58px;display:flex;align-items:center;font:600 26px/1 var(--mono);color:#2e323c;white-space:nowrap">b376c99</div><div id="s19-e8-l0" class="abs" style="left:22px;top:72px;width:396px;white-space:pre;overflow:hidden;font:400 24px/35px var(--mono);color:#2e323c">greet.py</div></div>
+<div id="s19-e9" class="abs d" style="left:0;top:0;width:1920px;height:1080px"><svg width="1920" height="1080" viewBox="0 0 1920 1080"><path id="s19-e9-p" d="M1240 260 L1310 200 M1302.8 216.5 L1310 200 L1292.6 204.6" stroke="#8a5a08" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="152" stroke-dashoffset="152"/></svg></div>
+<div id="s19-e10" class="abs d" style="left:0;top:0;width:1920px;height:1080px"><svg width="1920" height="1080" viewBox="0 0 1920 1080"><path id="s19-e10-p" d="M1240 290 L1310 380 M1293.9 372.0 L1310 380 L1306.2 362.4" stroke="#8a5a08" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="174" stroke-dashoffset="174"/></svg></div>
+<div id="s19-e11" class="chip d " style="left:760px;top:560px;width:1000px;height:84px;font:600 30px/1.15 var(--mono);border-color:#6a52b0;background:rgba(106,82,176,0.11);color:#6a52b0;"><span>a <em>Merkle</em> graph</span></div>
+<div id="s19-e12" class="note d" style="left:760px;top:690px;width:1000px;text-align:left;font:700 40px/1.15 var(--sans);letter-spacing:-0.02em;color:#2e323c"><span class="w" style="display:inline-block">One</span> <span class="w" style="display:inline-block">byte</span> <span class="w" style="display:inline-block">changes</span> <span class="w" style="display:inline-block">→</span> <span class="w" style="display:inline-block"><em>every hash after it</em></span> <span class="w" style="display:inline-block">changes.</span></div>
+</div></div></div><div class="yt-cm-defocus" id="s19-defocus"></div>
+<div class="sub" id="s19-sub0"><span>Put it together.</span></div>
+<div class="sub" id="s19-sub1"><span>A commit&#x27;s hash covers its tree&#x27;s hash,</span></div>
+<div class="sub" id="s19-sub2"><span>which covers every blob and subtree,</span></div>
+<div class="sub" id="s19-sub3"><span>and also its parent&#x27;s hash,</span></div>
+<div class="sub" id="s19-sub4"><span>which covers the parent&#x27;s tree and its parent,</span></div>
+<div class="sub" id="s19-sub5"><span>all the way back to the root.</span></div>
+<div class="sub" id="s19-sub6"><span>This structure is called a Merkle tree,</span></div>
+<div class="sub" id="s19-sub7"><span>or here a Merkle graph.</span></div>
+<div class="sub" id="s19-sub8"><span>The consequence is powerful:</span></div>
+<div class="sub" id="s19-sub9"><span>if one byte anywhere in history changes,</span></div>
+<div class="sub" id="s19-sub10"><span>every hash after it changes.</span></div>
+<div class="sub" id="s19-sub11"><span>A commit hash is a fingerprint of the entire history behind it.</span></div>
+</div>
+<script>
+
+const WORDS = ["Put", "it", "together.", "A", "commit's", "hash", "covers", "its", "tree's", "hash,", "which", "covers", "every", "blob", "and", "subtree,", "and", "also", "its", "parent's", "hash,", "which", "covers", "the", "parent's", "tree", "and", "its", "parent,", "all", "the", "way", "back", "to", "the", "root.", "This", "structure", "is", "called", "a", "Merkle", "tree,", "or", "here", "a", "Merkle", "graph.", "The", "consequence", "is", "powerful:", "if", "one", "byte", "anywhere", "in", "history", "changes,", "every", "hash", "after", "it", "changes.", "A", "commit", "hash", "is", "a", "fingerprint", "of", "the", "entire", "history", "behind", "it."];
+const WPS = 2.6;
+const WT = [0.4, 0.44, 0.55, 1.44, 1.49, 2.14, 2.51, 3.06, 3.36, 3.93, 4.54, 4.65, 4.96, 5.38, 5.6, 5.8, 6.76, 7.0, 7.21, 7.41, 8.18, 8.33, 8.72, 9.16, 9.31, 9.86, 10.07, 10.29, 10.49, 11.09, 11.1, 11.2, 11.36, 11.52, 11.7, 11.84, 12.08, 12.68, 13.15, 13.31, 13.81, 14.1, 14.39, 14.87, 15.08, 15.37, 15.45, 15.94, 16.78, 16.89, 17.44, 17.68, 18.52, 18.61, 18.81, 19.08, 19.56, 19.95, 20.24, 20.92, 21.19, 21.62, 21.8, 21.92, 22.73, 22.86, 23.72, 24.32, 24.48, 24.98, 25.16, 25.25, 25.45, 25.86, 26.59, 26.75]; // real word start times from the narration, or null (then estimated from WPS)
+const LEAD = 0.4;
+const NORM = WORDS.map((w) => w.toLowerCase().replace(/[^a-z0-9']+/g, ""));
+function at(phrase, nth) {
+  const q = phrase.toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z0-9']+/g, "")).filter(Boolean);
+  let hit = 0;
+  for (let i = 0; i + q.length <= NORM.length; i++) {
+    let ok = true;
+    for (let j = 0; j < q.length; j++) if (NORM[i + j] !== q[j]) { ok = false; break; }
+    if (ok) { if (hit === (nth || 0)) return WT ? WT[i] : LEAD + i / WPS; hit++; }
+  }
+  throw new Error("cue not found in narration: " + phrase);
+}
+const tl = gsap.timeline({ paused: true });
+function show(sel, t, o) {
+  o = o || {};
+  return tl.fromTo(sel, { opacity: 0, y: o.y === undefined ? 18 : o.y, x: o.x || 0 },
+    { opacity: 1, y: 0, x: 0, duration: o.d || 0.5, ease: "power3.out" }, t);
+}
+function hide(sel, t, d) {
+  return tl.to(sel, { opacity: 0, duration: d || 0.4, ease: "power2.in" }, t);
+}
+// yt-camera-move (HyperFrames registry): punch-in / camera move on a wrapper, reset, and an edge-defocus pulse
+function ytCameraMove(tl, target, at, opts) {
+  opts = opts || {};
+  var dur = opts.dur === undefined ? 1.2 : opts.dur;
+  gsap.set(target, { transformPerspective: 1200, transformOrigin: opts.origin || "50% 50%" });
+  tl.to(target, { scale: 1 + (opts.zoom === undefined ? 0.11 : opts.zoom), x: opts.slideX || 0, y: opts.slideY || 0,
+    rotationX: opts.tilt || 0, rotationY: opts.pan || 0, rotation: opts.roll || 0, duration: dur, ease: opts.ease || "power2.inOut" }, at);
+}
+function ytCameraReset(tl, target, at, opts) {
+  opts = opts || {};
+  tl.to(target, { scale: 1, x: 0, y: 0, rotationX: 0, rotationY: 0, rotation: 0, duration: opts.dur === undefined ? 1.2 : opts.dur,
+    ease: opts.ease || "power2.inOut" }, at);
+}
+function ytDefocusPulse(tl, target, at, dur) {
+  dur = dur === undefined ? 1.2 : dur;
+  tl.to(target, { opacity: 1, duration: dur * 0.45, ease: "power2.out" }, at);
+  tl.to(target, { opacity: 0, duration: dur * 0.55, ease: "power2.in" }, at + dur * 0.45);
+}
+
+function decodeText(sel, finalText, t, dur) {
+  const el = document.querySelector(sel); const G = "0123456789abcdef"; const n = finalText.length; const p = { v: 0 };
+  tl.fromTo(p, { v: 0 }, { v: 1, duration: dur, ease: "none", onUpdate: () => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const f = 0.25 + 0.75 * i / Math.max(1, n - 1); const ch = finalText[i];
+      s += (p.v >= f || ch === " ") ? ch : G[(i * 7 + Math.floor(p.v * 48) + ch.charCodeAt(0)) % 16];
+    }
+    el.textContent = s; } }, t);
+}
+
+const DUR = 28.13;
+tl.fromTo("#s19-glow", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 1.6, ease: "sine.out" }, 0);
+tl.to("#s19-glow", { scale: 1.06, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 9 }, 1.6);
+tl.fromTo("#s19-cam", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0);
+tl.fromTo("#s19-drift", { scale: 1, x: 0 }, { scale: 1.035, x: -18, duration: DUR, ease: "sine.inOut" }, 0);
+tl.to("#s19-cam", { opacity: 0, scale: 1.2, filter: "blur(12px)", duration: 0.45, ease: "power2.in" }, DUR - 0.45);
+
+tl.fromTo("#s19-e1", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 1.2, ease: "power2.out" }, 0.2);
+tl.to("#s19-e1", { x: -160, duration: DUR, ease: "none" }, 0.2);
+tl.fromTo("#s19-e2", { opacity: 0, x: 220 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, at("A commit's hash covers", 0));
+tl.fromTo("#s19-e2 [id^=s19-e2-l]", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out", stagger: 0.07 }, (at("A commit's hash covers", 0)) + 0.35);
+tl.fromTo("#s19-e3", { opacity: 0, x: 220 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, at("also its parent's hash", 0));
+tl.fromTo("#s19-e3 [id^=s19-e3-l]", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out", stagger: 0.07 }, (at("also its parent's hash", 0)) + 0.35);
+tl.fromTo("#s19-e4", { opacity: 0 }, { opacity: 1, duration: 0.2 }, at("also its parent's hash", 0));
+tl.fromTo("#s19-e4-p", { strokeDashoffset: 190 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, at("also its parent's hash", 0));
+tl.fromTo("#s19-e5", { opacity: 0, x: 220 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, at("covers its tree's hash", 0));
+tl.fromTo("#s19-e5 [id^=s19-e5-l]", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out", stagger: 0.07 }, (at("covers its tree's hash", 0)) + 0.35);
+tl.fromTo("#s19-e6", { opacity: 0 }, { opacity: 1, duration: 0.2 }, at("covers its tree's hash", 0));
+tl.fromTo("#s19-e6-p", { strokeDashoffset: 170 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, at("covers its tree's hash", 0));
+tl.fromTo("#s19-e7", { opacity: 0, x: 220 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, at("which covers every blob", 0));
+tl.fromTo("#s19-e7 [id^=s19-e7-l]", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out", stagger: 0.07 }, (at("which covers every blob", 0)) + 0.35);
+tl.fromTo("#s19-e8", { opacity: 0, x: 220 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, at("which covers every blob", 0) + 0.15);
+tl.fromTo("#s19-e8 [id^=s19-e8-l]", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out", stagger: 0.07 }, (at("which covers every blob", 0) + 0.15) + 0.35);
+tl.fromTo("#s19-e9", { opacity: 0 }, { opacity: 1, duration: 0.2 }, at("which covers every blob", 0));
+tl.fromTo("#s19-e9-p", { strokeDashoffset: 152 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, at("which covers every blob", 0));
+tl.fromTo("#s19-e10", { opacity: 0 }, { opacity: 1, duration: 0.2 }, at("which covers every blob", 0));
+tl.fromTo("#s19-e10-p", { strokeDashoffset: 174 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, at("which covers every blob", 0));
+tl.fromTo("#s19-e11", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("This structure is called", 0));
+tl.set("#s19-e12", { opacity: 1 }, at("if one byte anywhere", 0));
+tl.fromTo("#s19-e12 .w", { opacity: 0, x: 70, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out", stagger: 0.07 }, at("if one byte anywhere", 0));
+ytCameraMove(tl, "#s19-punch", at("A commit hash is a fingerprint", 0), {"zoom": 0.06});
+ytDefocusPulse(tl, "#s19-defocus", at("A commit hash is a fingerprint", 0), 1.2);
+
+tl.fromTo("#s19-sub0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 0.400);tl.to("#s19-sub0", { opacity: 0, duration: 0.12, ease: "none" }, 0.990);
+tl.fromTo("#s19-sub1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 1.440);tl.to("#s19-sub1", { opacity: 0, duration: 0.12, ease: "none" }, 4.290);
+tl.fromTo("#s19-sub2", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 4.540);tl.to("#s19-sub2", { opacity: 0, duration: 0.12, ease: "none" }, 6.550);
+tl.fromTo("#s19-sub3", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 6.760);tl.to("#s19-sub3", { opacity: 0, duration: 0.12, ease: "none" }, 8.070);
+tl.fromTo("#s19-sub4", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 8.330);tl.to("#s19-sub4", { opacity: 0, duration: 0.12, ease: "none" }, 10.810);
+tl.fromTo("#s19-sub5", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 11.090);tl.to("#s19-sub5", { opacity: 0, duration: 0.12, ease: "none" }, 11.910);
+tl.fromTo("#s19-sub6", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 12.080);tl.to("#s19-sub6", { opacity: 0, duration: 0.12, ease: "none" }, 14.700);
+tl.fromTo("#s19-sub7", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 14.870);tl.to("#s19-sub7", { opacity: 0, duration: 0.12, ease: "none" }, 16.330);
+tl.fromTo("#s19-sub8", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 16.780);tl.to("#s19-sub8", { opacity: 0, duration: 0.12, ease: "none" }, 18.310);
+tl.fromTo("#s19-sub9", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 18.520);tl.to("#s19-sub9", { opacity: 0, duration: 0.12, ease: "none" }, 20.600);
+tl.fromTo("#s19-sub10", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 20.920);tl.to("#s19-sub10", { opacity: 0, duration: 0.12, ease: "none" }, 22.550);
+tl.fromTo("#s19-sub11", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 22.730);tl.to("#s19-sub11", { opacity: 0, duration: 0.12, ease: "none" }, 26.750);
+tl.set({}, {}, DUR);
+window.__timelines["s19"] = tl;
+</script>
+</template>

@@ -1,0 +1,14 @@
+{"els": [
+ {"type": "statement", "y": 150, "size": 56, "text": "Built layer by *layer*.", "at": "Over this series"},
+ {"type": "dag", "r": 24, "nodes": [
+   {"id": "e1", "x": 230, "y": 420, "label": "01", "sub": "Objects & hashing", "tone": "blob", "at": "Objects and hashing"},
+   {"id": "e2", "x": 420, "y": 420, "label": "02", "sub": "Packfiles", "tone": "blob", "parents": ["e1"], "at": "Packfiles"},
+   {"id": "e3", "x": 610, "y": 420, "label": "03", "sub": "The index", "tone": "tree", "parents": ["e2"], "at": "The index"},
+   {"id": "e4", "x": 800, "y": 420, "label": "04", "sub": "Refs & reflog", "tone": "ref", "parents": ["e3"], "at": "Refs and the reflog"},
+   {"id": "e5", "x": 990, "y": 420, "label": "05", "sub": "Diff algorithms", "tone": "tree", "parents": ["e4"], "at": "How diffs are actually"},
+   {"id": "e6", "x": 1180, "y": 420, "label": "06", "sub": "Merge", "tone": "commit", "parents": ["e5"], "at": "Merge, and rebase"},
+   {"id": "e7", "x": 1370, "y": 420, "label": "07", "sub": "Rebase", "tone": "commit", "parents": ["e6"], "at": "rebase, and what"},
+   {"id": "e8", "x": 1560, "y": 420, "label": "08", "sub": "Worktrees & stash", "tone": "tag", "parents": ["e7"], "at": "Worktrees and stash"},
+   {"id": "e9", "x": 1690, "y": 640, "label": "09", "sub": "The wire", "tone": "ref", "parents": ["e8"], "at": "over the wire"}]},
+ {"type": "camera", "at": "what really separates them", "zoom": 0.07, "slideX": -60}
+]}

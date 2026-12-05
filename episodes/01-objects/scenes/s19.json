@@ -1,0 +1,15 @@
+{"els": [
+ {"type": "bgword", "text": "merkle", "y": 600},
+ {"type": "object", "x": 160, "y": 170, "w": 470, "kind": "commit", "title": "{{c2_short}}", "lines": ["tree   {{t2_short}}", "parent {{c1_short}}"], "size": 26, "at": "A commit's hash covers"},
+ {"type": "object", "x": 160, "y": 470, "w": 470, "kind": "commit", "title": "{{c1_short}}", "lines": ["tree   {{t1_short}}", "(root)"], "size": 26, "at": "also its parent's hash"},
+ {"type": "arrow", "x1": 395, "y1": 330, "x2": 395, "y2": 460, "tone": "commit", "label": "parent", "at": "also its parent's hash"},
+ {"type": "object", "x": 760, "y": 170, "w": 470, "kind": "tree", "title": "{{t2_short}}", "lines": ["README.md", "greet.py"], "size": 26, "at": "covers its tree's hash"},
+ {"type": "arrow", "x1": 640, "y1": 240, "x2": 750, "y2": 240, "tone": "tree", "at": "covers its tree's hash"},
+ {"type": "object", "x": 1320, "y": 140, "w": 440, "kind": "blob", "title": "{{readme2_short}}", "lines": ["README.md"], "size": 24, "at": "which covers every blob"},
+ {"type": "object", "x": 1320, "y": 330, "w": 440, "kind": "blob", "title": "{{greet_short}}", "lines": ["greet.py"], "size": 24, "at": "which covers every blob", "delay": 0.15},
+ {"type": "arrow", "x1": 1240, "y1": 260, "x2": 1310, "y2": 200, "tone": "blob", "at": "which covers every blob"},
+ {"type": "arrow", "x1": 1240, "y1": 290, "x2": 1310, "y2": 380, "tone": "blob", "at": "which covers every blob"},
+ {"type": "chip", "x": 760, "y": 560, "w": 1000, "h": 84, "size": 30, "text": "a *Merkle* graph", "tone": "tag", "at": "This structure is called"},
+ {"type": "statement", "x": 760, "y": 690, "w": 1000, "align": "left", "size": 40, "text": "One byte changes → *every hash after it* changes.", "at": "if one byte anywhere"},
+ {"type": "camera", "at": "A commit hash is a fingerprint", "zoom": 0.06}
+]}

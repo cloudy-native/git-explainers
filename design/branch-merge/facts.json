@@ -1,0 +1,384 @@
+{
+ "init_out": "Initialized empty Git repository in ~/series-graph/.git/",
+ "init_head": "ref: refs/heads/main",
+ "init_log": "fatal: your current branch 'main' does not have any commits yet",
+ "init_heads": [],
+ "main0_hash": "10be9e6",
+ "main0_msg": "How Git Works: the series begins",
+ "main0_log": "10be9e6 (HEAD -> main) How Git Works: the series begins",
+ "main1": "1b6e994",
+ "c1": [
+  [
+   "3000cf6",
+   "Fingerprints for data"
+  ],
+  [
+   "4654c34",
+   "SHA-1 and forty characters"
+  ],
+  [
+   "a247104",
+   "Collisions"
+  ],
+  [
+   "eb86924",
+   "Ask git for a hash"
+  ],
+  [
+   "7b30dd6",
+   "The header"
+  ],
+  [
+   "f4c6ef9",
+   "Content addressing"
+  ],
+  [
+   "110b117",
+   "Writing an object"
+  ],
+  [
+   "83d5b35",
+   "Why two characters?"
+  ],
+  [
+   "dc831fe",
+   "Inside the file"
+  ],
+  [
+   "d63c4bf",
+   "Reading objects back"
+  ],
+  [
+   "3d23299",
+   "How short can a hash get?"
+  ],
+  [
+   "c15b765",
+   "A blob has no name"
+  ],
+  [
+   "7a9524a",
+   "Trees"
+  ],
+  [
+   "612c28a",
+   "Trees all the way down"
+  ],
+  [
+   "bfc215b",
+   "Raw tree bytes"
+  ],
+  [
+   "8190d61",
+   "Commits"
+  ],
+  [
+   "4243799",
+   "Author and committer"
+  ],
+  [
+   "abbf717",
+   "Parents make history"
+  ],
+  [
+   "6de6fd0",
+   "The chain of hashes"
+  ],
+  [
+   "c84c57f",
+   "The rename, explained"
+  ],
+  [
+   "e2be696",
+   "Counting objects"
+  ],
+  [
+   "352676d",
+   "A commit by hand"
+  ],
+  [
+   "45f5d39",
+   "Porcelain and plumbing"
+  ],
+  [
+   "a362f84",
+   "Annotated tags"
+  ],
+  [
+   "eaca423",
+   "Famous hashes"
+  ],
+  [
+   "ae50150",
+   "Beyond SHA-1"
+  ],
+  [
+   "943d17b",
+   "Recap"
+  ]
+ ],
+ "main2": "740bbac",
+ "c2": [
+  [
+   "ae550ca",
+   "Forty versions of one file"
+  ],
+  [
+   "1562d20",
+   "The loose-object bill"
+  ],
+  [
+   "fec6d2d",
+   "Enter git gc"
+  ],
+  [
+   "e81e1cd",
+   "The numbers"
+  ],
+  [
+   "ea1eddd",
+   "Inside the pack folder"
+  ],
+  [
+   "1128723",
+   "The pack header"
+  ],
+  [
+   "36285e8",
+   "Deltas"
+  ],
+  [
+   "430ef3f",
+   "Forty-four bytes"
+  ],
+  [
+   "3e9b8e6",
+   "Backwards on purpose"
+  ],
+  [
+   "8cdb9c1",
+   "Delta chains"
+  ],
+  [
+   "a7a6544",
+   "Choosing a base"
+  ],
+  [
+   "36cf794",
+   "The index file"
+  ],
+  [
+   "2b467cf",
+   "Binary search"
+  ],
+  [
+   "c0550a7",
+   "At scale"
+  ],
+  [
+   "2858003",
+   "The reverse index"
+  ],
+  [
+   "e751bf1",
+   "The commit graph"
+  ],
+  [
+   "c4f91f6",
+   "When gc runs"
+  ],
+  [
+   "fd6e802",
+   "Packs on the wire"
+  ],
+  [
+   "c6265d7",
+   "Partial clone"
+  ],
+  [
+   "2016356",
+   "Recap"
+  ]
+ ],
+ "start": "* a08239a (HEAD -> ep/03-the-index) Three trees\n*   740bbac (main) Merge ep/02-packfiles: Packfiles\n|\\  \n| * 2016356 (ep/02-packfiles) Recap\n| * c6265d7 Partial clone\n| * fd6e802 Packs on the wire\n| * c4f91f6 When gc runs\n| * e751bf1 The commit graph\n| * 2858003 The reverse index\n| * c0550a7 At scale",
+ "end": "*   55ad5ba (HEAD -> main) Merge ep/03-the-index: The index\n|\\  \n| * a27d0b3 (ep/03-the-index) Recap\n| * 9a887b1 The index during a merge\n| * 62fc231 reset --hard\n| * e76002e reset --mixed\n| * 4c9026c reset --soft\n| * 0478f6a Reset, three ways\n| * 2b14cd5 Unstaging\n| * edeab52 Staging part of a file\n| * 380a396 What git commit does\n| * 1ffb588 What git status does\n| * da87850 Racy git",
+ "main3": "55ad5ba",
+ "c3": [
+  [
+   "a08239a",
+   "Three trees"
+  ],
+  [
+   "3432122",
+   "Edit a file"
+  ],
+  [
+   "0f6fefd",
+   "git add"
+  ],
+  [
+   "4a0f61a",
+   "Three different versions"
+  ],
+  [
+   "5c7df42",
+   "Two diffs"
+  ],
+  [
+   "c273bf3",
+   "The index is a file"
+  ],
+  [
+   "2cb994a",
+   "An entry"
+  ],
+  [
+   "c769553",
+   "The stat cache"
+  ],
+  [
+   "da87850",
+   "Racy git"
+  ],
+  [
+   "1ffb588",
+   "What git status does"
+  ],
+  [
+   "380a396",
+   "What git commit does"
+  ],
+  [
+   "edeab52",
+   "Staging part of a file"
+  ],
+  [
+   "2b14cd5",
+   "Unstaging"
+  ],
+  [
+   "0478f6a",
+   "Reset, three ways"
+  ],
+  [
+   "4c9026c",
+   "reset --soft"
+  ],
+  [
+   "e76002e",
+   "reset --mixed"
+  ],
+  [
+   "62fc231",
+   "reset --hard"
+  ],
+  [
+   "9a887b1",
+   "The index during a merge"
+  ],
+  [
+   "a27d0b3",
+   "Recap"
+  ]
+ ],
+ "main4": "74c3787",
+ "c4": [
+  [
+   "a981c74",
+   "A branch is a file"
+  ],
+  [
+   "3ed7b24",
+   "Creating a branch"
+  ],
+  [
+   "0141c7b",
+   "HEAD"
+  ],
+  [
+   "3b4576f",
+   "Switching and committing"
+  ],
+  [
+   "8aabc4a",
+   "Detached HEAD"
+  ],
+  [
+   "0758a66",
+   "Two kinds of tag"
+  ],
+  [
+   "2da24b0",
+   "Remote-tracking refs"
+  ],
+  [
+   "a9a1df5",
+   "Refspecs"
+  ],
+  [
+   "40e3db1",
+   "Every ref at once"
+  ],
+  [
+   "4cb1f93",
+   "packed-refs"
+  ],
+  [
+   "54a13cc",
+   "reftable"
+  ],
+  [
+   "f977fa9",
+   "Oops"
+  ],
+  [
+   "4462d1b",
+   "Unreachable"
+  ],
+  [
+   "2fcc78f",
+   "The reflog"
+  ],
+  [
+   "57197b7",
+   "The rescue"
+  ],
+  [
+   "613cfd2",
+   "A deleted branch"
+  ],
+  [
+   "5e28799",
+   "How long is forever?"
+  ],
+  [
+   "1537c1b",
+   "What the reflog is not"
+  ],
+  [
+   "740feec",
+   "Recap"
+  ]
+ ],
+ "ch3": [
+  "Three trees",
+  "Edit a file",
+  "git add",
+  "Three different versions",
+  "Two diffs",
+  "The index is a file",
+  "An entry",
+  "The stat cache",
+  "Racy git",
+  "What git status does",
+  "What git commit does",
+  "Staging part of a file",
+  "Unstaging",
+  "Reset, three ways",
+  "reset --soft",
+  "reset --mixed",
+  "reset --hard",
+  "The index during a merge",
+  "Recap"
+ ]
+}

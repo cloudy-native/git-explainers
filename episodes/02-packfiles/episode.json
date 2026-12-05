@@ -1,0 +1,109 @@
+{
+ "title": "How Git Works 02: Packfiles",
+ "format": "landscape",
+ "wps": 2.6,
+ "lead": 0.4,
+ "tail": 1.2,
+ "mark": "How Git Works",
+ "facts": "../../demo/out/ep02.json",
+ "notes": "Narrated with Fish (6213fa0a...) on 2026-11-27 at the user's request.",
+ "scenes": [
+  {
+   "id": "s01",
+   "yt_chapter": "Welcome"
+  },
+  {
+   "id": "s02",
+   "yt_chapter": "Forty versions of one file"
+  },
+  {
+   "id": "s03",
+   "yt_chapter": "The loose-object bill"
+  },
+  {
+   "id": "s04",
+   "yt_chapter": "Enter git gc"
+  },
+  {
+   "id": "s05",
+   "yt_chapter": "The numbers"
+  },
+  {
+   "id": "s06",
+   "yt_chapter": "Inside the pack folder"
+  },
+  {
+   "id": "s07",
+   "yt_chapter": "The pack header"
+  },
+  {
+   "id": "s08",
+   "yt_chapter": "Deltas"
+  },
+  {
+   "id": "s09",
+   "yt_chapter": "Forty-four bytes"
+  },
+  {
+   "id": "s10",
+   "yt_chapter": "Backwards on purpose"
+  },
+  {
+   "id": "s11",
+   "yt_chapter": "Delta chains"
+  },
+  {
+   "id": "s12",
+   "yt_chapter": "Choosing a base"
+  },
+  {
+   "id": "s13",
+   "yt_chapter": "The index file"
+  },
+  {
+   "id": "s14",
+   "yt_chapter": "Binary search"
+  },
+  {
+   "id": "s15",
+   "yt_chapter": "At scale"
+  },
+  {
+   "id": "s16",
+   "yt_chapter": "The reverse index"
+  },
+  {
+   "id": "s17",
+   "yt_chapter": "The commit graph"
+  },
+  {
+   "id": "s18",
+   "yt_chapter": "When gc runs"
+  },
+  {
+   "id": "s19",
+   "yt_chapter": "Packs on the wire"
+  },
+  {
+   "id": "s20",
+   "yt_chapter": "Partial clone"
+  },
+  {
+   "id": "s21",
+   "yt_chapter": "Recap"
+  }
+ ],
+ "voice": {
+  "provider": "fish",
+  "style_tags": [
+   "[upbeat, confident]",
+   "[intrigued]",
+   "[bright, brisk]",
+   "[emphatic, punchy]",
+   "[warm, energetic]"
+  ],
+  "notes": "Same Fish clone and style tags as whambam-explainer (approved there 2026-11-17)."
+ },
+ "captions": false,
+ "audio": false
+}

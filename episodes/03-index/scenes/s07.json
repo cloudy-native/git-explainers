@@ -1,0 +1,84 @@
+{
+ "els": [
+  {
+   "type": "files",
+   "x": 160,
+   "y": 160,
+   "w": 800,
+   "size": 30,
+   "rows": [
+    {
+     "name": ".git/index",
+     "kind": "tree",
+     "note": "190 bytes",
+     "tone": "tree",
+     "at": "a single binary file"
+    }
+   ]
+  },
+  {
+   "type": "hexdump",
+   "x": 160,
+   "y": 270,
+   "bytes": "44 49 52 43 00 00 00 02 00 00 00 02",
+   "cell": 86,
+   "gap": 12,
+   "size": 32,
+   "ascii": "DIRC · 2 · 2",
+   "ascii_at": "the number of entries",
+   "at": "It starts with four letters",
+   "groups": [
+    {
+     "from": 0,
+     "to": 3,
+     "label": "D I R C = directory cache",
+     "tone": "tree",
+     "at": "It starts with four letters"
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "label": "version 2",
+     "tone": "ref",
+     "at": "Then a version number"
+    },
+    {
+     "from": 8,
+     "to": 11,
+     "label": "2 entries",
+     "tone": "blob",
+     "at": "the number of entries"
+    }
+   ]
+  },
+  {
+   "type": "flow",
+   "x": 160,
+   "y": 560,
+   "w": 1600,
+   "h": 130,
+   "title_size": 30,
+   "sub_size": 22,
+   "items": [
+    {
+     "title": "header",
+     "sub": "12 bytes",
+     "tone": "tree",
+     "at": "It starts with four letters"
+    },
+    {
+     "title": "entries",
+     "sub": "README.md, greet.py · sorted",
+     "tone": "blob",
+     "at": "After that come the entries"
+    },
+    {
+     "title": "checksum",
+     "sub": "SHA-1 of it all",
+     "tone": "commit",
+     "at": "a checksum at the end"
+    }
+   ]
+  }
+ ]
+}

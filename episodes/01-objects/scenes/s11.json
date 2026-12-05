@@ -1,0 +1,14 @@
+{"els": [
+ {"type": "term", "x": 160, "y": 190, "w": 1000, "size": 30, "title": "~/hello", "at": "The command git cat-file",
+  "lines": [{"cmd": "git cat-file -t {{hellopy_short}}", "at": "Dash t tells you"},
+            {"print": "{{hellopy_type}}", "tone": "blob", "at": "its type"},
+            {"cmd": "git cat-file -p {{hellopy_short}}", "at": "Dash p pretty-prints"},
+            {"print": "{{hellopy_cat}}", "at": "its contents"},
+            {"cmd": "git rev-parse --short HEAD~1", "at": "usually seven characters"},
+            {"print": "{{short_default}}", "tone": "commit", "at": "usually seven characters", "delay": 0.7}]},
+ {"type": "hash", "x": 160, "y": 640, "size": 40, "text": "{{hellopy_hash}}", "tone": "blob", "short": 7, "label": "ANY UNIQUE PREFIX WORKS", "at": "git accepts any prefix"},
+ {"type": "marker", "x": 150, "y": 680, "w": 200, "h": 70, "style": "circle", "tone": "blob", "at": "short hashes like"},
+ {"type": "chip", "x": 1220, "y": 300, "w": 540, "h": 90, "size": 30, "text": "-t → type", "tone": "ref", "at": "Dash t tells you"},
+ {"type": "chip", "x": 1220, "y": 410, "w": 540, "h": 90, "size": 30, "text": "-p → pretty-print", "tone": "tree", "at": "Dash p pretty-prints"},
+ {"type": "chip", "x": 1220, "y": 520, "w": 540, "h": 90, "size": 26, "text": "big repo → a few more chars", "tone": "muted", "at": "In a huge project"}
+]}

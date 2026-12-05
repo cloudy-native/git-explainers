@@ -1,0 +1,133 @@
+{
+ "els": [
+  {
+   "type": "statement",
+   "x": 70,
+   "y": 420,
+   "w": 940,
+   "size": 96,
+   "text": "Why is a\nrename in git\n*free*?",
+   "static": true,
+   "out": "Because git never"
+  },
+  {
+   "type": "chip",
+   "x": 70,
+   "y": 900,
+   "w": 940,
+   "h": 96,
+   "size": 36,
+   "text": "git mv hello.py greet.py",
+   "tone": "ink",
+   "static": true,
+   "out": "Because git never"
+  },
+  {
+   "type": "object",
+   "x": 120,
+   "y": 360,
+   "w": 840,
+   "kind": "blob",
+   "title": "{{hellopy_short}}",
+   "hash": "{{hellopy_hash}}",
+   "hash_size": 22,
+   "lines": [
+    "print('hello')"
+   ],
+   "lang": "python",
+   "size": 40,
+   "at": "The bytes live in a blob",
+   "motion": "pop"
+  },
+  {
+   "type": "text",
+   "x": 120,
+   "y": 585,
+   "w": 840,
+   "align": "center",
+   "size": 34,
+   "color": "commit",
+   "text": "no name inside",
+   "at": "named by their own hash",
+   "delay": 0.3
+  },
+  {
+   "type": "object",
+   "x": 70,
+   "y": 860,
+   "w": 450,
+   "kind": "tree",
+   "title": "tree {{t1_short}}",
+   "lines": [
+    "{{hellopy_short}} hello.py"
+   ],
+   "size": 30,
+   "at": "Names live somewhere else"
+  },
+  {
+   "type": "object",
+   "x": 560,
+   "y": 860,
+   "w": 450,
+   "kind": "tree",
+   "title": "tree {{t2_short}}",
+   "lines": [
+    "{{greet_short}} greet.py"
+   ],
+   "size": 30,
+   "at": "git writes one new tree",
+   "motion": "rail"
+  },
+  {
+   "type": "arrow",
+   "x1": 295,
+   "y1": 850,
+   "x2": 430,
+   "y2": 650,
+   "tone": "blob",
+   "at": "Names live somewhere else",
+   "delay": 0.4
+  },
+  {
+   "type": "arrow",
+   "x1": 785,
+   "y1": 850,
+   "x2": 650,
+   "y2": 650,
+   "tone": "blob",
+   "at": "the very same blob"
+  },
+  {
+   "type": "chip",
+   "x": 70,
+   "y": 1050,
+   "w": 940,
+   "h": 100,
+   "size": 40,
+   "text": "reused, *not copied*",
+   "tone": "tree",
+   "at": "The content is reused"
+  },
+  {
+   "type": "statement",
+   "x": 70,
+   "y": 1180,
+   "w": 940,
+   "size": 70,
+   "text": "*Content addressing.*",
+   "at": "That is content addressing",
+   "out": "The full episode"
+  },
+  {
+   "type": "box",
+   "x": 70,
+   "y": 1180,
+   "w": 940,
+   "h": 130,
+   "title": "Ep 01 · Hashing and objects",
+   "sub": "all the way down to the bytes",
+   "tone": "blob",
+   "at": "The full episode"
+  }
+ ]
+}

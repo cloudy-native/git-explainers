@@ -1,0 +1,63 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 180,
+   "w": 900,
+   "size": 28,
+   "title": "after many commands",
+   "at": "Many everyday commands",
+   "lines": [
+    {
+     "cmd": "git gc --auto",
+     "at": "git gc dash dash auto"
+    },
+    {
+     "print": "(nothing to do, most of the time)",
+     "tone": "muted",
+     "at": "does nothing unless"
+    }
+   ]
+  },
+  {
+   "type": "stat",
+   "x": 160,
+   "y": 450,
+   "w": 800,
+   "align": "left",
+   "value": 6700,
+   "size": 130,
+   "tone": "blob",
+   "label": "LOOSE OBJECTS · gc.auto",
+   "at": "sixty seven hundred loose"
+  },
+  {
+   "type": "stat",
+   "x": 1000,
+   "y": 450,
+   "w": 760,
+   "align": "left",
+   "value": 50,
+   "size": 130,
+   "tone": "tree",
+   "label": "PACKS · gc.autoPackLimit",
+   "at": "more than fifty separate"
+  },
+  {
+   "type": "assemble",
+   "n": 30,
+   "x": 1100,
+   "y": 170,
+   "w": 660,
+   "h": 220,
+   "cw": 60,
+   "ch": 34,
+   "pack": "Then git packs",
+   "pack_x": 1150,
+   "pack_y": 280,
+   "pack_w": 560,
+   "at": "Then git packs"
+  }
+ ]
+}

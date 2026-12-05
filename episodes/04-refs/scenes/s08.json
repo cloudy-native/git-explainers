@@ -1,0 +1,111 @@
+{
+ "els": [
+  {
+   "type": "dag",
+   "r": 28,
+   "nodes": [
+    {
+     "id": "c1",
+     "x": 360,
+     "y": 330,
+     "label": "ba7494f",
+     "sub": "Start the app",
+     "at": 0.3,
+     "delay": 0.0
+    },
+    {
+     "id": "c2",
+     "x": 690,
+     "y": 330,
+     "label": "863136a",
+     "sub": "Add login",
+     "at": 0.3,
+     "delay": 0.15,
+     "parents": [
+      "c1"
+     ]
+    },
+    {
+     "id": "c3",
+     "x": 1020,
+     "y": 330,
+     "label": "13ecba3",
+     "sub": "Add logout",
+     "at": 0.3,
+     "delay": 0.3,
+     "parents": [
+      "c2"
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "name": "main",
+     "node": "c3",
+     "at": 0.4
+    },
+    {
+     "name": "origin/main",
+     "node": "c3",
+     "tone": "muted",
+     "side": "down",
+     "at": "a new family of refs"
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 560,
+   "w": 900,
+   "size": 28,
+   "title": "~/app",
+   "at": "Push to a remote called",
+   "lines": [
+    {
+     "cmd": "git push origin main feature && git fetch",
+     "at": "Push to a remote called"
+    },
+    {
+     "cmd": "git branch -r",
+     "at": "a new family of refs"
+    },
+    {
+     "print": "  origin/HEAD -> origin/main\n  origin/feature\n  origin/main",
+     "tone": "ref",
+     "at": "a new family of refs",
+     "delay": 0.6
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "x": 1120,
+   "w": 640,
+   "y": 560,
+   "h": 110,
+   "cols": 1,
+   "gap": 18,
+   "title_size": 26,
+   "sub_size": 22,
+   "items": [
+    {
+     "title": "where origin was",
+     "lines": [
+      "the last time you talked to it"
+     ],
+     "tone": "ref",
+     "at": "git's memory of where"
+    },
+    {
+     "title": "you never commit to it",
+     "lines": [
+      "fetch moves it"
+     ],
+     "tone": "muted",
+     "at": "You never commit to them"
+    }
+   ]
+  }
+ ]
+}

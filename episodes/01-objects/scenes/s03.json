@@ -1,0 +1,8 @@
+{"els": [
+ {"type": "hash", "x": 160, "y": 210, "size": 50, "text": "{{hello_hash}}", "tone": "blob", "short": 40, "label": "SHA-1 · 160 BITS · 40 HEX DIGITS", "at": "Git uses a hash function"},
+ {"type": "strip", "x": 160, "y": 400, "w": 92, "h": 92, "gap": 12, "size": 36, "tokens": ["c", "e", "0", "1"], "tones": ["blob", "blob", "blob", "blob"], "label": "ONE DIGIT = 4 BITS", "at": "each digit from zero"},
+ {"type": "strip", "x": 160, "y": 530, "w": 92, "h": 60, "gap": 12, "size": 22, "tokens": ["1100", "1110", "0000", "0001"], "tones": ["muted", "muted", "muted", "muted"], "at": "carries four bits"},
+ {"type": "text", "x": 160, "y": 640, "w": 560, "size": 34, "font": "mono", "text": "40 × 4 = *160* bits", "at": "exactly forty characters"},
+ {"type": "stat", "x": 900, "y": 380, "w": 860, "value": 1.46, "decimals": 2, "suffix": " × 10⁴⁸", "size": 120, "tone": "commit", "label": "POSSIBLE SHA-1 VALUES (2¹⁶⁰)", "at": "Two to the power"},
+ {"type": "text", "x": 900, "y": 650, "w": 860, "align": "center", "size": 32, "color": "muted", "text": "atoms in the Earth: ~10⁵⁰", "at": "For comparison"}
+]}

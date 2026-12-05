@@ -1,0 +1,12 @@
+{"els": [
+ {"type": "flow", "x": 160, "y": 180, "w": 1600, "h": 120, "title_size": 30, "sub_size": 22, "items": [
+   {"title": "content in", "sub": "any bytes", "tone": "blob", "at": "Content goes in"},
+   {"title": "hash out", "sub": "SHA-1 of header + bytes", "tone": "commit", "at": "a hash comes out"},
+   {"title": "hash = name", "sub": "objects/xx/…", "tone": "tree", "at": "the hash is the name"}]},
+ {"type": "object", "x": 160, "y": 380, "w": 380, "kind": "blob", "title": "bytes", "at": "Blobs hold bytes"},
+ {"type": "object", "x": 568, "y": 380, "w": 380, "kind": "tree", "title": "names", "at": "Trees hold names"},
+ {"type": "object", "x": 976, "y": 380, "w": 380, "kind": "commit", "title": "snapshots", "at": "Commits hold snapshots"},
+ {"type": "object", "x": 1384, "y": 380, "w": 376, "kind": "tag", "title": "labels", "at": "Tags hold labels"},
+ {"type": "strip", "x": 160, "y": 520, "w": 520, "h": 70, "gap": 20, "size": 28, "tokens": ["compressed", "immutable", "linked by hash"], "tones": ["ref", "ref", "ref"], "at": "Everything is compressed"},
+ {"type": "box", "x": 160, "y": 660, "w": 1600, "h": 150, "title": "Next · 02 Packfiles", "sub": "how git squeezes years of history into a surprisingly small space", "tone": "blob", "at": "Next time"}
+]}

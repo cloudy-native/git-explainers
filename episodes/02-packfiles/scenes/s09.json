@@ -1,0 +1,96 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 170,
+   "w": 1600,
+   "size": 23,
+   "title": "~/inventory",
+   "at": "Ask git for the size",
+   "lines": [
+    {
+     "cmd": "git cat-file --batch-check='%(objectname:short) %(objectsize) %(objectsize:disk) %(deltabase:short)'",
+     "at": "Ask git for the size"
+    },
+    {
+     "print": "1be6b23   80060   31140  whole",
+     "tone": "blob",
+     "at": "Every version is eighty",
+     "delay": 0.0
+    },
+    {
+     "print": "0e46c11   80060      44  delta of 1be6b23",
+     "tone": "tree",
+     "at": "Every version is eighty",
+     "delay": 0.15
+    },
+    {
+     "print": "167e340   80060      46  delta of 0e46c11",
+     "tone": "tree",
+     "at": "Every version is eighty",
+     "delay": 0.3
+    },
+    {
+     "print": "b328b41   80060      68  delta of 0e46c11",
+     "tone": "tree",
+     "at": "Every version is eighty",
+     "delay": 0.44999999999999996
+    },
+    {
+     "print": "92ffa33   80060      46  delta of b328b41",
+     "tone": "tree",
+     "at": "Every version is eighty",
+     "delay": 0.6
+    }
+   ]
+  },
+  {
+   "type": "swap",
+   "x": 160,
+   "y": 560,
+   "w": 760,
+   "h": 120,
+   "size": 64,
+   "align": "left",
+   "font": "sans",
+   "weight": 800,
+   "states": [
+    {
+     "text": "80,060 bytes",
+     "tone": "muted",
+     "at": "Every version is eighty"
+    },
+    {
+     "text": "31,140 on disk",
+     "tone": "blob",
+     "at": "The newest one takes"
+    },
+    {
+     "text": "44 bytes",
+     "tone": "commit",
+     "at": "The version before it takes"
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 1000,
+   "y": 580,
+   "w": 760,
+   "h": 84,
+   "size": 30,
+   "text": "delta base: 1be6b23 (the newest)",
+   "tone": "tree",
+   "at": "git even tells us its base"
+  },
+  {
+   "type": "camera",
+   "at": "Forty four",
+   "zoom": 0.05,
+   "slideY": 60,
+   "origin": "30% 70%",
+   "reset": "It is a delta"
+  }
+ ]
+}

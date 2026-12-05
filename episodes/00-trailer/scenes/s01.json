@@ -1,0 +1,95 @@
+{
+ "els": [
+  {
+   "type": "bgword",
+   "text": "git commit",
+   "y": 300
+  },
+  {
+   "type": "term",
+   "x": 360,
+   "y": 230,
+   "w": 1200,
+   "size": 30,
+   "title": "~/hello",
+   "at": 0.2,
+   "lines": [
+    {
+     "cmd": "git commit -m \"First commit\"",
+     "at": 0.5
+    },
+    {
+     "at": "A line scrolls past",
+     "print": "{{c1_commit_out}}"
+    }
+   ],
+   "out": "But what actually happened"
+  },
+  {
+   "type": "marker",
+   "x": 705,
+   "y": 335,
+   "w": 190,
+   "h": 62,
+   "style": "circle",
+   "tone": "commit",
+   "at": "two e a three",
+   "out": "But what actually happened"
+  },
+  {
+   "type": "statement",
+   "y": 210,
+   "size": 92,
+   "text": "What actually *happened*?",
+   "at": "But what actually happened",
+   "out": "This series opens the hood"
+  },
+  {
+   "type": "cards",
+   "y": 420,
+   "h": 150,
+   "cols": 3,
+   "title_size": 30,
+   "sub_size": 24,
+   "items": [
+    {
+     "title": "Where did my files go?",
+     "lines": [
+      "somewhere in .git/"
+     ],
+     "tone": "blob",
+     "at": "Where did your files go"
+    },
+    {
+     "title": "What is 2ea39e1?",
+     "lines": [
+      "forty characters, shortened"
+     ],
+     "tone": "commit",
+     "at": "what is that string"
+    },
+    {
+     "title": "Why is nothing lost?",
+     "lines": [
+      "even after a reset"
+     ],
+     "tone": "tree",
+     "at": "why does git never"
+    }
+   ],
+   "out": "This series opens the hood"
+  },
+  {
+   "type": "statement",
+   "y": 330,
+   "size": 84,
+   "text": "All the way down\nto the *bytes*.",
+   "at": "This series opens the hood"
+  },
+  {
+   "type": "camera",
+   "at": "down to the bytes",
+   "zoom": 0.08
+  }
+ ]
+}

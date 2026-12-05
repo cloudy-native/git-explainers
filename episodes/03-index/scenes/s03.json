@@ -1,0 +1,123 @@
+{
+ "els": [
+  {
+   "type": "matrix",
+   "x": 160,
+   "y": 180,
+   "label_w": 280,
+   "rh": 96,
+   "size": 28,
+   "cols": [
+    {
+     "title": "HEAD",
+     "tone": "commit",
+     "w": 440,
+     "at": 0.3
+    },
+    {
+     "title": "index",
+     "tone": "tree",
+     "w": 440,
+     "at": 0.3
+    },
+    {
+     "title": "working tree",
+     "tone": "blob",
+     "w": 440,
+     "at": 0.3
+    }
+   ],
+   "rows": [
+    "greet.py"
+   ],
+   "cells": [
+    [
+     [
+      {
+       "text": "a2565cd"
+      }
+     ],
+     [
+      {
+       "text": "a2565cd"
+      }
+     ],
+     [
+      {
+       "text": "a2565cd"
+      },
+      {
+       "text": "2e86510",
+       "tone": "blob",
+       "at": "Only the working tree changes"
+      }
+     ]
+    ]
+   ],
+   "at": 0.3
+  },
+  {
+   "type": "code",
+   "x": 160,
+   "y": 420,
+   "w": 900,
+   "size": 26,
+   "lang": "python",
+   "source": "greet.py (working tree)",
+   "at": "Now edit greet dot py",
+   "code": "def greet(name):\n    return 'Hello, ' + name",
+   "hl": [
+    {
+     "lines": [
+      2,
+      2
+     ],
+     "at": "capitalise hello",
+     "tone": "blob"
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 1120,
+   "y": 420,
+   "w": 640,
+   "size": 30,
+   "title": "~/greet",
+   "at": "Git status shows",
+   "lines": [
+    {
+     "cmd": "git status --short",
+     "at": "Git status shows"
+    },
+    {
+     "print": " M greet.py",
+     "tone": "blob",
+     "at": "a space and then an M"
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 1120,
+   "y": 640,
+   "w": 300,
+   "h": 76,
+   "size": 24,
+   "text": "col 1: index",
+   "tone": "tree",
+   "at": "the first column is about"
+  },
+  {
+   "type": "chip",
+   "x": 1460,
+   "y": 640,
+   "w": 300,
+   "h": 76,
+   "size": 24,
+   "text": "col 2: work tree",
+   "tone": "blob",
+   "at": "the second column is about"
+  }
+ ]
+}

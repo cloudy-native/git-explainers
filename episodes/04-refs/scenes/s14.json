@@ -1,0 +1,101 @@
+{
+ "els": [
+  {
+   "type": "dag",
+   "r": 28,
+   "nodes": [
+    {
+     "id": "c1",
+     "x": 360,
+     "y": 330,
+     "label": "ba7494f",
+     "sub": "Start the app",
+     "at": 0.3,
+     "delay": 0.0
+    },
+    {
+     "id": "c2",
+     "x": 690,
+     "y": 330,
+     "label": "863136a",
+     "sub": "Add login",
+     "at": 0.3,
+     "delay": 0.15,
+     "parents": [
+      "c1"
+     ]
+    },
+    {
+     "id": "c3",
+     "x": 1020,
+     "y": 330,
+     "label": "13ecba3",
+     "sub": "Add logout",
+     "at": 0.3,
+     "delay": 0.3,
+     "parents": [
+      "c2"
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "name": "main",
+     "node": "c1",
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 450,
+   "w": 1600,
+   "size": 22,
+   "title": "~/oops",
+   "at": "Ask git fsck",
+   "lines": [
+    {
+     "cmd": "git fsck --unreachable --no-reflogs",
+     "at": "Ask git fsck"
+    },
+    {
+     "print": "unreachable tree 82d9b64c7adf1f80d1641477412601e87fcbb909\nunreachable commit 863136a7c601fcec679f9f5663d8467f7c500f83\nunreachable blob a84c222b8d6b2cc1e8157ce16c2b6f488bcb0f23\nunreachable tree 737e5b28915731547655ec502281414ba5afdea0\nunreachable commit 13ecba3c85532275dbf14b3ba87c867ee9ce0126\nunreachable blob 9f26deee70a7bbff2b76151a87b86dad7e5b82d4",
+     "tone": "commit",
+     "at": "and there they are"
+    }
+   ]
+  },
+  {
+   "type": "strip",
+   "x": 160,
+   "y": 800,
+   "w": 300,
+   "h": 64,
+   "gap": 20,
+   "size": 24,
+   "tokens": [
+    "2 commits",
+    "2 trees",
+    "2 blobs"
+   ],
+   "tones": [
+    "commit",
+    "tree",
+    "blob"
+   ],
+   "at": "Two commits, two trees"
+  },
+  {
+   "type": "chip",
+   "x": 1160,
+   "y": 800,
+   "w": 600,
+   "h": 64,
+   "size": 24,
+   "text": "unreferenced ≠ deleted",
+   "tone": "tree",
+   "at": "But they are not deleted"
+  }
+ ]
+}

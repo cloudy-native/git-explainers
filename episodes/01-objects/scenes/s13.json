@@ -1,0 +1,139 @@
+{
+ "els": [
+  {
+   "type": "object",
+   "x": 160,
+   "y": 170,
+   "w": 980,
+   "kind": "tree",
+   "title": "tree {{t1_short}}",
+   "hash": "{{t1}}",
+   "hash_size": 22,
+   "lines": [
+    "100644 blob {{readme_short}}…  README.md",
+    "100644 blob {{hellopy_short}}…  hello.py"
+   ],
+   "size": 30,
+   "at": "That object is a tree"
+  },
+  {
+   "type": "text",
+   "x": 182,
+   "y": 402,
+   "w": 140,
+   "font": "mono",
+   "size": 22,
+   "color": "ref",
+   "text": "mode",
+   "at": "Each line has a mode"
+  },
+  {
+   "type": "text",
+   "x": 330,
+   "y": 402,
+   "w": 140,
+   "font": "mono",
+   "size": 22,
+   "color": "blob",
+   "text": "type",
+   "at": "a type"
+  },
+  {
+   "type": "text",
+   "x": 430,
+   "y": 402,
+   "w": 200,
+   "font": "mono",
+   "size": 22,
+   "color": "commit",
+   "text": "hash",
+   "at": "a hash"
+  },
+  {
+   "type": "text",
+   "x": 700,
+   "y": 402,
+   "w": 200,
+   "font": "mono",
+   "size": 22,
+   "color": "ink",
+   "text": "name",
+   "at": "and a name"
+  },
+  {
+   "type": "table",
+   "x": 160,
+   "y": 460,
+   "cols": [
+    260,
+    720
+   ],
+   "rh": 62,
+   "size": 28,
+   "header": [
+    "mode",
+    "meaning"
+   ],
+   "at": "The mode is borrowed",
+   "rows": [
+    {
+     "cells": [
+      "100644",
+      "normal file"
+     ],
+     "at": "is a normal file"
+    },
+    {
+     "cells": [
+      "100755",
+      "executable file"
+     ],
+     "at": "is executable"
+    },
+    {
+     "cells": [
+      "120000",
+      "symbolic link"
+     ],
+     "at": "is a symbolic link"
+    },
+    {
+     "cells": [
+      "040000",
+      "another tree: a subdirectory"
+     ],
+     "at": "And zero four zero",
+     "hl": [
+      {
+       "tone": "tree",
+       "at": "itself another tree"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "object",
+   "x": 1240,
+   "y": 460,
+   "w": 520,
+   "kind": "blob",
+   "title": "README.md",
+   "lines": [
+    "# hello",
+    "A tiny project."
+   ],
+   "size": 26,
+   "at": "each pointing at its blob"
+  },
+  {
+   "type": "arrow",
+   "x1": 1140,
+   "y1": 300,
+   "x2": 1300,
+   "y2": 450,
+   "tone": "blob",
+   "at": "each pointing at its blob"
+  }
+ ]
+}

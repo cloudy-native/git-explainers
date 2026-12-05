@@ -1,0 +1,11 @@
+{"els": [
+ {"type": "bgword", "text": "fingerprint", "y": 600},
+ {"type": "strip", "x": 160, "y": 260, "w": 300, "h": 90, "gap": 26, "size": 30, "tokens": ["a word", "a photo", "a film"], "tones": ["blob", "blob", "blob"], "label": "ANY AMOUNT OF DATA", "at": "a word, a photo"},
+ {"type": "arrow", "x1": 1180, "y1": 305, "x2": 1300, "y2": 305, "tone": "muted", "label": "hash", "at": "boils it down"},
+ {"type": "chip", "x": 1320, "y": 260, "w": 440, "h": 90, "size": 30, "text": "fixed-size digest", "tone": "commit", "at": "fixed-size number"},
+ {"type": "cards", "y": 470, "h": 170, "cols": 3, "title_size": 32, "sub_size": 26, "items": [
+   {"title": "deterministic", "lines": ["same input → same hash, always"], "tone": "tree", "at": "It is deterministic"},
+   {"title": "fast", "lines": ["gigabytes per second"], "tone": "ref", "at": "It is fast"},
+   {"title": "scatters", "lines": ["flip one bit → ~half the output flips"], "tone": "commit", "at": "And it scatters"}]},
+ {"type": "statement", "x": 160, "y": 720, "w": 1600, "size": 48, "text": "A *fingerprint* for data.", "at": "Think of it as"}
+]}

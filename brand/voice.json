@@ -1,0 +1,48 @@
+{
+  "provider": "fish",
+  "voicebox": {
+    "url": "http://mini.local:17493",
+    "profile": "DrDinsor",
+    "engine": "qwen",
+    "model_size": "1.7B",
+    "seed": 11
+  },
+  "fish": {
+    "voice_id": "6213fa0acc9a4d0c9cab5874bda62d44",
+    "voice_name": "Stephen, upbeat explainer (re-recorded 2026-11-17)",
+    "model": "s2.1-pro-free",
+    "speed": 1.0
+  },
+  "tempo": 1.0,
+  "gap": 0.3,
+  "max_request_chars": 650,
+  "min_coverage": 0.8,
+  "notes": "Fish is the default: the upbeat explainer clone (6213fa0a..., same as whambam-explainer). Key: FISH_API_KEY in .env (a symlink to AlphaReversi-Explainer/.env; never printed or opened). Voicebox DrDinsor on the Mac mini is the free alternative (set provider to voicebox). An episode.json voice block overrides any key here.",
+  "pronounce": {
+    "zlib": "zee lib",
+    "mktree": "make tree",
+    "README": "read me",
+    "CWI": "C W I",
+    "PNG": "P N G",
+    "PDF": "P D F",
+    "ID": "I D",
+    "hash-object": "hash object",
+    "cat-file": "cat file",
+    "commit-tree": "commit tree",
+    "update-ref": "update ref",
+    "count-objects": "count objects",
+    "rev-parse": "rev parse",
+    "SHA-1": "shah one",
+    "SHA-256": "shah two fifty six",
+    "GitHub": "Git Hub",
+    "HEAD": "head",
+    "SHA": "shah",
+    "idx": "I D X",
+    "gc": "G C",
+    "reftable": "ref table",
+    "refspec": "ref spec",
+    "refspecs": "ref specs",
+    "fsck": "F S C K",
+    "HEAD@{1}": "head at one"
+  }
+}

@@ -1,0 +1,20 @@
+0:00 Welcome
+0:25 A branch is a file
+0:48 Creating a branch
+1:09 HEAD
+1:32 Switching and committing
+1:56 Detached HEAD
+2:22 Two kinds of tag
+2:50 Remote-tracking refs
+3:14 Refspecs
+3:39 Every ref at once
+4:03 packed-refs
+4:30 reftable
+4:58 Oops
+5:19 Unreachable
+5:43 The reflog
+6:06 The rescue
+6:26 A deleted branch
+6:48 How long is forever?
+7:13 What the reflog is not
+7:36 Recap

@@ -1,0 +1,135 @@
+{
+ "els": [
+  {
+   "type": "text",
+   "x": 160,
+   "y": 170,
+   "w": 1600,
+   "font": "mono",
+   "size": 24,
+   "color": "muted",
+   "text": ".git/objects/b3/76c99… · {{hellopy_zlib_len}} bytes on disk",
+   "at": "Open one of those files"
+  },
+  {
+   "type": "strip",
+   "x": 160,
+   "y": 230,
+   "w": 86,
+   "h": 76,
+   "gap": 12,
+   "size": 30,
+   "tokens": [
+    "78",
+    "01",
+    "4b",
+    "ca",
+    "c9",
+    "4f",
+    "52",
+    "30",
+    "34",
+    "65",
+    "28",
+    "28",
+    "ca",
+    "cc",
+    "2b",
+    "d1"
+   ],
+   "tones": [
+    "commit",
+    "commit",
+    "muted",
+    "muted",
+    "muted",
+    "muted",
+    "muted",
+    "muted",
+    "muted",
+    "muted",
+    "muted",
+    "muted",
+    "muted",
+    "muted",
+    "muted",
+    "muted"
+   ],
+   "label": "",
+   "at": "it looks like noise",
+   "stagger": 0.04
+  },
+  {
+   "type": "marker",
+   "x": 150,
+   "y": 220,
+   "w": 200,
+   "h": 96,
+   "style": "circle",
+   "tone": "commit",
+   "at": "seven eight and zero one"
+  },
+  {
+   "type": "text",
+   "x": 160,
+   "y": 330,
+   "w": 600,
+   "font": "mono",
+   "size": 26,
+   "color": "commit",
+   "text": "zlib signature",
+   "at": "seven eight and zero one"
+  },
+  {
+   "type": "arrow",
+   "x1": 960,
+   "y1": 400,
+   "x2": 960,
+   "y2": 500,
+   "tone": "tree",
+   "label": "inflate",
+   "at": "Inflate it"
+  },
+  {
+   "type": "strip",
+   "x": 260,
+   "y": 520,
+   "w": 330,
+   "h": 110,
+   "gap": 16,
+   "size": 38,
+   "tokens": [
+    "blob",
+    "15",
+    "\\0",
+    "print('hello')"
+   ],
+   "tones": [
+    "blob",
+    "ref",
+    "commit",
+    "ink"
+   ],
+   "at": "the noise turns into",
+   "stagger": 0.25
+  },
+  {
+   "type": "text",
+   "x": 360,
+   "y": 650,
+   "w": 1300,
+   "font": "mono",
+   "size": 24,
+   "color": "muted",
+   "text": "header ·········· content of hello.py",
+   "at": "the contents of hello"
+  },
+  {
+   "type": "statement",
+   "y": 740,
+   "size": 44,
+   "text": "An object = header + content, *compressed*.",
+   "at": "That is all an object"
+  }
+ ]
+}

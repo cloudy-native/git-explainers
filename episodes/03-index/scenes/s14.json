@@ -1,0 +1,93 @@
+{
+ "els": [
+  {
+   "type": "matrix",
+   "x": 160,
+   "y": 180,
+   "label_w": 280,
+   "rh": 96,
+   "size": 28,
+   "cols": [
+    {
+     "title": "HEAD",
+     "tone": "commit",
+     "w": 440,
+     "at": 0.3
+    },
+    {
+     "title": "index",
+     "tone": "tree",
+     "w": 440,
+     "at": 0.3
+    },
+    {
+     "title": "working tree",
+     "tone": "blob",
+     "w": 440,
+     "at": 0.3
+    }
+   ],
+   "rows": [
+    "app.py"
+   ],
+   "cells": [
+    [
+     [
+      {
+       "text": "v1"
+      }
+     ],
+     [
+      {
+       "text": "v2",
+       "tone": "tree"
+      },
+      {
+       "text": "v1",
+       "tone": "tree",
+       "at": "copies the version from HEAD"
+      }
+     ],
+     [
+      {
+       "text": "v2",
+       "tone": "blob"
+      }
+     ]
+    ]
+   ],
+   "at": 0.3
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 440,
+   "w": 1600,
+   "size": 30,
+   "title": "~/app",
+   "at": "Git restore dash dash staged",
+   "lines": [
+    {
+     "print": "$ git status --short\nM  app.py",
+     "at": "Git restore dash dash staged"
+    },
+    {
+     "cmd": "git restore --staged app.py",
+     "at": "copies the version from HEAD"
+    },
+    {
+     "print": "$ git status --short\n M app.py",
+     "tone": "blob",
+     "at": "The status goes from"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "y": 760,
+   "size": 40,
+   "text": "Nothing lost: just *no longer staged*.",
+   "at": "Nothing is lost"
+  }
+ ]
+}

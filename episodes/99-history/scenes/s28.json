@@ -1,0 +1,163 @@
+{
+ "els": [
+  {
+   "type": "dag",
+   "r": 24,
+   "nodes": [
+    {
+     "id": "z0",
+     "x": 200,
+     "y": 330,
+     "label": "1972",
+     "sub": "SCCS",
+     "tone": "muted",
+     "at": "So that is how we got here",
+     "delay": 0.0
+    },
+    {
+     "id": "z1",
+     "x": 390,
+     "y": 330,
+     "label": "1982",
+     "sub": "RCS",
+     "tone": "muted",
+     "at": "So that is how we got here",
+     "delay": 0.15,
+     "parents": [
+      "z0"
+     ]
+    },
+    {
+     "id": "z2",
+     "x": 580,
+     "y": 330,
+     "label": "1986",
+     "sub": "CVS",
+     "tone": "ref",
+     "at": "So that is how we got here",
+     "delay": 0.3,
+     "parents": [
+      "z1"
+     ]
+    },
+    {
+     "id": "z3",
+     "x": 770,
+     "y": 330,
+     "label": "1994",
+     "sub": "SourceSafe",
+     "tone": "red",
+     "at": "So that is how we got here",
+     "delay": 0.44999999999999996,
+     "parents": [
+      "z2"
+     ]
+    },
+    {
+     "id": "z4",
+     "x": 960,
+     "y": 330,
+     "label": "1999",
+     "sub": "free hosting",
+     "tone": "ref",
+     "at": "So that is how we got here",
+     "delay": 0.6,
+     "parents": [
+      "z3"
+     ]
+    },
+    {
+     "id": "z5",
+     "x": 1150,
+     "y": 330,
+     "label": "2000",
+     "sub": "Subversion",
+     "tone": "ref",
+     "at": "So that is how we got here",
+     "delay": 0.75,
+     "parents": [
+      "z4"
+     ]
+    },
+    {
+     "id": "z6",
+     "x": 1340,
+     "y": 330,
+     "label": "2005",
+     "sub": "git",
+     "tone": "commit",
+     "at": "So that is how we got here",
+     "delay": 0.8999999999999999,
+     "parents": [
+      "z5"
+     ]
+    },
+    {
+     "id": "z7",
+     "x": 1530,
+     "y": 330,
+     "label": "2008",
+     "sub": "GitHub",
+     "tone": "tree",
+     "at": "So that is how we got here",
+     "delay": 1.05,
+     "parents": [
+      "z6"
+     ]
+    },
+    {
+     "id": "z8",
+     "x": 1720,
+     "y": 330,
+     "label": "today",
+     "sub": "you",
+     "tone": "blob",
+     "at": "So that is how we got here",
+     "delay": 1.2,
+     "parents": [
+      "z7"
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "name": "HEAD",
+     "node": "z8",
+     "tone": "commit",
+     "at": "to a tool on almost every"
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 360,
+   "y": 520,
+   "w": 1200,
+   "size": 30,
+   "title": "~/report",
+   "at": "Next time you type git commit",
+   "lines": [
+    {
+     "cmd": "git commit -m \"report: final\"",
+     "at": "Next time you type git commit"
+    },
+    {
+     "print": "[main 1a2b3c4] report: final",
+     "tone": "tree",
+     "at": "spare a thought"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 360,
+   "y": 690,
+   "w": 1200,
+   "size": 22,
+   "font": "mono",
+   "color": "muted",
+   "text": "ILLUSTRATIVE OUTPUT",
+   "at": "Next time you type git commit"
+  }
+ ]
+}

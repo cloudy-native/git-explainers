@@ -1,0 +1,9 @@
+{"els": [
+ {"type": "bgword", "text": "four objects", "y": 600},
+ {"type": "statement", "y": 160, "size": 64, "text": "Just *four* kinds of object.", "at": "Git stores just four"},
+ {"type": "object", "x": 160, "y": 300, "w": 380, "kind": "blob", "title": "file bytes", "lines": ["print('hello')", "", "no name, no date"], "at": "A blob holds"},
+ {"type": "object", "x": 568, "y": 300, "w": 380, "kind": "tree", "title": "a directory", "lines": ["100644 blob README.md", "100644 blob hello.py", "040000 tree src"], "at": "A tree is a directory"},
+ {"type": "object", "x": 976, "y": 300, "w": 380, "kind": "commit", "title": "a snapshot", "lines": ["tree   f01e909", "parent …", "author Ada"], "at": "A commit points at"},
+ {"type": "object", "x": 1384, "y": 300, "w": 376, "kind": "tag", "title": "a name", "lines": ["object 2ea39e1", "tag    v1.0", "tagger Ada"], "at": "And a tag gives"},
+ {"type": "statement", "y": 640, "size": 52, "text": "That is the *whole* data model.", "at": "That is the whole data model"}
+]}

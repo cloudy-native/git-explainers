@@ -1,0 +1,117 @@
+{
+ "els": [
+  {
+   "type": "dag",
+   "r": 28,
+   "nodes": [
+    {
+     "id": "c1",
+     "x": 360,
+     "y": 330,
+     "label": "ba7494f",
+     "sub": "Start the app",
+     "at": 0.3,
+     "delay": 0.0
+    },
+    {
+     "id": "c2",
+     "x": 690,
+     "y": 330,
+     "label": "863136a",
+     "sub": "Add login",
+     "at": 0.3,
+     "delay": 0.15,
+     "parents": [
+      "c1"
+     ]
+    },
+    {
+     "id": "c3",
+     "x": 1020,
+     "y": 330,
+     "label": "13ecba3",
+     "sub": "Add logout",
+     "at": 0.3,
+     "delay": 0.3,
+     "parents": [
+      "c2"
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "name": "main",
+     "node": "c3",
+     "at": 0.4
+    },
+    {
+     "name": "feature",
+     "node": "c3",
+     "side": "down",
+     "at": "Git branch feature writes"
+    }
+   ]
+  },
+  {
+   "type": "files",
+   "x": 160,
+   "y": 560,
+   "w": 760,
+   "size": 30,
+   "rows": [
+    {
+     "name": ".git/refs/heads/",
+     "kind": "dir",
+     "at": 0.3
+    },
+    {
+     "name": "feature",
+     "depth": 1,
+     "kind": "ref",
+     "note": "13ecba3",
+     "tone": "ref",
+     "at": "Git branch feature writes",
+     "hl": "Two names, one commit"
+    },
+    {
+     "name": "main",
+     "depth": 1,
+     "kind": "ref",
+     "note": "13ecba3",
+     "tone": "ref",
+     "at": 0.4,
+     "hl": "Two names, one commit"
+    }
+   ]
+  },
+  {
+   "type": "strip",
+   "x": 1000,
+   "y": 580,
+   "w": 360,
+   "h": 80,
+   "gap": 30,
+   "size": 28,
+   "tokens": [
+    "0 files copied",
+    "0 history copied"
+   ],
+   "tones": [
+    "tree",
+    "tree"
+   ],
+   "at": "No files are copied"
+  },
+  {
+   "type": "chip",
+   "x": 1000,
+   "y": 700,
+   "w": 760,
+   "h": 80,
+   "size": 28,
+   "text": "branch for a five-minute experiment? sure",
+   "tone": "blob",
+   "at": "even a five minute experiment"
+  }
+ ]
+}

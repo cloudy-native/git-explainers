@@ -1,0 +1,44 @@
+{
+ "els": [
+  {
+   "type": "bars",
+   "x": 160,
+   "y": 220,
+   "w": 1600,
+   "max": 27,
+   "label_w": 420,
+   "rh": 80,
+   "gap": 36,
+   "rows": [
+    {
+     "label": "121 objects",
+     "value": 7,
+     "text": "7 steps",
+     "tone": "blob",
+     "at": "This scales beautifully"
+    },
+    {
+     "label": "1 million",
+     "value": 20,
+     "text": "20 steps",
+     "tone": "tree",
+     "at": "A million objects"
+    },
+    {
+     "label": "100 million",
+     "value": 27,
+     "text": "27 steps",
+     "tone": "commit",
+     "at": "A hundred million"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "y": 640,
+   "size": 48,
+   "text": "Any object, *instantly*: no need to load the pack.",
+   "at": "That is why git can"
+  }
+ ]
+}

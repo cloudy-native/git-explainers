@@ -1,0 +1,325 @@
+<template>
+<style>
+/* How Git Works: the "Plumbing" look.
+   Light and airy but low-glare: dim paper (never white), soft ink (never black), muted accents, no bright flashes.
+   Every git object type owns one colour: blob amber, tree teal, commit vermilion, tag violet, ref blue.
+   Inter for words, JetBrains Mono for hashes/paths/terminal, Playfair Display italic for the emphasised word.
+   Inlined into every scene by tools/build.py; rules on root.L or root.V (with the hash) apply to one format only. */
+#root {
+  --ground: #e5dfd2;
+  --paper: #ece6da;
+  --panel: #f1ece2;
+  --line: #d3cab8;
+  --ink: #2e323c;
+  --ink2: #4a4e58;
+  --muted: #625b4f;
+  --blob: #8a5a08;
+  --tree: #11655f;
+  --commit: #a83a22;
+  --tag: #6a52b0;
+  --ref: #2a5e88;
+  --sans: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --serif: "Playfair Display", serif;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+#root * {
+  box-sizing: border-box;
+}
+.abs {
+  position: absolute;
+}
+em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--commit);
+  letter-spacing: 0;
+}
+
+/* running header: a small branch glyph + series name; episode pill + scene title */
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 600 22px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tag b {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 19px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 19px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mark i {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+  margin-right: 6px;
+  background:
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 0 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 12px 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--tree) 4px, transparent 4.6px) 24px 0 / 10px 10px no-repeat;
+}
+#root .tag { left: 96px; top: 52px; }
+#root .mark { right: 96px; top: 62px; }
+/* labels, chips, panels, notes */
+.lbl {
+  position: absolute;
+  font: 600 22px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.panel {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(60, 50, 30, 0.08);
+}
+.note {
+  position: absolute;
+  font: 400 30px/1.35 var(--sans);
+  color: var(--ink);
+}
+
+/* git objects: a card with a coloured type tab */
+.obj {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #f3eee5;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(60, 50, 30, 0.09);
+}
+.objtype {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  font: 700 18px/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: #f3eee5;
+}
+.ficon {
+  display: inline-block;
+  height: 22px;
+  border: 2px solid;
+}
+.fguide {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  background: var(--line);
+}
+.term { background: #f4efe6; }
+.dagdot {
+  position: absolute;
+  border-radius: 50%;
+  border: 5px solid;
+}
+.refpill {
+  height: 44px;
+  border: 2px solid;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 22px/1 var(--mono);
+}
+.refstem {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+}
+
+/* bar chart rows */
+.bar-track {
+  position: absolute;
+  border-radius: 10px;
+  background: rgba(125, 118, 104, 0.12);
+}
+.bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px;
+  transform-origin: left center;
+}
+
+/* subtitles (drafts only until narration): soft paper pill, ink text */
+.sub {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0;
+}
+.sub span {
+  padding: 8px 20px;
+  border-radius: 10px;
+  background: rgba(241, 236, 226, 0.92);
+  box-shadow: 0 6px 18px rgba(60, 50, 30, 0.1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#root .sub {
+  left: 192px;
+  width: 1536px;
+  top: 880px;
+  height: 92px;
+  font: 500 34px/1.45 var(--sans);
+}
+/* ambient: a warm wash blooms behind each scene and breathes a little */
+.lvglow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(201, 138, 30, 0.09), rgba(201, 138, 30, 0) 62%); opacity: 0; pointer-events: none; }
+
+/* camera rig (build.py): three nested full-frame wrappers so entry/exit, drift and punch-ins never fight */
+.cam { position: absolute; inset: 0; }
+.yt-cm-defocus { position: absolute; inset: 0; pointer-events: none; opacity: 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%); }
+
+.d{opacity:0}
+</style>
+<div id="root" data-composition-id="s10" data-start="0" data-duration="24.05" data-width="1920" data-height="1080">
+<div class="mark" data-layout-ignore><i></i>How Git Works</div>
+<div class="tag"><b>Ep 04</b>Every ref at once</div>
+<div class="lvglow" id="s10-glow" style="left:260px;top:-160px;width:1400px;height:1400px"></div>
+<div class="cam" id="s10-cam"><div class="cam" id="s10-drift"><div class="cam" id="s10-punch">
+<div id="s10-e1" class="panel d term" style="left:160px;top:170px;width:1100px;height:358px;overflow:hidden;"><div class="abs" style="left:0;top:0;width:1100px;height:50px;background:#e9e2d5;border-bottom:2px solid #d3cab8"></div><div class="abs" style="left:20px;top:19px;width:12px;height:12px;border-radius:50%;background:#d9826f"></div><div class="abs" style="left:40px;top:19px;width:12px;height:12px;border-radius:50%;background:#d8b25c"></div><div class="abs" style="left:60px;top:19px;width:12px;height:12px;border-radius:50%;background:#8fb487"></div><div class="abs" style="left:96px;top:0;height:50px;display:flex;align-items:center;font:500 20px/1 var(--mono);color:#625b4f">~/app</div><div id="s10-e1-r0" class="abs" style="left:24px;top:72px;white-space:pre;font:500 22px/33px var(--mono);color:#2e323c"><span style="color:#11655f;font-weight:700">$ </span><span style="color:#a83a22">git</span> for-each-ref --format=<span style="color:#11655f">&#x27;%(objectname:short) %(objecttype) %(refname)&#x27;</span></div><div id="s10-e1-r1" class="abs" style="left:24px;top:105px;width:1052px;white-space:pre;overflow:hidden;font:400 22px/33px var(--mono);color:#11655f;">be8ba99 commit refs/heads/feature</div><div id="s10-e1-r2" class="abs" style="left:24px;top:138px;width:1052px;white-space:pre;overflow:hidden;font:400 22px/33px var(--mono);color:#11655f;">13ecba3 commit refs/heads/main</div><div id="s10-e1-r3" class="abs" style="left:24px;top:171px;width:1052px;white-space:pre;overflow:hidden;font:400 22px/33px var(--mono);color:#2a5e88;">13ecba3 commit refs/remotes/origin/HEAD</div><div id="s10-e1-r4" class="abs" style="left:24px;top:204px;width:1052px;white-space:pre;overflow:hidden;font:400 22px/33px var(--mono);color:#2a5e88;">be8ba99 commit refs/remotes/origin/feature</div><div id="s10-e1-r5" class="abs" style="left:24px;top:237px;width:1052px;white-space:pre;overflow:hidden;font:400 22px/33px var(--mono);color:#2a5e88;">13ecba3 commit refs/remotes/origin/main</div><div id="s10-e1-r6" class="abs" style="left:24px;top:270px;width:1052px;white-space:pre;overflow:hidden;font:400 22px/33px var(--mono);color:#a83a22;">ba7494f commit refs/tags/v0.1</div><div id="s10-e1-r7" class="abs" style="left:24px;top:303px;width:1052px;white-space:pre;overflow:hidden;font:400 22px/33px var(--mono);color:#6a52b0;">50e7438 tag refs/tags/v1.0</div></div>
+<div id="s10-e2" class="note d" style="left:1300px;top:220px;width:460px;font-size:28px"><span style="color:#11655f;font-family:var(--mono);margin-right:18px">●</span>refs/heads/</div>
+<div id="s10-e3" class="note d" style="left:1300px;top:278px;width:460px;font-size:28px"><span style="color:#2a5e88;font-family:var(--mono);margin-right:18px">●</span>refs/remotes/</div>
+<div id="s10-e4" class="note d" style="left:1300px;top:336px;width:460px;font-size:28px"><span style="color:#6a52b0;font-family:var(--mono);margin-right:18px">●</span>refs/tags/</div>
+<div id="s10-e5" class="abs" data-layout-ignore style="left:164px;top:466px;width:375px;height:40px;opacity:0"><svg width="375" height="40" viewBox="0 0 375 40" style="overflow:visible"><path id="s10-e5-p" d="M6 8 L371 4 L367 34 L4 38 Z" stroke="#6a52b0" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="872" stroke-dashoffset="872"/></svg></div>
+<div id="s10-e6" class="note d" style="left:160px;top:650px;width:1600px;text-align:center;font:700 44px/1.15 var(--sans);letter-spacing:-0.02em;color:#2e323c"><span class="w" style="display:inline-block">All</span> <span class="w" style="display:inline-block">just</span> <span class="w" style="display:inline-block"><em>refs</em></span><span class="w" style="display:inline-block">,</span> <span class="w" style="display:inline-block">in</span> <span class="w" style="display:inline-block">different</span> <span class="w" style="display:inline-block">folders.</span></div>
+</div></div></div><div class="yt-cm-defocus" id="s10-defocus"></div>
+
+</div>
+<script>
+
+const WORDS = ["Git", "for", "each", "ref", "lists", "them", "all:", "two", "local", "branches,", "three", "remote-tracking", "refs,", "and", "two", "tags.", "Notice", "the", "types.", "Every", "ref", "points", "at", "a", "commit,", "except", "the", "annotated", "tag,", "which", "points", "at", "a", "tag", "object.", "Branches,", "tags", "and", "remotes", "are", "not", "different", "kinds", "of", "thing", "inside", "git.", "They", "are", "all", "refs,", "in", "different", "folders,", "following", "different", "conventions."];
+const WPS = 2.6;
+const WT = [0.45, 0.87, 1.06, 1.51, 1.96, 2.4, 2.82, 3.38, 3.55, 3.92, 4.86, 4.98, 5.76, 6.36, 6.48, 6.64, 7.57, 7.99, 8.19, 9.08, 9.19, 9.43, 9.9, 10.05, 10.45, 10.79, 11.24, 11.46, 12.14, 12.49, 12.72, 13.04, 13.2, 13.36, 13.73, 14.31, 15.24, 15.29, 15.53, 15.99, 16.2, 16.62, 17.05, 17.4, 17.54, 18.15, 18.38, 18.93, 19.11, 19.35, 19.45, 19.75, 19.78, 20.44, 20.73, 21.23, 21.85]; // real word start times from the narration, or null (then estimated from WPS)
+const LEAD = 0.4;
+const NORM = WORDS.map((w) => w.toLowerCase().replace(/[^a-z0-9']+/g, ""));
+function at(phrase, nth) {
+  const q = phrase.toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z0-9']+/g, "")).filter(Boolean);
+  let hit = 0;
+  for (let i = 0; i + q.length <= NORM.length; i++) {
+    let ok = true;
+    for (let j = 0; j < q.length; j++) if (NORM[i + j] !== q[j]) { ok = false; break; }
+    if (ok) { if (hit === (nth || 0)) return WT ? WT[i] : LEAD + i / WPS; hit++; }
+  }
+  throw new Error("cue not found in narration: " + phrase);
+}
+const tl = gsap.timeline({ paused: true });
+function show(sel, t, o) {
+  o = o || {};
+  return tl.fromTo(sel, { opacity: 0, y: o.y === undefined ? 18 : o.y, x: o.x || 0 },
+    { opacity: 1, y: 0, x: 0, duration: o.d || 0.5, ease: "power3.out" }, t);
+}
+function hide(sel, t, d) {
+  return tl.to(sel, { opacity: 0, duration: d || 0.4, ease: "power2.in" }, t);
+}
+// yt-camera-move (HyperFrames registry): punch-in / camera move on a wrapper, reset, and an edge-defocus pulse
+function ytCameraMove(tl, target, at, opts) {
+  opts = opts || {};
+  var dur = opts.dur === undefined ? 1.2 : opts.dur;
+  gsap.set(target, { transformPerspective: 1200, transformOrigin: opts.origin || "50% 50%" });
+  tl.to(target, { scale: 1 + (opts.zoom === undefined ? 0.11 : opts.zoom), x: opts.slideX || 0, y: opts.slideY || 0,
+    rotationX: opts.tilt || 0, rotationY: opts.pan || 0, rotation: opts.roll || 0, duration: dur, ease: opts.ease || "power2.inOut" }, at);
+}
+function ytCameraReset(tl, target, at, opts) {
+  opts = opts || {};
+  tl.to(target, { scale: 1, x: 0, y: 0, rotationX: 0, rotationY: 0, rotation: 0, duration: opts.dur === undefined ? 1.2 : opts.dur,
+    ease: opts.ease || "power2.inOut" }, at);
+}
+function ytDefocusPulse(tl, target, at, dur) {
+  dur = dur === undefined ? 1.2 : dur;
+  tl.to(target, { opacity: 1, duration: dur * 0.45, ease: "power2.out" }, at);
+  tl.to(target, { opacity: 0, duration: dur * 0.55, ease: "power2.in" }, at + dur * 0.45);
+}
+
+function decodeText(sel, finalText, t, dur) {
+  const el = document.querySelector(sel); const G = "0123456789abcdef"; const n = finalText.length; const p = { v: 0 };
+  tl.fromTo(p, { v: 0 }, { v: 1, duration: dur, ease: "none", onUpdate: () => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const f = 0.25 + 0.75 * i / Math.max(1, n - 1); const ch = finalText[i];
+      s += (p.v >= f || ch === " ") ? ch : G[(i * 7 + Math.floor(p.v * 48) + ch.charCodeAt(0)) % 16];
+    }
+    el.textContent = s; } }, t);
+}
+
+const DUR = 24.05;
+tl.fromTo("#s10-glow", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 1.6, ease: "sine.out" }, 0);
+tl.to("#s10-glow", { scale: 1.06, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 8 }, 1.6);
+tl.fromTo("#s10-cam", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0);
+tl.fromTo("#s10-drift", { scale: 1, x: 0 }, { scale: 1.035, x: -18, duration: DUR, ease: "sine.inOut" }, 0);
+tl.to("#s10-cam", { opacity: 0, scale: 1.2, filter: "blur(12px)", duration: 0.45, ease: "power2.in" }, DUR - 0.45);
+
+tl.fromTo("#s10-e1", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, at("Git for each ref lists", 0));
+tl.fromTo("#s10-e1-r0", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 1.1, ease: "steps(74)" }, at("Git for each ref lists", 0));
+tl.fromTo("#s10-e1-r1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("two local branches", 0));
+tl.fromTo("#s10-e1-r2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("two local branches", 0));
+tl.fromTo("#s10-e1-r3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("three remote-tracking refs", 0));
+tl.fromTo("#s10-e1-r4", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("three remote-tracking refs", 0));
+tl.fromTo("#s10-e1-r5", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("three remote-tracking refs", 0));
+tl.fromTo("#s10-e1-r6", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("and two tags", 0));
+tl.fromTo("#s10-e1-r7", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("and two tags", 0));
+tl.fromTo("#s10-e2", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, at("two local branches", 0));
+tl.fromTo("#s10-e3", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, at("three remote-tracking refs", 0));
+tl.fromTo("#s10-e4", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, at("and two tags", 0));
+tl.set("#s10-e5", { opacity: 1 }, at("except the annotated tag", 0));
+tl.fromTo("#s10-e5-p", { strokeDashoffset: 872 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, at("except the annotated tag", 0));
+tl.set("#s10-e6", { opacity: 1 }, at("They are all refs", 0));
+tl.fromTo("#s10-e6 .w", { opacity: 0, x: 70, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out", stagger: 0.07 }, at("They are all refs", 0));
+
+
+tl.set({}, {}, DUR);
+window.__timelines["s10"] = tl;
+</script>
+</template>

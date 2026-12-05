@@ -1,0 +1,131 @@
+{
+ "title": "How Git Works 01: Hashing and objects",
+ "format": "landscape",
+ "wps": 2.6,
+ "lead": 0.4,
+ "tail": 1.2,
+ "mark": "How Git Works",
+ "facts": "../../demo/out/ep01.json",
+ "notes": "Narrated with Fish (6213fa0a...) on 2026-11-26 at the user's request.",
+ "scenes": [
+  {
+   "id": "s01",
+   "yt_chapter": "Welcome: the series"
+  },
+  {
+   "id": "s02",
+   "yt_chapter": "Hash functions"
+  },
+  {
+   "id": "s03",
+   "yt_chapter": "SHA-1"
+  },
+  {
+   "id": "s04",
+   "yt_chapter": "Collisions"
+  },
+  {
+   "id": "s05",
+   "yt_chapter": "git hash-object"
+  },
+  {
+   "id": "s06",
+   "yt_chapter": "The header"
+  },
+  {
+   "id": "s07",
+   "yt_chapter": "Content addressing"
+  },
+  {
+   "id": "s08",
+   "yt_chapter": "Writing an object"
+  },
+  {
+   "id": "s09"
+  },
+  {
+   "id": "s10",
+   "yt_chapter": "Inside an object file"
+  },
+  {
+   "id": "s11",
+   "yt_chapter": "git cat-file"
+  },
+  {
+   "id": "s11b",
+   "yt_chapter": "How short can a hash get?"
+  },
+  {
+   "id": "s12",
+   "yt_chapter": "Blobs"
+  },
+  {
+   "id": "s13",
+   "yt_chapter": "Trees"
+  },
+  {
+   "id": "s14"
+  },
+  {
+   "id": "s15"
+  },
+  {
+   "id": "s16",
+   "yt_chapter": "Commits"
+  },
+  {
+   "id": "s17"
+  },
+  {
+   "id": "s18",
+   "yt_chapter": "Parents"
+  },
+  {
+   "id": "s19",
+   "yt_chapter": "The chain of hashes"
+  },
+  {
+   "id": "s20",
+   "yt_chapter": "The rename, explained"
+  },
+  {
+   "id": "s21"
+  },
+  {
+   "id": "s22",
+   "yt_chapter": "A commit by hand"
+  },
+  {
+   "id": "s23",
+   "yt_chapter": "Porcelain and plumbing"
+  },
+  {
+   "id": "s24",
+   "yt_chapter": "Tags"
+  },
+  {
+   "id": "s25",
+   "yt_chapter": "Famous hashes"
+  },
+  {
+   "id": "s26",
+   "yt_chapter": "SHA-256"
+  },
+  {
+   "id": "s27",
+   "yt_chapter": "Recap"
+  }
+ ],
+ "voice": {
+  "provider": "fish",
+  "style_tags": [
+   "[upbeat, confident]",
+   "[intrigued]",
+   "[bright, brisk]",
+   "[emphatic, punchy]",
+   "[warm, energetic]"
+  ],
+  "notes": "Same Fish clone and style tags as whambam-explainer (approved there 2026-11-17)."
+ },
+ "captions": true
+}

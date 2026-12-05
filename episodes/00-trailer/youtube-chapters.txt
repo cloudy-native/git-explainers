@@ -1,0 +1,10 @@
+0:00 git init
+0:24 What happens when you commit?
+0:50 A key-value store
+1:21 Four kinds of object
+1:51 A commit is a snapshot
+2:17 History is a graph
+2:45 Branches are names
+3:12 The road map
+3:39 Open the box
+3:56 The first commit

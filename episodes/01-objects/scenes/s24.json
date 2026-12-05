@@ -1,0 +1,11 @@
+{"els": [
+ {"type": "term", "x": 160, "y": 170, "w": 1000, "size": 28, "title": "~/hello", "at": "Here is ours",
+  "lines": [{"cmd": "git cat-file -p v1.0", "at": "Here is ours"},
+            {"print": "{{tag_cat}}", "at": "pointing at our second"}]},
+ {"type": "hash", "x": 160, "y": 600, "size": 34, "text": "{{tag_hash}}", "tone": "tag", "short": 7, "label": "THE TAG'S OWN HASH", "at": "It has its own hash"},
+ {"type": "dag", "r": 30, "nodes": [
+   {"id": "c1", "x": 1300, "y": 380, "label": "{{c1_short}}", "at": "An annotated tag"},
+   {"id": "c2", "x": 1600, "y": 380, "label": "{{c2_short}}", "parents": ["c1"], "at": "An annotated tag"}],
+  "refs": [{"name": "v1.0", "node": "c2", "tone": "tag", "at": "Here is ours"}, {"name": "main", "node": "c2", "side": "down", "at": "An annotated tag"}]},
+ {"type": "chip", "x": 1220, "y": 640, "w": 540, "h": 80, "size": 26, "text": "lightweight tag = just a name", "tone": "muted", "at": "A lightweight tag"}
+]}

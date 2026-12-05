@@ -1,0 +1,73 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 170,
+   "w": 900,
+   "size": 28,
+   "title": "~/greet",
+   "at": "Git ls-files dash dash debug",
+   "lines": [
+    {
+     "cmd": "git ls-files --debug greet.py",
+     "at": "Git ls-files dash dash debug"
+    },
+    {
+     "print": "greet.py\n  ctime: 1795697564:843643396\n  mtime: 1795697564:843643396\n  dev: 16777239\tino: 4189908\n  uid: 501\tgid: 20\n  size: 45\tflags: 0",
+     "at": "shows them"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 160,
+   "y": 612,
+   "w": 900,
+   "size": 22,
+   "font": "mono",
+   "color": "muted",
+   "text": "REAL VALUES FROM THE DEMO MACHINE",
+   "at": "shows them"
+  },
+  {
+   "type": "flow",
+   "x": 160,
+   "y": 660,
+   "w": 1600,
+   "h": 140,
+   "title_size": 30,
+   "sub_size": 22,
+   "items": [
+    {
+     "title": "stat() the file",
+     "sub": "ask the OS: time, size, inode",
+     "tone": "ref",
+     "at": "Instead git asks the operating"
+    },
+    {
+     "title": "same as index?",
+     "sub": "compare stored details",
+     "tone": "tree",
+     "at": "if they match what the index"
+    },
+    {
+     "title": "skip it",
+     "sub": "no read, no hash",
+     "tone": "blob",
+     "at": "without reading a byte"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "x": 1120,
+   "y": 230,
+   "w": 640,
+   "align": "left",
+   "size": 52,
+   "text": "Fast status:\n*don't read*\nwhat didn't change.",
+   "at": "This is the secret"
+  }
+ ]
+}

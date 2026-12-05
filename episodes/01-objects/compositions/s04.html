@@ -1,0 +1,345 @@
+<template>
+<style>
+/* How Git Works: the "Plumbing" look.
+   Light and airy but low-glare: dim paper (never white), soft ink (never black), muted accents, no bright flashes.
+   Every git object type owns one colour: blob amber, tree teal, commit vermilion, tag violet, ref blue.
+   Inter for words, JetBrains Mono for hashes/paths/terminal, Playfair Display italic for the emphasised word.
+   Inlined into every scene by tools/build.py; rules on root.L or root.V (with the hash) apply to one format only. */
+#root {
+  --ground: #e5dfd2;
+  --paper: #ece6da;
+  --panel: #f1ece2;
+  --line: #d3cab8;
+  --ink: #2e323c;
+  --ink2: #4a4e58;
+  --muted: #625b4f;
+  --blob: #8a5a08;
+  --tree: #11655f;
+  --commit: #a83a22;
+  --tag: #6a52b0;
+  --ref: #2a5e88;
+  --sans: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --serif: "Playfair Display", serif;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+#root * {
+  box-sizing: border-box;
+}
+.abs {
+  position: absolute;
+}
+em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--commit);
+  letter-spacing: 0;
+}
+
+/* running header: a small branch glyph + series name; episode pill + scene title */
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 600 22px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tag b {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 19px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 19px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mark i {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+  margin-right: 6px;
+  background:
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 0 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 12px 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--tree) 4px, transparent 4.6px) 24px 0 / 10px 10px no-repeat;
+}
+#root .tag { left: 96px; top: 52px; }
+#root .mark { right: 96px; top: 62px; }
+/* labels, chips, panels, notes */
+.lbl {
+  position: absolute;
+  font: 600 22px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.panel {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(60, 50, 30, 0.08);
+}
+.note {
+  position: absolute;
+  font: 400 30px/1.35 var(--sans);
+  color: var(--ink);
+}
+
+/* git objects: a card with a coloured type tab */
+.obj {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #f3eee5;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(60, 50, 30, 0.09);
+}
+.objtype {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  font: 700 18px/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: #f3eee5;
+}
+.ficon {
+  display: inline-block;
+  height: 22px;
+  border: 2px solid;
+}
+.fguide {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  background: var(--line);
+}
+.term { background: #f4efe6; }
+.dagdot {
+  position: absolute;
+  border-radius: 50%;
+  border: 5px solid;
+}
+.refpill {
+  height: 44px;
+  border: 2px solid;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 22px/1 var(--mono);
+}
+.refstem {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+}
+
+/* bar chart rows */
+.bar-track {
+  position: absolute;
+  border-radius: 10px;
+  background: rgba(125, 118, 104, 0.12);
+}
+.bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px;
+  transform-origin: left center;
+}
+
+/* subtitles (drafts only until narration): soft paper pill, ink text */
+.sub {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0;
+}
+.sub span {
+  padding: 8px 20px;
+  border-radius: 10px;
+  background: rgba(241, 236, 226, 0.92);
+  box-shadow: 0 6px 18px rgba(60, 50, 30, 0.1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#root .sub {
+  left: 192px;
+  width: 1536px;
+  top: 880px;
+  height: 92px;
+  font: 500 34px/1.45 var(--sans);
+}
+/* ambient: a warm wash blooms behind each scene and breathes a little */
+.lvglow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(201, 138, 30, 0.09), rgba(201, 138, 30, 0) 62%); opacity: 0; pointer-events: none; }
+
+/* camera rig (build.py): three nested full-frame wrappers so entry/exit, drift and punch-ins never fight */
+.cam { position: absolute; inset: 0; }
+.yt-cm-defocus { position: absolute; inset: 0; pointer-events: none; opacity: 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%); }
+
+.d{opacity:0}
+</style>
+<div id="root" data-composition-id="s04" data-start="0" data-duration="42.6" data-width="1920" data-height="1080">
+<div class="mark" data-layout-ignore><i></i>How Git Works</div>
+<div class="tag"><b>Ep 01</b>Collisions</div>
+<div class="lvglow" id="s04-glow" style="left:260px;top:-160px;width:1400px;height:1400px"></div>
+<div class="cam" id="s04-cam"><div class="cam" id="s04-drift"><div class="cam" id="s04-punch">
+<div id="s04-e1" class="note d" style="left:160px;top:170px;width:1600px;text-align:center;font:700 64px/1.15 var(--sans);letter-spacing:-0.02em;color:#2e323c"><span class="w" style="display:inline-block">Same</span> <span class="w" style="display:inline-block">hash,</span> <span class="w" style="display:inline-block">different</span> <span class="w" style="display:inline-block">input:</span> <span class="w" style="display:inline-block">a</span> <span class="w" style="display:inline-block"><em>collision</em></span><span class="w" style="display:inline-block">.</span></div>
+<div id="s04-e2" class="note d" style="left:160px;top:330px;width:1600px;text-align:center;font-family:var(--sans);font-weight:400;font-size:32px;color:#625b4f">infinitely many inputs → finitely many hashes → collisions must exist</div>
+<div id="s04-e3-h" class="abs d" style="left:260px;top:330px;width:1400px;height:70px;border:2px solid #b9ae98;border-radius:12px;background:#f1ece2;color:#625b4f"><div class="abs" style="left:18px;top:0;width:324px;height:70px;text-align:left;font:700 28px/70px var(--mono)">when</div><div class="abs" style="left:378px;top:0;width:1004px;height:70px;text-align:left;font:700 28px/70px var(--mono)">what</div></div>
+<div id="s04-e3-r0" class="abs d" style="left:260px;top:410px;width:1400px;height:70px;border:2px solid #d3cab8;border-radius:12px;background:#f1ece2;color:#2e323c"><div class="abs" style="left:18px;top:0;width:324px;height:70px;text-align:left;font:500 28px/70px var(--mono)">Feb 2017</div><div class="abs" style="left:378px;top:0;width:1004px;height:70px;text-align:left;font:500 28px/70px var(--mono)">SHAttered: first SHA-1 collision · Google + CWI Amsterdam</div></div>
+<div id="s04-e3-r1" class="abs d" style="left:260px;top:490px;width:1400px;height:70px;border:2px solid #d3cab8;border-radius:12px;background:#f1ece2;color:#2e323c"><div class="abs" style="left:18px;top:0;width:324px;height:70px;text-align:left;font:500 28px/70px var(--mono)">~2⁶³</div><div class="abs" style="left:378px;top:0;width:1004px;height:70px;text-align:left;font:500 28px/70px var(--mono)">SHA-1 computations · 9 quintillion</div></div>
+<div id="s04-e3-r2" class="abs d" style="left:260px;top:570px;width:1400px;height:70px;border:2px solid #d3cab8;border-radius:12px;background:#f1ece2;color:#2e323c"><div class="abs" style="left:18px;top:0;width:324px;height:70px;text-align:left;font:500 28px/70px var(--mono)">git 2.13</div><div class="abs" style="left:378px;top:0;width:1004px;height:70px;text-align:left;font:500 28px/70px var(--mono)">hardened SHA-1: detects the attack</div></div>
+<div id="s04-e3-r3" class="abs d" style="left:260px;top:650px;width:1400px;height:70px;border:2px solid #d3cab8;border-radius:12px;background:#f1ece2;color:#2e323c"><div class="abs" style="left:18px;top:0;width:324px;height:70px;text-align:left;font:500 28px/70px var(--mono)">git 2.29</div><div class="abs" style="left:378px;top:0;width:1004px;height:70px;text-align:left;font:500 28px/70px var(--mono)">--object-format=sha256</div></div>
+</div></div></div><div class="yt-cm-defocus" id="s04-defocus"></div>
+<div class="sub" id="s04-sub0"><span>Two different inputs with the same hash are called a collision.</span></div>
+<div class="sub" id="s04-sub1"><span>They must exist, because there are infinitely many inputs and only finitely</span></div>
+<div class="sub" id="s04-sub2"><span>many hashes.</span></div>
+<div class="sub" id="s04-sub3"><span>The question is whether anyone can find one.</span></div>
+<div class="sub" id="s04-sub4"><span>In February twenty seventeen, researchers at Google and CWI Amsterdam published the</span></div>
+<div class="sub" id="s04-sub5"><span>first real SHA one collision,</span></div>
+<div class="sub" id="s04-sub6"><span>two different PDF files, after about nine quintillion hash computations.</span></div>
+<div class="sub" id="s04-sub7"><span>Git responded within months:</span></div>
+<div class="sub" id="s04-sub8"><span>version two point thirteen made a hardened SHA one,</span></div>
+<div class="sub" id="s04-sub9"><span>which detects that attack, the default.</span></div>
+<div class="sub" id="s04-sub10"><span>And version two point twenty nine completed an option to use SHA</span></div>
+<div class="sub" id="s04-sub11"><span>two fifty six instead.</span></div>
+<div class="sub" id="s04-sub12"><span>We will come back to that at the end.</span></div>
+</div>
+<script>
+
+const WORDS = ["Two", "different", "inputs", "with", "the", "same", "hash", "are", "called", "a", "collision.", "They", "must", "exist,", "because", "there", "are", "infinitely", "many", "inputs", "and", "only", "finitely", "many", "hashes.", "The", "question", "is", "whether", "anyone", "can", "find", "one.", "In", "February", "twenty", "seventeen,", "researchers", "at", "Google", "and", "CWI", "Amsterdam", "published", "the", "first", "real", "SHA", "one", "collision,", "two", "different", "PDF", "files,", "after", "about", "nine", "quintillion", "hash", "computations.", "Git", "responded", "within", "months:", "version", "two", "point", "thirteen", "made", "a", "hardened", "SHA", "one,", "which", "detects", "that", "attack,", "the", "default.", "And", "version", "two", "point", "twenty", "nine", "completed", "an", "option", "to", "use", "SHA", "two", "fifty", "six", "instead.", "We", "will", "come", "back", "to", "that", "at", "the", "end."];
+const WPS = 2.6;
+const WT = [0.51, 0.58, 1.12, 1.52, 1.72, 1.9, 2.14, 2.41, 2.5, 3.01, 3.09, 4.07, 4.24, 4.51, 4.87, 5.39, 5.72, 5.93, 6.64, 6.92, 7.49, 7.56, 7.92, 8.65, 9.0, 9.95, 10.08, 10.71, 10.87, 11.42, 11.89, 12.13, 12.45, 13.07, 13.12, 13.7, 14.167, 14.9, 15.79, 15.95, 16.49, 16.67, 16.91, 17.65, 18.37, 18.61, 19.01, 19.31, 19.83, 19.97, 20.88, 21.15, 21.89, 22.13, 22.55, 23.25, 23.39, 23.71, 24.64, 24.97, 26.26, 26.47, 27.16, 27.62, 28.24, 28.74, 28.974, 29.324, 29.85, 29.98, 30.05, 30.59, 31.01, 31.19, 31.57, 32.16, 32.32, 32.99, 33.14, 33.92, 34.18, 34.78, 34.971, 35.257, 35.591, 35.83, 36.62, 36.79, 37.32, 37.57, 37.74, 37.993, 38.247, 38.627, 38.88, 39.62, 39.93, 40.15, 40.37, 40.63, 40.7, 40.94, 41.07, 41.19]; // real word start times from the narration, or null (then estimated from WPS)
+const LEAD = 0.4;
+const NORM = WORDS.map((w) => w.toLowerCase().replace(/[^a-z0-9']+/g, ""));
+function at(phrase, nth) {
+  const q = phrase.toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z0-9']+/g, "")).filter(Boolean);
+  let hit = 0;
+  for (let i = 0; i + q.length <= NORM.length; i++) {
+    let ok = true;
+    for (let j = 0; j < q.length; j++) if (NORM[i + j] !== q[j]) { ok = false; break; }
+    if (ok) { if (hit === (nth || 0)) return WT ? WT[i] : LEAD + i / WPS; hit++; }
+  }
+  throw new Error("cue not found in narration: " + phrase);
+}
+const tl = gsap.timeline({ paused: true });
+function show(sel, t, o) {
+  o = o || {};
+  return tl.fromTo(sel, { opacity: 0, y: o.y === undefined ? 18 : o.y, x: o.x || 0 },
+    { opacity: 1, y: 0, x: 0, duration: o.d || 0.5, ease: "power3.out" }, t);
+}
+function hide(sel, t, d) {
+  return tl.to(sel, { opacity: 0, duration: d || 0.4, ease: "power2.in" }, t);
+}
+// yt-camera-move (HyperFrames registry): punch-in / camera move on a wrapper, reset, and an edge-defocus pulse
+function ytCameraMove(tl, target, at, opts) {
+  opts = opts || {};
+  var dur = opts.dur === undefined ? 1.2 : opts.dur;
+  gsap.set(target, { transformPerspective: 1200, transformOrigin: opts.origin || "50% 50%" });
+  tl.to(target, { scale: 1 + (opts.zoom === undefined ? 0.11 : opts.zoom), x: opts.slideX || 0, y: opts.slideY || 0,
+    rotationX: opts.tilt || 0, rotationY: opts.pan || 0, rotation: opts.roll || 0, duration: dur, ease: opts.ease || "power2.inOut" }, at);
+}
+function ytCameraReset(tl, target, at, opts) {
+  opts = opts || {};
+  tl.to(target, { scale: 1, x: 0, y: 0, rotationX: 0, rotationY: 0, rotation: 0, duration: opts.dur === undefined ? 1.2 : opts.dur,
+    ease: opts.ease || "power2.inOut" }, at);
+}
+function ytDefocusPulse(tl, target, at, dur) {
+  dur = dur === undefined ? 1.2 : dur;
+  tl.to(target, { opacity: 1, duration: dur * 0.45, ease: "power2.out" }, at);
+  tl.to(target, { opacity: 0, duration: dur * 0.55, ease: "power2.in" }, at + dur * 0.45);
+}
+
+function decodeText(sel, finalText, t, dur) {
+  const el = document.querySelector(sel); const G = "0123456789abcdef"; const n = finalText.length; const p = { v: 0 };
+  tl.fromTo(p, { v: 0 }, { v: 1, duration: dur, ease: "none", onUpdate: () => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const f = 0.25 + 0.75 * i / Math.max(1, n - 1); const ch = finalText[i];
+      s += (p.v >= f || ch === " ") ? ch : G[(i * 7 + Math.floor(p.v * 48) + ch.charCodeAt(0)) % 16];
+    }
+    el.textContent = s; } }, t);
+}
+
+const DUR = 42.6;
+tl.fromTo("#s04-glow", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 1.6, ease: "sine.out" }, 0);
+tl.to("#s04-glow", { scale: 1.06, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 15 }, 1.6);
+tl.fromTo("#s04-cam", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0);
+tl.fromTo("#s04-drift", { scale: 1, x: 0 }, { scale: 1.035, x: -18, duration: DUR, ease: "sine.inOut" }, 0);
+tl.to("#s04-cam", { opacity: 0, scale: 1.2, filter: "blur(12px)", duration: 0.45, ease: "power2.in" }, DUR - 0.45);
+
+tl.set("#s04-e1", { opacity: 1 }, at("Two different inputs", 0));
+tl.fromTo("#s04-e1 .w", { opacity: 0, x: 70, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out", stagger: 0.07 }, at("Two different inputs", 0));
+tl.fromTo("#s04-e2", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, at("They must exist", 0));
+tl.to("#s04-e2", { opacity: 0, scale: 0.96, filter: "blur(6px)", duration: 0.4, ease: "power2.in" }, at("In February", 0));
+tl.fromTo("#s04-e3-h", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, at("In February twenty seventeen", 0));
+tl.fromTo("#s04-e3-r0", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, at("In February twenty seventeen", 0));
+tl.fromTo("#s04-e3-r1", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, at("nine quintillion", 0));
+tl.fromTo("#s04-e3-r2", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, at("version two point thirteen", 0));
+tl.fromTo("#s04-e3-r3", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, at("version two point twenty nine", 0));
+tl.to("#s04-e3-r3", { borderColor: "#11655f", backgroundColor: "rgba(31,127,121,0.11)", duration: 0.4 }, at("We will come back", 0));
+tl.fromTo("#s04-e3-r3", { scale: 1 }, { scale: 1.03, duration: 0.16, ease: "power2.out", yoyo: true, repeat: 1 }, at("We will come back", 0));
+
+tl.fromTo("#s04-sub0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 0.510);tl.to("#s04-sub0", { opacity: 0, duration: 0.12, ease: "none" }, 3.790);
+tl.fromTo("#s04-sub1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 4.070);tl.to("#s04-sub1", { opacity: 0, duration: 0.12, ease: "none" }, 8.110);
+tl.fromTo("#s04-sub2", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 8.650);tl.to("#s04-sub2", { opacity: 0, duration: 0.12, ease: "none" }, 9.670);
+tl.fromTo("#s04-sub3", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 9.950);tl.to("#s04-sub3", { opacity: 0, duration: 0.12, ease: "none" }, 12.690);
+tl.fromTo("#s04-sub4", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 13.070);tl.to("#s04-sub4", { opacity: 0, duration: 0.12, ease: "none" }, 18.440);
+tl.fromTo("#s04-sub5", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 18.610);tl.to("#s04-sub5", { opacity: 0, duration: 0.12, ease: "none" }, 20.710);
+tl.fromTo("#s04-sub6", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 20.880);tl.to("#s04-sub6", { opacity: 0, duration: 0.12, ease: "none" }, 26.090);
+tl.fromTo("#s04-sub7", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 26.260);tl.to("#s04-sub7", { opacity: 0, duration: 0.12, ease: "none" }, 28.050);
+tl.fromTo("#s04-sub8", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 28.240);tl.to("#s04-sub8", { opacity: 0, duration: 0.12, ease: "none" }, 31.020);
+tl.fromTo("#s04-sub9", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 31.190);tl.to("#s04-sub9", { opacity: 0, duration: 0.12, ease: "none" }, 33.750);
+tl.fromTo("#s04-sub10", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 33.920);tl.to("#s04-sub10", { opacity: 0, duration: 0.12, ease: "none" }, 37.823);
+tl.fromTo("#s04-sub11", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 37.993);tl.to("#s04-sub11", { opacity: 0, duration: 0.12, ease: "none" }, 39.450);
+tl.fromTo("#s04-sub12", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 39.620);tl.to("#s04-sub12", { opacity: 0, duration: 0.12, ease: "none" }, 41.230);
+tl.set({}, {}, DUR);
+window.__timelines["s04"] = tl;
+</script>
+</template>

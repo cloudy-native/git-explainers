@@ -1,0 +1,121 @@
+{
+ "els": [
+  {
+   "type": "dag",
+   "r": 28,
+   "nodes": [
+    {
+     "id": "c1",
+     "x": 360,
+     "y": 330,
+     "label": "ba7494f",
+     "sub": "Start the app",
+     "at": 0.3,
+     "delay": 0.0
+    },
+    {
+     "id": "c2",
+     "x": 690,
+     "y": 330,
+     "label": "863136a",
+     "sub": "Add login",
+     "at": 0.3,
+     "delay": 0.15,
+     "parents": [
+      "c1"
+     ]
+    },
+    {
+     "id": "c3",
+     "x": 1020,
+     "y": 330,
+     "label": "13ecba3",
+     "sub": "Add logout",
+     "at": 0.3,
+     "delay": 0.3,
+     "parents": [
+      "c2"
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "name": "main",
+     "node": "c3",
+     "at": 0.4
+    },
+    {
+     "name": "HEAD",
+     "node": "c3",
+     "tone": "commit",
+     "lift": -70,
+     "at": "That is the job of HEAD"
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 520,
+   "w": 900,
+   "size": 28,
+   "title": "~/app",
+   "at": "a file directly inside",
+   "lines": [
+    {
+     "cmd": "cat .git/HEAD",
+     "at": "a file directly inside"
+    },
+    {
+     "print": "ref: refs/heads/main",
+     "tone": "ref",
+     "at": "It says ref colon"
+    },
+    {
+     "cmd": "git symbolic-ref HEAD",
+     "at": "Git calls this a symbolic"
+    },
+    {
+     "print": "refs/heads/main",
+     "tone": "ref",
+     "at": "Git calls this a symbolic",
+     "delay": 0.6
+    }
+   ]
+  },
+  {
+   "type": "flow",
+   "x": 1120,
+   "y": 540,
+   "w": 640,
+   "h": 110,
+   "gap": 40,
+   "title_size": 26,
+   "sub_size": 20,
+   "items": [
+    {
+     "title": "HEAD",
+     "sub": "names a branch",
+     "tone": "commit",
+     "at": "HEAD names your current"
+    },
+    {
+     "title": "main",
+     "sub": "names a commit",
+     "tone": "ref",
+     "at": "and the branch names"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 1120,
+   "y": 690,
+   "w": 640,
+   "size": 28,
+   "color": "ink",
+   "text": "a pointer to a *pointer*",
+   "at": "a pointer to a pointer"
+  }
+ ]
+}

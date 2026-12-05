@@ -1,0 +1,101 @@
+{
+ "els": [
+  {
+   "type": "dag",
+   "r": 28,
+   "nodes": [
+    {
+     "id": "c1",
+     "x": 360,
+     "y": 330,
+     "label": "ba7494f",
+     "sub": "Start the app",
+     "at": 0.3,
+     "delay": 0.0
+    },
+    {
+     "id": "c2",
+     "x": 690,
+     "y": 330,
+     "label": "863136a",
+     "sub": "Add login",
+     "at": 0.3,
+     "delay": 0.15,
+     "parents": [
+      "c1"
+     ]
+    },
+    {
+     "id": "c3",
+     "x": 1020,
+     "y": 330,
+     "label": "13ecba3",
+     "sub": "Add logout",
+     "at": 0.3,
+     "delay": 0.3,
+     "parents": [
+      "c2"
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "name": "main",
+     "node": "c1",
+     "at": 0.4,
+     "moves": [
+      {
+       "node": "c3",
+       "at": "The branch jumps back"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 480,
+   "w": 1600,
+   "size": 27,
+   "title": "~/oops",
+   "at": "So the fix is one command",
+   "lines": [
+    {
+     "cmd": "git reset --hard HEAD@{1}",
+     "at": "Reset dash dash hard to HEAD"
+    },
+    {
+     "cmd": "git log --oneline",
+     "at": "git log shows all three"
+    },
+    {
+     "print": "13ecba3 Add logout\n863136a Add login\nba7494f Start the app",
+     "tone": "tree",
+     "at": "git log shows all three",
+     "delay": 0.5
+    },
+    {
+     "cmd": "git reflog -2",
+     "at": "Even the rescue is recorded"
+    },
+    {
+     "print": "13ecba3 HEAD@{0}: reset: moving to HEAD@{1}\nba7494f HEAD@{1}: reset: moving to HEAD~2",
+     "tone": "ref",
+     "at": "the reflog now has a new"
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 1260,
+   "y": 160,
+   "w": 500,
+   "h": 70,
+   "size": 28,
+   "text": "undo the undo",
+   "tone": "tree",
+   "at": "You can undo the undo"
+  }
+ ]
+}

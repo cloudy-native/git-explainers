@@ -1,0 +1,75 @@
+{
+ "els": [
+  {
+   "type": "statement",
+   "y": 170,
+   "size": 80,
+   "text": "And *the twist*.",
+   "at": "And the twist",
+   "out": "In twenty sixteen"
+  },
+  {
+   "type": "split",
+   "y": 200,
+   "h": 260,
+   "at": "In twenty sixteen",
+   "left": {
+    "title": "2005",
+    "lines": [
+     "free BitKeeper licence",
+     "withdrawn"
+    ],
+    "tone": "red",
+    "at": "In twenty sixteen"
+   },
+   "right": {
+    "title": "2016",
+    "lines": [
+     "BitKeeper goes open source",
+     "(Apache licence)"
+    ],
+    "tone": "tree",
+    "at": "was released as open source"
+   }
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 520,
+   "w": 760,
+   "h": 80,
+   "size": 30,
+   "text": "git turns 20 · 2025",
+   "tone": "commit",
+   "at": "Git turned twenty"
+  },
+  {
+   "type": "strip",
+   "x": 1000,
+   "y": 520,
+   "w": 360,
+   "h": 80,
+   "gap": 40,
+   "size": 30,
+   "tokens": [
+    "Jujutsu",
+    "Sapling"
+   ],
+   "tones": [
+    "tag",
+    "ref"
+   ],
+   "at": "new tools like Jujutsu"
+  },
+  {
+   "type": "text",
+   "x": 1000,
+   "y": 620,
+   "w": 760,
+   "size": 26,
+   "color": "muted",
+   "text": "…still speaking git underneath",
+   "at": "still speaking git underneath"
+  }
+ ]
+}

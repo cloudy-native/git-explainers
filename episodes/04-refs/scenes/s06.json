@@ -1,0 +1,127 @@
+{
+ "els": [
+  {
+   "type": "dag",
+   "r": 28,
+   "nodes": [
+    {
+     "id": "c1",
+     "x": 360,
+     "y": 330,
+     "label": "ba7494f",
+     "sub": "Start the app",
+     "at": 0.3,
+     "delay": 0.0
+    },
+    {
+     "id": "c2",
+     "x": 690,
+     "y": 330,
+     "label": "863136a",
+     "sub": "Add login",
+     "at": 0.3,
+     "delay": 0.15,
+     "parents": [
+      "c1"
+     ]
+    },
+    {
+     "id": "c3",
+     "x": 1020,
+     "y": 330,
+     "label": "13ecba3",
+     "sub": "Add logout",
+     "at": 0.3,
+     "delay": 0.3,
+     "parents": [
+      "c2"
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "name": "main",
+     "node": "c3",
+     "at": 0.4
+    },
+    {
+     "name": "HEAD",
+     "node": "c3",
+     "tone": "commit",
+     "lift": -70,
+     "at": 0.4,
+     "moves": [
+      {
+       "node": "c2",
+       "at": "Switch directly to an older"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 520,
+   "w": 1000,
+   "size": 28,
+   "title": "~/app",
+   "at": "Switch directly to an older",
+   "lines": [
+    {
+     "cmd": "git switch --detach 863136a",
+     "at": "Switch directly to an older"
+    },
+    {
+     "cmd": "cat .git/HEAD",
+     "at": "It holds a raw commit"
+    },
+    {
+     "print": "863136a7c601fcec679f9f5663d8467f7c500f83",
+     "tone": "commit",
+     "at": "It holds a raw commit",
+     "delay": 0.5
+    },
+    {
+     "cmd": "git status",
+     "at": "Git status says HEAD"
+    },
+    {
+     "print": "HEAD detached at 863136a",
+     "tone": "commit",
+     "at": "Git status says HEAD",
+     "delay": 0.5
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "x": 1220,
+   "w": 540,
+   "y": 520,
+   "h": 130,
+   "cols": 1,
+   "gap": 20,
+   "title_size": 28,
+   "sub_size": 22,
+   "items": [
+    {
+     "title": "nothing is broken",
+     "lines": [
+      "look around, build, even commit"
+     ],
+     "tone": "tree",
+     "at": "Nothing is broken"
+    },
+    {
+     "title": "but…",
+     "lines": [
+      "new commits belong to no branch"
+     ],
+     "tone": "commit",
+     "at": "But new commits made here"
+    }
+   ]
+  }
+ ]
+}

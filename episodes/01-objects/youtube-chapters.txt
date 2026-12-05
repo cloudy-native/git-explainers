@@ -1,0 +1,23 @@
+0:00 Welcome: the series
+0:32 Hash functions
+1:05 SHA-1
+1:34 Collisions
+2:17 git hash-object
+2:47 The header
+3:17 Content addressing
+3:43 Writing an object
+4:42 Inside an object file
+5:12 git cat-file
+5:42 How short can a hash get?
+6:16 Blobs
+6:41 Trees
+8:09 Commits
+9:01 Parents
+9:25 The chain of hashes
+9:53 The rename, explained
+10:49 A commit by hand
+11:18 Porcelain and plumbing
+11:44 Tags
+12:14 Famous hashes
+12:40 SHA-256
+13:09 Recap

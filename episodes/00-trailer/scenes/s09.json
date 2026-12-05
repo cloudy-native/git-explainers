@@ -1,0 +1,72 @@
+{
+ "els": [
+  {
+   "type": "seriesinit",
+   "mode": "first",
+   "y": 760,
+   "at": 0.2,
+   "stations_at": 0.4,
+   "refs_at": 0.6,
+   "root_at": "this trailer is ours",
+   "root_hash": "{{main0_hash}}",
+   "root_msg": "{{main0_msg}}",
+   "move_at": "Main and HEAD now point",
+   "next_at": "episode one branches off",
+   "next_branch": "ep/01-objects",
+   "episodes": [
+    [
+     "01",
+     "Objects & hashing",
+     "blob"
+    ],
+    [
+     "02",
+     "Packfiles",
+     "blob"
+    ],
+    [
+     "03",
+     "The index",
+     "tree"
+    ],
+    [
+     "04",
+     "Refs & reflog",
+     "ref"
+    ],
+    [
+     "05",
+     "Diff algorithms",
+     "tree"
+    ],
+    [
+     "06",
+     "Merge",
+     "commit"
+    ],
+    [
+     "07",
+     "Rebase",
+     "commit"
+    ],
+    [
+     "08",
+     "Worktrees & stash",
+     "tag"
+    ],
+    [
+     "09",
+     "The wire",
+     "ref"
+    ]
+   ]
+  },
+  {
+   "type": "statement",
+   "y": 150,
+   "size": 64,
+   "text": "Next: *objects* and hashing.",
+   "at": "objects and hashing"
+  }
+ ]
+}

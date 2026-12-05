@@ -1,0 +1,99 @@
+{
+ "els": [
+  {
+   "type": "statement",
+   "y": 150,
+   "size": 56,
+   "text": "Store a *recipe*, not the whole thing.",
+   "at": "Here is the trick"
+  },
+  {
+   "type": "delta",
+   "x": 160,
+   "y": 330,
+   "w": 1600,
+   "bh": 74,
+   "gap": 170,
+   "at": "called its base",
+   "target_at": "The recipe has only two",
+   "base": [
+    {
+     "len": 30,
+     "text": "rows 1 – 900",
+     "tone": "blob"
+    },
+    {
+     "len": 3,
+     "text": "",
+     "tone": "blob"
+    },
+    {
+     "len": 40,
+     "text": "rows 904 – 2,100",
+     "tone": "blob"
+    },
+    {
+     "len": 27,
+     "text": "rows 2,101 – 3,000",
+     "tone": "blob"
+    }
+   ],
+   "target": [
+    {
+     "kind": "copy",
+     "len": 30,
+     "from": 0,
+     "text": "copy 0 + 27,000",
+     "at": "Copy, which says"
+    },
+    {
+     "kind": "insert",
+     "len": 3,
+     "text": "+",
+     "at": "And insert, which says"
+    },
+    {
+     "kind": "copy",
+     "len": 67,
+     "from": 33,
+     "text": "copy 27,100 + 53,000",
+     "at": "Copy, which says",
+     "delay": 0.4
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 720,
+   "w": 760,
+   "h": 80,
+   "size": 28,
+   "text": "copy: offset + length from the base",
+   "tone": "tree",
+   "at": "Copy, which says"
+  },
+  {
+   "type": "chip",
+   "x": 1000,
+   "y": 720,
+   "w": 760,
+   "h": 80,
+   "size": 28,
+   "text": "insert: brand new bytes",
+   "tone": "commit",
+   "at": "And insert, which says"
+  },
+  {
+   "type": "text",
+   "x": 160,
+   "y": 820,
+   "w": 1600,
+   "size": 22,
+   "color": "muted",
+   "font": "mono",
+   "text": "ILLUSTRATIVE OFFSETS",
+   "at": "The recipe has only two"
+  }
+ ]
+}

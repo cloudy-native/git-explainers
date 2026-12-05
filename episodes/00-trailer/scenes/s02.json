@@ -1,0 +1,106 @@
+{
+ "els": [
+  {
+   "type": "bgword",
+   "text": "key → value",
+   "y": 560
+  },
+  {
+   "type": "statement",
+   "y": 170,
+   "size": 72,
+   "text": "Git is a *key-value* store.",
+   "at": "git is a simple key-value"
+  },
+  {
+   "type": "box",
+   "x": 160,
+   "y": 380,
+   "w": 420,
+   "h": 170,
+   "title": "content",
+   "sub": "the bytes you hand it",
+   "tone": "blob",
+   "at": "You hand it some content"
+  },
+  {
+   "type": "arrow",
+   "x1": 600,
+   "y1": 465,
+   "x2": 780,
+   "y2": 465,
+   "tone": "muted",
+   "label": "SHA-1",
+   "at": "it hands back a key"
+  },
+  {
+   "type": "hash",
+   "x": 800,
+   "y": 420,
+   "w": 960,
+   "size": 34,
+   "text": "{{hello_hash}}",
+   "tone": "blob",
+   "label": "KEY · 40 HEX CHARACTERS",
+   "at": "it hands back a key"
+  },
+  {
+   "type": "clear",
+   "at": "Feed it the word hello"
+  },
+  {
+   "type": "term",
+   "x": 260,
+   "y": 220,
+   "w": 1400,
+   "size": 30,
+   "title": "any machine, any day",
+   "at": "Feed it the word hello",
+   "lines": [
+    {
+     "cmd": "echo hello | git hash-object --stdin",
+     "at": "Feed it the word hello"
+    },
+    {
+     "tone": "blob",
+     "at": "c e zero one",
+     "print": "{{hello_hash}}"
+    },
+    {
+     "cmd": "echo hello! | git hash-object --stdin",
+     "at": "Change one character"
+    },
+    {
+     "tone": "commit",
+     "at": "changes completely",
+     "print": "{{hello2_hash}}"
+    }
+   ]
+  },
+  {
+   "type": "marker",
+   "x": 280,
+   "y": 350,
+   "w": 740,
+   "h": 46,
+   "style": "underline",
+   "tone": "blob",
+   "at": "every time, on every"
+  },
+  {
+   "type": "statement",
+   "x": 160,
+   "y": 650,
+   "w": 1600,
+   "size": 56,
+   "text": "Same content, *same key*.",
+   "at": "Same content, same key"
+  },
+  {
+   "type": "camera",
+   "at": "That one idea",
+   "zoom": 0.07,
+   "slideY": -20
+  }
+ ]
+}

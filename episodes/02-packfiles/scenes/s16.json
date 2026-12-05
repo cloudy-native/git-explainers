@@ -1,0 +1,61 @@
+{
+ "els": [
+  {
+   "type": "cards",
+   "y": 200,
+   "h": 200,
+   "cols": 2,
+   "title_size": 36,
+   "sub_size": 26,
+   "items": [
+    {
+     "title": ".idx: sorted by name",
+     "lines": [
+      "name → where it starts in the pack"
+     ],
+     "tone": "ref",
+     "at": "The index is sorted by name"
+    },
+    {
+     "title": ".rev: pack order",
+     "lines": [
+      "position in pack → entry in the .idx"
+     ],
+     "tone": "tag",
+     "at": "The reverse index maps"
+    }
+   ]
+  },
+  {
+   "type": "strip",
+   "x": 160,
+   "y": 520,
+   "w": 300,
+   "h": 90,
+   "gap": 30,
+   "size": 30,
+   "tokens": [
+    "obj @ 1204",
+    "next @ 1248"
+   ],
+   "tones": [
+    "blob",
+    "muted"
+   ],
+   "label": "SIZE ON DISK = NEXT START − THIS START",
+   "at": "work out each object's size"
+  },
+  {
+   "type": "stat",
+   "x": 900,
+   "y": 500,
+   "w": 860,
+   "value": 44,
+   "suffix": " bytes",
+   "size": 110,
+   "tone": "commit",
+   "label": "ILLUSTRATIVE OFFSETS",
+   "at": "the next object's start"
+  }
+ ]
+}

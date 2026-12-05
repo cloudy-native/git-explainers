@@ -1,0 +1,86 @@
+{
+ "els": [
+  {
+   "type": "bgword",
+   "text": "racy git",
+   "y": 620
+  },
+  {
+   "type": "dag",
+   "r": 22,
+   "nodes": [
+    {
+     "id": "a",
+     "x": 360,
+     "y": 330,
+     "label": "12:00:00.4",
+     "sub": "git writes the index",
+     "tone": "tree",
+     "at": "If you edit a file"
+    },
+    {
+     "id": "b",
+     "x": 900,
+     "y": 330,
+     "label": "12:00:00.7",
+     "sub": "you save the file",
+     "tone": "commit",
+     "parents": [
+      "a"
+     ],
+     "at": "in the very same instant"
+    },
+    {
+     "id": "c",
+     "x": 1440,
+     "y": 330,
+     "label": "same second",
+     "sub": "timestamps match?!",
+     "tone": "commit",
+     "parents": [
+      "b"
+     ],
+     "at": "the timestamp can match"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 160,
+   "y": 200,
+   "w": 1600,
+   "align": "center",
+   "size": 24,
+   "font": "mono",
+   "color": "muted",
+   "text": "ILLUSTRATIVE TIMES · 1-SECOND TIMESTAMP PRECISION",
+   "at": "Timestamps have limited precision"
+  },
+  {
+   "type": "cards",
+   "y": 560,
+   "h": 170,
+   "cols": 2,
+   "title_size": 32,
+   "sub_size": 26,
+   "items": [
+    {
+     "title": "suspicious entry",
+     "lines": [
+      "timestamp not clearly older than .git/index"
+     ],
+     "tone": "commit",
+     "at": "Any entry whose timestamp"
+    },
+    {
+     "title": "→ compare content",
+     "lines": [
+      "correctness first, speed second"
+     ],
+     "tone": "tree",
+     "at": "its content is actually compared"
+    }
+   ]
+  }
+ ]
+}

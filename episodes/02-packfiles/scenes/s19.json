@@ -1,0 +1,57 @@
+{
+ "els": [
+  {
+   "type": "box",
+   "x": 160,
+   "y": 260,
+   "w": 520,
+   "h": 200,
+   "title": "your repo",
+   "sub": "has: c1 … c40",
+   "tone": "ref",
+   "at": "When you clone, fetch"
+  },
+  {
+   "type": "box",
+   "x": 1240,
+   "y": 260,
+   "w": 520,
+   "h": 200,
+   "title": "the server",
+   "sub": "has: c1 … c45",
+   "tone": "commit",
+   "at": "When you clone, fetch"
+  },
+  {
+   "type": "arrow",
+   "x1": 700,
+   "y1": 320,
+   "x2": 1220,
+   "y2": 320,
+   "tone": "ref",
+   "label": "I have c40",
+   "at": "work out which objects"
+  },
+  {
+   "type": "arrow",
+   "x1": 1220,
+   "y1": 420,
+   "x2": 700,
+   "y2": 420,
+   "tone": "commit",
+   "label": "a pack: c41 … c45 + deltas",
+   "at": "the sender builds a pack"
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 600,
+   "w": 1600,
+   "h": 90,
+   "size": 30,
+   "text": "episode 09 · the wire",
+   "tone": "ref",
+   "at": "We will look at that"
+  }
+ ]
+}

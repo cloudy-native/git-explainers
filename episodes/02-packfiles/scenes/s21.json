@@ -1,0 +1,106 @@
+{
+ "els": [
+  {
+   "type": "branchline",
+   "num": "02",
+   "branch": "ep/02-packfiles",
+   "commits": [
+    [
+     "ae550ca",
+     "Forty versions of one file"
+    ],
+    [
+     "1562d20",
+     "The loose-object bill"
+    ],
+    [
+     "fec6d2d",
+     "Enter git gc"
+    ],
+    [
+     "e81e1cd",
+     "The numbers"
+    ],
+    [
+     "ea1eddd",
+     "Inside the pack folder"
+    ],
+    [
+     "1128723",
+     "The pack header"
+    ],
+    [
+     "36285e8",
+     "Deltas"
+    ],
+    [
+     "430ef3f",
+     "Forty-four bytes"
+    ],
+    [
+     "3e9b8e6",
+     "Backwards on purpose"
+    ],
+    [
+     "8cdb9c1",
+     "Delta chains"
+    ],
+    [
+     "a7a6544",
+     "Choosing a base"
+    ],
+    [
+     "36cf794",
+     "The index file"
+    ],
+    [
+     "2b467cf",
+     "Binary search"
+    ],
+    [
+     "c0550a7",
+     "At scale"
+    ],
+    [
+     "2858003",
+     "The reverse index"
+    ],
+    [
+     "e751bf1",
+     "The commit graph"
+    ],
+    [
+     "c4f91f6",
+     "When gc runs"
+    ],
+    [
+     "fd6e802",
+     "Packs on the wire"
+    ],
+    [
+     "c6265d7",
+     "Partial clone"
+    ],
+    [
+     "2016356",
+     "Recap"
+    ]
+   ],
+   "merge_hash": "740bbac",
+   "labels": [
+    0,
+    3,
+    7,
+    12,
+    16,
+    19
+   ],
+   "mode": "end",
+   "at": 0.3,
+   "fill_at": "So, loose objects",
+   "fill_every": 0.55,
+   "merge_at": "Next time, episode three",
+   "next_at": "the index, the staging area"
+  }
+ ]
+}

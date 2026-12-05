@@ -1,0 +1,102 @@
+{
+ "els": [
+  {
+   "type": "branchline",
+   "num": "03",
+   "branch": "ep/03-the-index",
+   "commits": [
+    [
+     "a08239a",
+     "Three trees"
+    ],
+    [
+     "3432122",
+     "Edit a file"
+    ],
+    [
+     "0f6fefd",
+     "git add"
+    ],
+    [
+     "4a0f61a",
+     "Three different versions"
+    ],
+    [
+     "5c7df42",
+     "Two diffs"
+    ],
+    [
+     "c273bf3",
+     "The index is a file"
+    ],
+    [
+     "2cb994a",
+     "An entry"
+    ],
+    [
+     "c769553",
+     "The stat cache"
+    ],
+    [
+     "da87850",
+     "Racy git"
+    ],
+    [
+     "1ffb588",
+     "What git status does"
+    ],
+    [
+     "380a396",
+     "What git commit does"
+    ],
+    [
+     "edeab52",
+     "Staging part of a file"
+    ],
+    [
+     "2b14cd5",
+     "Unstaging"
+    ],
+    [
+     "0478f6a",
+     "Reset, three ways"
+    ],
+    [
+     "4c9026c",
+     "reset --soft"
+    ],
+    [
+     "e76002e",
+     "reset --mixed"
+    ],
+    [
+     "62fc231",
+     "reset --hard"
+    ],
+    [
+     "9a887b1",
+     "The index during a merge"
+    ],
+    [
+     "a27d0b3",
+     "Recap"
+    ]
+   ],
+   "merge_hash": "55ad5ba",
+   "labels": [
+    0,
+    2,
+    5,
+    10,
+    14,
+    18
+   ],
+   "mode": "end",
+   "at": 0.3,
+   "fill_at": "So the index is not",
+   "fill_every": 0.55,
+   "merge_at": "Next time, episode four",
+   "next_at": "refs, HEAD and the reflog"
+  }
+ ]
+}

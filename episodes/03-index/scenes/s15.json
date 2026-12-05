@@ -1,0 +1,118 @@
+{
+ "els": [
+  {
+   "type": "bgword",
+   "text": "git reset",
+   "y": 640
+  },
+  {
+   "type": "matrix",
+   "x": 160,
+   "y": 180,
+   "label_w": 360,
+   "rh": 110,
+   "size": 30,
+   "at": "Reset moves your branch",
+   "cols": [
+    {
+     "title": "HEAD / branch",
+     "tone": "commit",
+     "w": 420
+    },
+    {
+     "title": "index",
+     "tone": "tree",
+     "w": 420
+    },
+    {
+     "title": "working tree",
+     "tone": "blob",
+     "w": 420
+    }
+   ],
+   "rows": [
+    "--soft",
+    "--mixed",
+    "--hard"
+   ],
+   "cells": [
+    [
+     [
+      {
+       "text": "moves",
+       "tone": "commit",
+       "at": "Dash dash soft moves"
+      }
+     ],
+     [
+      {
+       "text": "kept",
+       "tone": "muted",
+       "at": "Dash dash soft moves"
+      }
+     ],
+     [
+      {
+       "text": "kept",
+       "tone": "muted",
+       "at": "Dash dash soft moves"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "text": "moves",
+       "tone": "commit",
+       "at": "Dash dash mixed"
+      }
+     ],
+     [
+      {
+       "text": "reset",
+       "tone": "tree",
+       "at": "also resets the index"
+      }
+     ],
+     [
+      {
+       "text": "kept",
+       "tone": "muted",
+       "at": "also resets the index"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "text": "moves",
+       "tone": "commit",
+       "at": "Dash dash hard"
+      }
+     ],
+     [
+      {
+       "text": "reset",
+       "tone": "tree",
+       "at": "Dash dash hard"
+      }
+     ],
+     [
+      {
+       "text": "overwritten",
+       "tone": "red",
+       "at": "also overwrites the working"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "statement",
+   "y": 690,
+   "size": 40,
+   "text": "One rule: *how far down* the three trees it reaches.",
+   "at": "Three modes, one rule"
+  }
+ ]
+}

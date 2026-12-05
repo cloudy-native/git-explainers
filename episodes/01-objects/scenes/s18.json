@@ -1,0 +1,101 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 170,
+   "w": 1140,
+   "size": 28,
+   "title": "~/hello",
+   "at": "Our second commit",
+   "lines": [
+    {
+     "cmd": "git cat-file -p {{c2_short}}",
+     "at": "Our second commit"
+    },
+    {
+     "print": "{{c2_cat}}",
+     "at": "has one more line"
+    }
+   ]
+  },
+  {
+   "type": "marker",
+   "x": 168,
+   "y": 330,
+   "w": 1100,
+   "h": 42,
+   "style": "box",
+   "tone": "commit",
+   "at": "parent, followed by"
+  },
+  {
+   "type": "dag",
+   "r": 30,
+   "nodes": [
+    {
+     "id": "c1",
+     "x": 1420,
+     "y": 640,
+     "label": "{{c1_short}}",
+     "sub": "root commit · no parent",
+     "at": "The very first commit"
+    },
+    {
+     "id": "c2",
+     "x": 1700,
+     "y": 640,
+     "label": "{{c2_short}}",
+     "sub": "parent: {{c1_short}}",
+     "parents": [
+      "c1"
+     ],
+     "at": "That single line"
+    }
+   ]
+  },
+  {
+   "type": "dag",
+   "r": 24,
+   "nodes": [
+    {
+     "id": "a",
+     "x": 260,
+     "y": 640,
+     "tone": "muted",
+     "at": "And a merge commit"
+    },
+    {
+     "id": "b",
+     "x": 260,
+     "y": 760,
+     "tone": "muted",
+     "at": "And a merge commit"
+    },
+    {
+     "id": "m",
+     "x": 560,
+     "y": 700,
+     "label": "merge",
+     "tone": "commit",
+     "parents": [
+      "a",
+      "b"
+     ],
+     "at": "simply has two parent lines"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 640,
+   "y": 680,
+   "w": 500,
+   "size": 26,
+   "color": "muted",
+   "font": "mono",
+   "text": "two parents · episode 06",
+   "at": "simply has two parent lines"
+  }
+ ]
+}

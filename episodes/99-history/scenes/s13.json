@@ -1,0 +1,84 @@
+{
+ "els": [
+  {
+   "type": "box",
+   "x": 160,
+   "y": 160,
+   "w": 1000,
+   "h": 400,
+   "title": "hello-world · open source project",
+   "tone": "ref",
+   "at": "VA Linux launches SourceForge",
+   "sub": "Summary · Home page · Bugs · Mailing lists · Files · CVS\n\n▼ Download hello-world-0.3.tar.gz (42 KB)\n\nAnonymous CVS access:\ncvs -d:pserver:anonymous@cvs.example.net:/cvsroot/hello login"
+  },
+  {
+   "type": "text",
+   "x": 160,
+   "y": 575,
+   "w": 1000,
+   "size": 22,
+   "font": "mono",
+   "color": "muted",
+   "text": "RECONSTRUCTION · NOT A SCREENSHOT · A 2000-ERA PROJECT PAGE",
+   "at": "VA Linux launches SourceForge"
+  },
+  {
+   "type": "list",
+   "x": 1220,
+   "y": 180,
+   "w": 540,
+   "size": 30,
+   "tone": "tree",
+   "items": [
+    {
+     "text": "a home page",
+     "mark": "✓",
+     "at": "a home page, a bug tracker"
+    },
+    {
+     "text": "a bug tracker",
+     "mark": "✓",
+     "at": "a bug tracker, mailing lists"
+    },
+    {
+     "text": "mailing lists",
+     "mark": "✓",
+     "at": "mailing lists, download mirrors"
+    },
+    {
+     "text": "download mirrors",
+     "mark": "✓",
+     "at": "download mirrors, and a CVS"
+    },
+    {
+     "text": "a CVS server · free",
+     "mark": "✓",
+     "at": "and a CVS server, for free"
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 640,
+   "w": 1600,
+   "size": 25,
+   "title": "1999",
+   "at": "copying that anonymous checkout",
+   "lines": [
+    {
+     "cmd": "cvs -d:pserver:anonymous@cvs.example.net:/cvsroot/hello login",
+     "at": "copying that anonymous checkout"
+    },
+    {
+     "print": "CVS password: ",
+     "at": "at the empty password prompt"
+    },
+    {
+     "print": "U hello/main.c\nU hello/Makefile",
+     "at": "watching files scroll by"
+    }
+   ]
+  }
+ ]
+}

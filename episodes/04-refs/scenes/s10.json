@@ -1,0 +1,95 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 170,
+   "w": 1100,
+   "size": 22,
+   "title": "~/app",
+   "at": "Git for each ref lists",
+   "lines": [
+    {
+     "cmd": "git for-each-ref --format='%(objectname:short) %(objecttype) %(refname)'",
+     "at": "Git for each ref lists"
+    },
+    {
+     "print": "be8ba99 commit refs/heads/feature",
+     "tone": "tree",
+     "at": "two local branches"
+    },
+    {
+     "print": "13ecba3 commit refs/heads/main",
+     "tone": "tree",
+     "at": "two local branches"
+    },
+    {
+     "print": "13ecba3 commit refs/remotes/origin/HEAD",
+     "tone": "ref",
+     "at": "three remote-tracking refs"
+    },
+    {
+     "print": "be8ba99 commit refs/remotes/origin/feature",
+     "tone": "ref",
+     "at": "three remote-tracking refs"
+    },
+    {
+     "print": "13ecba3 commit refs/remotes/origin/main",
+     "tone": "ref",
+     "at": "three remote-tracking refs"
+    },
+    {
+     "print": "ba7494f commit refs/tags/v0.1",
+     "tone": "commit",
+     "at": "and two tags"
+    },
+    {
+     "print": "50e7438 tag refs/tags/v1.0",
+     "tone": "tag",
+     "at": "and two tags"
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "x": 1300,
+   "y": 220,
+   "w": 460,
+   "size": 28,
+   "items": [
+    {
+     "text": "refs/heads/",
+     "tone": "tree",
+     "at": "two local branches"
+    },
+    {
+     "text": "refs/remotes/",
+     "tone": "ref",
+     "at": "three remote-tracking refs"
+    },
+    {
+     "text": "refs/tags/",
+     "tone": "tag",
+     "at": "and two tags"
+    }
+   ]
+  },
+  {
+   "type": "marker",
+   "x": 164,
+   "y": 466,
+   "w": 375,
+   "h": 40,
+   "style": "box",
+   "tone": "tag",
+   "at": "except the annotated tag"
+  },
+  {
+   "type": "statement",
+   "y": 650,
+   "size": 44,
+   "text": "All just *refs*, in different folders.",
+   "at": "They are all refs"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{"els": [
+ {"type": "object", "x": 160, "y": 160, "w": 760, "kind": "blob", "title": "{{amb_a_body}}", "hash": "{{amb_a}}", "hash_size": 26, "short": 5, "at": "Here are two blobs"},
+ {"type": "object", "x": 1000, "y": 160, "w": 760, "kind": "blob", "title": "{{amb_b_body}}", "hash": "{{amb_b}}", "hash_size": 26, "short": 5, "at": "note fifteen fifty nine", "motion": "rail"},
+ {"type": "marker", "x": 168, "y": 222, "w": 100, "h": 50, "style": "circle", "tone": "commit", "at": "share their first five"},
+ {"type": "marker", "x": 1008, "y": 222, "w": 100, "h": 50, "style": "circle", "tone": "commit", "at": "share their first five"},
+ {"type": "term", "x": 160, "y": 330, "w": 1600, "size": 25, "title": "~/ambiguous", "at": "Ask for the first one",
+  "lines": [{"cmd": "git cat-file -p {{amb_p7}}", "at": "Ask for the first one"},
+            {"print": "{{amb_out7}}", "tone": "tree", "at": "git finds it"},
+            {"cmd": "git cat-file -p {{amb_p6}}", "at": "Six, still fine"},
+            {"print": "{{amb_out6}}", "tone": "tree", "at": "still fine"},
+            {"cmd": "git cat-file -p {{amb_p5}}", "at": "Now five"},
+            {"print": "{{amb_out5}}", "tone": "commit", "at": "Git stops", "hl": [{"at": "fatal, not a valid", "tone": "commit"}]}]},
+ {"type": "clear", "at": "Four is no better"},
+ {"type": "term", "x": 160, "y": 200, "w": 1600, "size": 28, "title": "~/ambiguous", "at": "Four is no better",
+  "lines": [{"cmd": "git cat-file -p {{amb_p4}}", "at": "Four is no better"},
+            {"print": "{{amb_out4}}", "tone": "commit", "at": "no better", "delay": 0.6},
+            {"cmd": "git cat-file -p {{amb_p3}}", "at": "at three characters"},
+            {"print": "{{amb_out3}}", "tone": "commit", "at": "git refuses outright"}]},
+ {"type": "chip", "x": 160, "y": 700, "w": 1600, "h": 90, "size": 34, "text": "minimum 4 characters · then as many as it takes to be unique", "tone": "ref", "at": "never accepts fewer than four"}
+]}

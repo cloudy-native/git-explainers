@@ -1,0 +1,112 @@
+{
+ "els": [
+  {
+   "type": "dag",
+   "r": 28,
+   "nodes": [
+    {
+     "id": "c1",
+     "x": 360,
+     "y": 330,
+     "label": "ba7494f",
+     "sub": "Start the app",
+     "at": 0.3,
+     "delay": 0.0
+    },
+    {
+     "id": "c2",
+     "x": 690,
+     "y": 330,
+     "label": "863136a",
+     "sub": "Add login",
+     "at": 0.3,
+     "delay": 0.15,
+     "parents": [
+      "c1"
+     ]
+    },
+    {
+     "id": "c3",
+     "x": 1020,
+     "y": 330,
+     "label": "13ecba3",
+     "sub": "Add logout",
+     "at": 0.3,
+     "delay": 0.3,
+     "parents": [
+      "c2"
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "name": "v0.1",
+     "node": "c1",
+     "tone": "tag",
+     "at": "A lightweight tag is"
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 820,
+   "y": 178,
+   "w": 360,
+   "h": 56,
+   "size": 24,
+   "text": "refs/tags/v1.0 →",
+   "tone": "tag",
+   "at": "Its ref points at a tag"
+  },
+  {
+   "type": "object",
+   "x": 1220,
+   "y": 150,
+   "w": 540,
+   "kind": "tag",
+   "title": "tag object",
+   "hash": "50e74386ee231b889d03ee97135c51bfefdb930e",
+   "hash_size": 18,
+   "lines": [
+    "object 13ecba3…",
+    "type commit",
+    "tag v1.0 · tagger Ada"
+   ],
+   "size": 24,
+   "at": "Its ref points at a tag"
+  },
+  {
+   "type": "arrow",
+   "x1": 1230,
+   "y1": 380,
+   "x2": 1060,
+   "y2": 345,
+   "tone": "tag",
+   "at": "That object then points"
+  },
+  {
+   "type": "split",
+   "y": 560,
+   "h": 200,
+   "at": "Tags are refs too",
+   "left": {
+    "title": "lightweight",
+    "lines": [
+     "a ref → a commit",
+     "cat-file -t v0.1 → commit"
+    ],
+    "tone": "tag",
+    "at": "Ask git the type"
+   },
+   "right": {
+    "title": "annotated",
+    "lines": [
+     "a ref → a tag object → a commit",
+     "cat-file -t v1.0 → tag"
+    ],
+    "tone": "tag",
+    "at": "An annotated tag is different"
+   }
+  }
+ ]
+}

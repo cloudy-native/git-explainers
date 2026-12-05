@@ -1,0 +1,335 @@
+<template>
+<style>
+/* How Git Works: the "Plumbing" look.
+   Light and airy but low-glare: dim paper (never white), soft ink (never black), muted accents, no bright flashes.
+   Every git object type owns one colour: blob amber, tree teal, commit vermilion, tag violet, ref blue.
+   Inter for words, JetBrains Mono for hashes/paths/terminal, Playfair Display italic for the emphasised word.
+   Inlined into every scene by tools/build.py; rules on root.L or root.V (with the hash) apply to one format only. */
+#root {
+  --ground: #e5dfd2;
+  --paper: #ece6da;
+  --panel: #f1ece2;
+  --line: #d3cab8;
+  --ink: #2e323c;
+  --ink2: #4a4e58;
+  --muted: #625b4f;
+  --blob: #8a5a08;
+  --tree: #11655f;
+  --commit: #a83a22;
+  --tag: #6a52b0;
+  --ref: #2a5e88;
+  --sans: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --serif: "Playfair Display", serif;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+#root * {
+  box-sizing: border-box;
+}
+.abs {
+  position: absolute;
+}
+em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--commit);
+  letter-spacing: 0;
+}
+
+/* running header: a small branch glyph + series name; episode pill + scene title */
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 600 22px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tag b {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 19px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 19px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mark i {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+  margin-right: 6px;
+  background:
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 0 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 12px 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--tree) 4px, transparent 4.6px) 24px 0 / 10px 10px no-repeat;
+}
+#root .tag { left: 96px; top: 52px; }
+#root .mark { right: 96px; top: 62px; }
+/* labels, chips, panels, notes */
+.lbl {
+  position: absolute;
+  font: 600 22px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.panel {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(60, 50, 30, 0.08);
+}
+.note {
+  position: absolute;
+  font: 400 30px/1.35 var(--sans);
+  color: var(--ink);
+}
+
+/* git objects: a card with a coloured type tab */
+.obj {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #f3eee5;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(60, 50, 30, 0.09);
+}
+.objtype {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  font: 700 18px/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: #f3eee5;
+}
+.ficon {
+  display: inline-block;
+  height: 22px;
+  border: 2px solid;
+}
+.fguide {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  background: var(--line);
+}
+.term { background: #f4efe6; }
+.dagdot {
+  position: absolute;
+  border-radius: 50%;
+  border: 5px solid;
+}
+.refpill {
+  height: 44px;
+  border: 2px solid;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 22px/1 var(--mono);
+}
+.refstem {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+}
+
+/* bar chart rows */
+.bar-track {
+  position: absolute;
+  border-radius: 10px;
+  background: rgba(125, 118, 104, 0.12);
+}
+.bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px;
+  transform-origin: left center;
+}
+
+/* subtitles (drafts only until narration): soft paper pill, ink text */
+.sub {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0;
+}
+.sub span {
+  padding: 8px 20px;
+  border-radius: 10px;
+  background: rgba(241, 236, 226, 0.92);
+  box-shadow: 0 6px 18px rgba(60, 50, 30, 0.1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#root .sub {
+  left: 192px;
+  width: 1536px;
+  top: 880px;
+  height: 92px;
+  font: 500 34px/1.45 var(--sans);
+}
+/* ambient: a warm wash blooms behind each scene and breathes a little */
+.lvglow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(201, 138, 30, 0.09), rgba(201, 138, 30, 0) 62%); opacity: 0; pointer-events: none; }
+
+/* camera rig (build.py): three nested full-frame wrappers so entry/exit, drift and punch-ins never fight */
+.cam { position: absolute; inset: 0; }
+.yt-cm-defocus { position: absolute; inset: 0; pointer-events: none; opacity: 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%); }
+
+.d{opacity:0}
+</style>
+<div data-hf-id="hf-9sio" id="root" data-composition-id="s10" data-start="0" data-duration="23.91" data-width="1920" data-height="1080">
+<div data-hf-id="hf-np7y" class="mark" data-layout-ignore><i data-hf-id="hf-wt6k"></i>How Git Works</div>
+<div data-hf-id="hf-v1z1" class="tag"><b data-hf-id="hf-nx9y">Ep 02</b>Backwards on purpose</div>
+<div data-hf-id="hf-1jbt" class="lvglow" id="s10-glow" style="left:260px;top:-160px;width:1400px;height:1400px"></div>
+<div data-hf-id="hf-hpoj" class="cam" id="s10-cam"><div data-hf-id="hf-xye3" class="cam" id="s10-drift"><div data-hf-id="hf-xtii" class="cam" id="s10-punch">
+<div data-hf-id="hf-19jv" id="s10-e1" class="abs" data-layout-ignore style="left:0;top:0;width:1920px;height:1080px;pointer-events:none"><svg data-hf-id="hf-pqiq" width="1920" height="1080" viewBox="0 0 1920 1080"><path data-hf-id="hf-u2or" id="s10-e1-pv0v1" d="M330.0 420.0 L594.0 420.0 M581.7 426.7 L594.0 420.0 L581.7 413.3" stroke="#11655f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="410" stroke-dashoffset="410" opacity="0"/><path data-hf-id="hf-dcqz" id="s10-e1-pv1v2" d="M660.0 420.0 L924.0 420.0 M911.7 426.7 L924.0 420.0 L911.7 413.3" stroke="#11655f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="410" stroke-dashoffset="410" opacity="0"/><path data-hf-id="hf-fkmd" id="s10-e1-pv2v3" d="M990.0 420.0 L1254.0 420.0 M1241.7 426.7 L1254.0 420.0 L1241.7 413.3" stroke="#11655f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="410" stroke-dashoffset="410" opacity="0"/><path data-hf-id="hf-ukt5" id="s10-e1-pv3v4" d="M1320.0 420.0 L1584.0 420.0 M1571.7 426.7 L1584.0 420.0 L1571.7 413.3" stroke="#11655f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="410" stroke-dashoffset="410" opacity="0"/></svg></div>
+<div data-hf-id="hf-vu8f" id="s10-e2" class="abs d" style="left:270px;top:390px;width:60px;height:60px"><div data-hf-id="hf-o2aw" class="abs dagdot" style="inset:0;border-color:#11655f;background:rgba(31,127,121,0.31)"></div><div data-hf-id="hf-rk8b" class="abs" style="left:-90px;top:72px;width:240px;text-align:center;font:600 22px/1.2 var(--mono);color:#11655f">v36</div><div data-hf-id="hf-aroq" class="abs" style="left:-100px;top:102px;width:260px;text-align:center;font:400 20px/1.25 var(--sans);color:#625b4f">delta</div></div>
+<div data-hf-id="hf-ln2l" id="s10-e3" class="abs d" style="left:600px;top:390px;width:60px;height:60px"><div data-hf-id="hf-ga74" class="abs dagdot" style="inset:0;border-color:#11655f;background:rgba(31,127,121,0.31)"></div><div data-hf-id="hf-ryjc" class="abs" style="left:-90px;top:72px;width:240px;text-align:center;font:600 22px/1.2 var(--mono);color:#11655f">v37</div><div data-hf-id="hf-127i" class="abs" style="left:-100px;top:102px;width:260px;text-align:center;font:400 20px/1.25 var(--sans);color:#625b4f">delta</div></div>
+<div data-hf-id="hf-zxsc" id="s10-e4" class="abs d" style="left:930px;top:390px;width:60px;height:60px"><div data-hf-id="hf-f3a1" class="abs dagdot" style="inset:0;border-color:#11655f;background:rgba(31,127,121,0.31)"></div><div data-hf-id="hf-scud" class="abs" style="left:-90px;top:72px;width:240px;text-align:center;font:600 22px/1.2 var(--mono);color:#11655f">v38</div><div data-hf-id="hf-1gij" class="abs" style="left:-100px;top:102px;width:260px;text-align:center;font:400 20px/1.25 var(--sans);color:#625b4f">delta</div></div>
+<div data-hf-id="hf-4a8s" id="s10-e5" class="abs d" style="left:1260px;top:390px;width:60px;height:60px"><div data-hf-id="hf-fhl2" class="abs dagdot" style="inset:0;border-color:#11655f;background:rgba(31,127,121,0.31)"></div><div data-hf-id="hf-sr5e" class="abs" style="left:-90px;top:72px;width:240px;text-align:center;font:600 22px/1.2 var(--mono);color:#11655f">v39</div><div data-hf-id="hf-1utk" class="abs" style="left:-100px;top:102px;width:260px;text-align:center;font:400 20px/1.25 var(--sans);color:#625b4f">delta</div></div>
+<div data-hf-id="hf-0zf3" id="s10-e6" class="abs d" style="left:1590px;top:390px;width:60px;height:60px"><div data-hf-id="hf-7ttl" class="abs dagdot" style="inset:0;border-color:#8a5a08;background:rgba(201,138,30,0.33)"></div><div data-hf-id="hf-mydj" class="abs" style="left:-90px;top:72px;width:240px;text-align:center;font:600 22px/1.2 var(--mono);color:#8a5a08">v40</div><div data-hf-id="hf-f1zs" class="abs" style="left:-100px;top:102px;width:260px;text-align:center;font:400 20px/1.25 var(--sans);color:#625b4f">stored whole</div></div>
+<div data-hf-id="hf-ng1c" id="s10-e7" class="abs d refpill" style="left:1559px;top:328px;width:122px;border-color:#8a5a08;color:#8a5a08;background:rgba(201,138,30,0.13)">newest<span data-hf-id="hf-apax" class="refstem" style="background:#8a5a08;top:46px"></span></div>
+<div data-hf-id="hf-c17p" id="s10-e8" class="note d" style="left:300px;top:300px;width:1320px;text-align:center;font-family:var(--mono);font-weight:400;font-size:26px;color:#11655f">older versions point forward to newer bases →</div>
+<div data-hf-id="hf-8gip" id="s10-e9" class="panel d" style="left:160px;top:590px;width:760px;height:220px;border-color:#625b4f;background:rgba(125,118,104,0.08);padding:30px 34px"><div data-hf-id="hf-shun" style="font:700 38px/1.1 var(--mono);color:#625b4f">you&#x27;d expect</div><div data-hf-id="hf-dfmy" style="margin-top:16px;font:400 28px/1.35 var(--mono);color:#2e323c"><div data-hf-id="hf-b18m" style="margin-top:10px">oldest whole,</div><div data-hf-id="hf-fo0j" style="margin-top:10px">newer = deltas</div></div></div>
+<div data-hf-id="hf-652p" id="s10-e10" class="panel d" style="left:1000px;top:590px;width:760px;height:220px;border-color:#11655f;background:rgba(31,127,121,0.11);padding:30px 34px"><div data-hf-id="hf-0snk" style="font:700 38px/1.1 var(--mono);color:#11655f">git does</div><div data-hf-id="hf-kmjy" style="margin-top:16px;font:400 28px/1.35 var(--mono);color:#2e323c"><div data-hf-id="hf-qh35" style="margin-top:10px">newest whole,</div><div data-hf-id="hf-67n6" style="margin-top:10px">older = deltas</div></div></div>
+<div data-hf-id="hf-mldl" id="s10-e11" class="note d" style="left:160px;top:180px;width:1600px;text-align:center;font:700 40px/1.15 var(--sans);letter-spacing:-0.02em;color:#2e323c"><span data-hf-id="hf-k8gu" class="w" style="display:inline-block">The</span> <span data-hf-id="hf-o3qt" class="w" style="display:inline-block">version</span> <span data-hf-id="hf-nz96" class="w" style="display:inline-block">you</span> <span data-hf-id="hf-n9sv" class="w" style="display:inline-block">need</span> <span data-hf-id="hf-9t60" class="w" style="display:inline-block">most</span> <span data-hf-id="hf-685b" class="w" style="display:inline-block">is</span> <span data-hf-id="hf-m932" class="w" style="display:inline-block">the</span> <span data-hf-id="hf-migr" class="w" style="display:inline-block"><em data-hf-id="hf-ai8r">fastest</em></span> <span data-hf-id="hf-otiu" class="w" style="display:inline-block">to</span> <span data-hf-id="hf-cl8h" class="w" style="display:inline-block">get.</span></div>
+</div></div></div><div data-hf-id="hf-z6f6" class="yt-cm-defocus" id="s10-defocus"></div>
+
+</div>
+<script>
+
+const WORDS = ["Notice", "the", "direction.", "You", "might", "expect", "the", "oldest", "version", "to", "be", "whole", "and", "each", "newer", "one", "to", "be", "a", "delta", "on", "top.", "Git", "usually", "does", "the", "opposite.", "The", "newest", "version", "is", "stored", "whole,", "and", "older", "versions", "are", "deltas", "that", "point", "toward", "newer", "ones.", "Why?", "Because", "you", "read", "recent", "versions", "far", "more", "often", "than", "ancient", "ones,", "so", "the", "version", "you", "need", "most", "is", "the", "one", "that", "is", "fastest", "to", "get."];
+const WPS = 2.6;
+const WT = [0.43, 0.92, 1.08, 2.08, 2.21, 2.48, 2.83, 3.0, 3.36, 3.81, 3.99, 4.22, 4.88, 4.96, 5.24, 5.44, 5.68, 5.84, 5.92, 6.03, 6.36, 6.52, 6.92, 7.15, 7.68, 7.95, 8.21, 8.97, 9.18, 9.61, 10.1, 10.47, 10.69, 11.28, 11.48, 11.84, 12.43, 12.7, 13.17, 13.51, 14.08, 14.49, 14.94, 15.54, 16.16, 16.51, 16.87, 16.94, 17.28, 17.78, 17.93, 18.16, 18.43, 18.64, 19.06, 19.42, 19.54, 20.08, 20.14, 20.32, 20.61, 20.83, 20.92, 21.1, 21.37, 21.52, 21.64, 22.06, 22.18]; // real word start times from the narration, or null (then estimated from WPS)
+const LEAD = 0.4;
+const NORM = WORDS.map((w) => w.toLowerCase().replace(/[^a-z0-9']+/g, ""));
+function at(phrase, nth) {
+  const q = phrase.toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z0-9']+/g, "")).filter(Boolean);
+  let hit = 0;
+  for (let i = 0; i + q.length <= NORM.length; i++) {
+    let ok = true;
+    for (let j = 0; j < q.length; j++) if (NORM[i + j] !== q[j]) { ok = false; break; }
+    if (ok) { if (hit === (nth || 0)) return WT ? WT[i] : LEAD + i / WPS; hit++; }
+  }
+  throw new Error("cue not found in narration: " + phrase);
+}
+const tl = gsap.timeline({ paused: true });
+function show(sel, t, o) {
+  o = o || {};
+  return tl.fromTo(sel, { opacity: 0, y: o.y === undefined ? 18 : o.y, x: o.x || 0 },
+    { opacity: 1, y: 0, x: 0, duration: o.d || 0.5, ease: "power3.out" }, t);
+}
+function hide(sel, t, d) {
+  return tl.to(sel, { opacity: 0, duration: d || 0.4, ease: "power2.in" }, t);
+}
+// yt-camera-move (HyperFrames registry): punch-in / camera move on a wrapper, reset, and an edge-defocus pulse
+function ytCameraMove(tl, target, at, opts) {
+  opts = opts || {};
+  var dur = opts.dur === undefined ? 1.2 : opts.dur;
+  gsap.set(target, { transformPerspective: 1200, transformOrigin: opts.origin || "50% 50%" });
+  tl.to(target, { scale: 1 + (opts.zoom === undefined ? 0.11 : opts.zoom), x: opts.slideX || 0, y: opts.slideY || 0,
+    rotationX: opts.tilt || 0, rotationY: opts.pan || 0, rotation: opts.roll || 0, duration: dur, ease: opts.ease || "power2.inOut" }, at);
+}
+function ytCameraReset(tl, target, at, opts) {
+  opts = opts || {};
+  tl.to(target, { scale: 1, x: 0, y: 0, rotationX: 0, rotationY: 0, rotation: 0, duration: opts.dur === undefined ? 1.2 : opts.dur,
+    ease: opts.ease || "power2.inOut" }, at);
+}
+function ytDefocusPulse(tl, target, at, dur) {
+  dur = dur === undefined ? 1.2 : dur;
+  tl.to(target, { opacity: 1, duration: dur * 0.45, ease: "power2.out" }, at);
+  tl.to(target, { opacity: 0, duration: dur * 0.55, ease: "power2.in" }, at + dur * 0.45);
+}
+
+function decodeText(sel, finalText, t, dur) {
+  const el = document.querySelector(sel); const G = "0123456789abcdef"; const n = finalText.length; const p = { v: 0 };
+  tl.fromTo(p, { v: 0 }, { v: 1, duration: dur, ease: "none", onUpdate: () => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const f = 0.25 + 0.75 * i / Math.max(1, n - 1); const ch = finalText[i];
+      s += (p.v >= f || ch === " ") ? ch : G[(i * 7 + Math.floor(p.v * 48) + ch.charCodeAt(0)) % 16];
+    }
+    el.textContent = s; } }, t);
+}
+
+const DUR = 23.91;
+tl.fromTo("#s10-glow", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 1.6, ease: "sine.out" }, 0);
+tl.to("#s10-glow", { scale: 1.06, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 8 }, 1.6);
+tl.fromTo("#s10-cam", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0);
+tl.fromTo("#s10-drift", { scale: 1, x: 0 }, { scale: 1.035, x: -18, duration: DUR, ease: "sine.inOut" }, 0);
+tl.to("#s10-cam", { opacity: 0, scale: 1.2, filter: "blur(12px)", duration: 0.45, ease: "power2.in" }, DUR - 0.45);
+
+tl.fromTo("#s10-e2", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("Notice the direction", 0));
+tl.fromTo("#s10-e3", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("Notice the direction", 0) + 0.12);
+tl.fromTo("#s10-e4", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("Notice the direction", 0) + 0.24);
+tl.fromTo("#s10-e5", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("Notice the direction", 0) + 0.36);
+tl.fromTo("#s10-e6", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("Notice the direction", 0) + 0.48);
+tl.set("#s10-e1-pv0v1", { opacity: 1 }, (at("Notice the direction", 0)) + 0.15);
+tl.fromTo("#s10-e1-pv0v1", { strokeDashoffset: 410 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, (at("Notice the direction", 0)) + 0.15);
+tl.set("#s10-e1-pv1v2", { opacity: 1 }, (at("Notice the direction", 0) + 0.12) + 0.15);
+tl.fromTo("#s10-e1-pv1v2", { strokeDashoffset: 410 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, (at("Notice the direction", 0) + 0.12) + 0.15);
+tl.set("#s10-e1-pv2v3", { opacity: 1 }, (at("Notice the direction", 0) + 0.24) + 0.15);
+tl.fromTo("#s10-e1-pv2v3", { strokeDashoffset: 410 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, (at("Notice the direction", 0) + 0.24) + 0.15);
+tl.set("#s10-e1-pv3v4", { opacity: 1 }, (at("Notice the direction", 0) + 0.36) + 0.15);
+tl.fromTo("#s10-e1-pv3v4", { strokeDashoffset: 410 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, (at("Notice the direction", 0) + 0.36) + 0.15);
+tl.fromTo("#s10-e7", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("The newest version is stored", 0));
+tl.fromTo("#s10-e8", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, at("older versions are deltas", 0));
+tl.fromTo("#s10-e9", { opacity: 0, x: -200, rotationY: 27, transformPerspective: 1400 }, { opacity: 1, x: 0, rotationY: 9, duration: 0.8, ease: "power3.out" }, at("You might expect", 0));
+tl.to("#s10-e9", { rotationY: 3.6, y: -8, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("You might expect", 0)) + 0.8);
+tl.fromTo("#s10-e10", { opacity: 0, x: 200, rotationY: -27, transformPerspective: 1400 }, { opacity: 1, x: 0, rotationY: -9, duration: 0.8, ease: "power3.out" }, at("Git usually does the opposite", 0));
+tl.to("#s10-e10", { rotationY: -3.6, y: -8, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("Git usually does the opposite", 0)) + 0.8);
+tl.set("#s10-e11", { opacity: 1 }, at("Because you read recent", 0));
+tl.fromTo("#s10-e11 .w", { opacity: 0, x: 70, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out", stagger: 0.07 }, at("Because you read recent", 0));
+
+
+tl.set({}, {}, DUR);
+window.__timelines["s10"] = tl;
+</script>
+</template>

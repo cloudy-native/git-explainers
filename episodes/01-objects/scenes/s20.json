@@ -1,0 +1,108 @@
+{
+ "els": [
+  {
+   "type": "object",
+   "x": 160,
+   "y": 180,
+   "w": 700,
+   "kind": "tree",
+   "title": "tree {{t1_short}} · first",
+   "lines": [
+    "blob {{readme_short}}  README.md",
+    "blob {{hellopy_short}}  hello.py"
+   ],
+   "size": 28,
+   "at": "Compare our two trees"
+  },
+  {
+   "type": "object",
+   "x": 1060,
+   "y": 180,
+   "w": 700,
+   "kind": "tree",
+   "title": "tree {{t2_short}} · second",
+   "lines": [
+    "blob {{readme2_short}}  README.md",
+    "blob {{greet_short}}  greet.py"
+   ],
+   "size": 28,
+   "at": "In the second",
+   "motion": "rail"
+  },
+  {
+   "type": "marker",
+   "x": 168,
+   "y": 297,
+   "w": 470,
+   "h": 44,
+   "style": "box",
+   "tone": "blob",
+   "at": "points at blob b three"
+  },
+  {
+   "type": "marker",
+   "x": 1068,
+   "y": 297,
+   "w": 470,
+   "h": 44,
+   "style": "box",
+   "tone": "blob",
+   "at": "the very same blob"
+  },
+  {
+   "type": "object",
+   "x": 660,
+   "y": 460,
+   "w": 600,
+   "kind": "blob",
+   "title": "{{hellopy_short}}",
+   "lines": [
+    "print('hello')"
+   ],
+   "lang": "python",
+   "size": 28,
+   "at": "the very same blob",
+   "motion": "pop"
+  },
+  {
+   "type": "arrow",
+   "x1": 500,
+   "y1": 360,
+   "x2": 760,
+   "y2": 450,
+   "tone": "blob",
+   "at": "the very same blob"
+  },
+  {
+   "type": "arrow",
+   "x1": 1400,
+   "y1": 360,
+   "x2": 1160,
+   "y2": 450,
+   "tone": "blob",
+   "at": "the very same blob"
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 700,
+   "w": 760,
+   "h": 84,
+   "size": 28,
+   "text": "new: 1 tree + 1 commit · reused: content",
+   "tone": "tree",
+   "at": "Git wrote a new tree"
+  },
+  {
+   "type": "chip",
+   "x": 1000,
+   "y": 700,
+   "w": 760,
+   "h": 84,
+   "size": 28,
+   "text": "\"rename … (100%)\" is *computed*, not stored",
+   "tone": "commit",
+   "at": "Git never stored a rename"
+  }
+ ]
+}

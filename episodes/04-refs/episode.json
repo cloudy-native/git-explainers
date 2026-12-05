@@ -1,0 +1,105 @@
+{
+ "title": "How Git Works 04: Refs, HEAD and the reflog",
+ "format": "landscape",
+ "wps": 2.6,
+ "lead": 0.4,
+ "tail": 1.2,
+ "mark": "How Git Works",
+ "facts": "../../demo/out/ep04.json",
+ "notes": "Narrated with Fish (6213fa0a...) on 2026-11-27 at the user's request; no burned-in subtitles (the .srt carries captions).",
+ "scenes": [
+  {
+   "id": "s01",
+   "yt_chapter": "Welcome"
+  },
+  {
+   "id": "s02",
+   "yt_chapter": "A branch is a file"
+  },
+  {
+   "id": "s03",
+   "yt_chapter": "Creating a branch"
+  },
+  {
+   "id": "s04",
+   "yt_chapter": "HEAD"
+  },
+  {
+   "id": "s05",
+   "yt_chapter": "Switching and committing"
+  },
+  {
+   "id": "s06",
+   "yt_chapter": "Detached HEAD"
+  },
+  {
+   "id": "s07",
+   "yt_chapter": "Two kinds of tag"
+  },
+  {
+   "id": "s08",
+   "yt_chapter": "Remote-tracking refs"
+  },
+  {
+   "id": "s09",
+   "yt_chapter": "Refspecs"
+  },
+  {
+   "id": "s10",
+   "yt_chapter": "Every ref at once"
+  },
+  {
+   "id": "s11",
+   "yt_chapter": "packed-refs"
+  },
+  {
+   "id": "s12",
+   "yt_chapter": "reftable"
+  },
+  {
+   "id": "s13",
+   "yt_chapter": "Oops"
+  },
+  {
+   "id": "s14",
+   "yt_chapter": "Unreachable"
+  },
+  {
+   "id": "s15",
+   "yt_chapter": "The reflog"
+  },
+  {
+   "id": "s16",
+   "yt_chapter": "The rescue"
+  },
+  {
+   "id": "s17",
+   "yt_chapter": "A deleted branch"
+  },
+  {
+   "id": "s18",
+   "yt_chapter": "How long is forever?"
+  },
+  {
+   "id": "s19",
+   "yt_chapter": "What the reflog is not"
+  },
+  {
+   "id": "s20",
+   "yt_chapter": "Recap"
+  }
+ ],
+ "voice": {
+  "provider": "fish",
+  "style_tags": [
+   "[upbeat, confident]",
+   "[intrigued]",
+   "[bright, brisk]",
+   "[emphatic, punchy]",
+   "[warm, energetic]"
+  ],
+  "notes": "Same Fish clone and style tags as whambam-explainer (approved there 2026-11-17)."
+ },
+ "captions": false,
+ "audio": false
+}

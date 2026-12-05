@@ -1,0 +1,108 @@
+{
+ "els": [
+  {
+   "type": "files",
+   "x": 160,
+   "y": 180,
+   "w": 900,
+   "size": 30,
+   "rows": [
+    {
+     "name": ".git/objects/info/",
+     "kind": "dir",
+     "at": "Git gc writes one more"
+    },
+    {
+     "name": "commit-graph",
+     "depth": 1,
+     "kind": "commit",
+     "note": "3.4 KiB",
+     "tone": "commit",
+     "at": "called the commit graph"
+    }
+   ]
+  },
+  {
+   "type": "hexdump",
+   "x": 160,
+   "y": 360,
+   "bytes": "43 47 50 48",
+   "cell": 74,
+   "gap": 10,
+   "size": 28,
+   "ascii": "CGPH",
+   "at": "called the commit graph",
+   "groups": [
+    {
+     "from": 0,
+     "to": 3,
+     "label": "magic: C G P H",
+     "tone": "commit",
+     "at": "called the commit graph"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "x": 160,
+   "y": 540,
+   "cols": [
+    300,
+    400,
+    400,
+    500
+   ],
+   "rh": 58,
+   "size": 26,
+   "header": [
+    "commit",
+    "tree",
+    "parents",
+    "generation"
+   ],
+   "at": "stores every commit's parents",
+   "rows": [
+    {
+     "cells": [
+      "c40",
+      "…",
+      "c39",
+      "40"
+     ],
+     "at": "stores every commit's parents"
+    },
+    {
+     "cells": [
+      "c39",
+      "…",
+      "c38",
+      "39"
+     ],
+     "at": "and a generation number"
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 1100,
+   "y": 220,
+   "w": 660,
+   "h": 84,
+   "size": 28,
+   "text": "git log, merge-base: faster",
+   "tone": "tree",
+   "at": "Commands like git log"
+  },
+  {
+   "type": "text",
+   "x": 1100,
+   "y": 330,
+   "w": 660,
+   "size": 22,
+   "font": "mono",
+   "color": "muted",
+   "text": "TABLE ROWS ILLUSTRATIVE",
+   "at": "stores every commit's parents"
+  }
+ ]
+}

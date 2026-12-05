@@ -1,0 +1,35 @@
+{
+ "els": [
+  {
+   "type": "split",
+   "y": 220,
+   "h": 300,
+   "at": "Two limits are worth",
+   "left": {
+    "title": "local only",
+    "lines": [
+     "never pushed",
+     "a fresh clone starts empty"
+    ],
+    "tone": "ref",
+    "at": "The reflog is local"
+   },
+   "right": {
+    "title": "commits only",
+    "lines": [
+     "uncommitted work was",
+     "never an object"
+    ],
+    "tone": "commit",
+    "at": "And it only records commits"
+   }
+  },
+  {
+   "type": "statement",
+   "y": 640,
+   "size": 56,
+   "text": "Commit early. Git will *protect you*.",
+   "at": "Commit early"
+  }
+ ]
+}

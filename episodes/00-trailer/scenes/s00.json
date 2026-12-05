@@ -1,0 +1,94 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 290,
+   "y": 110,
+   "w": 1340,
+   "size": 28,
+   "title": "~/series-graph",
+   "at": 0.2,
+   "lines": [
+    {
+     "cmd": "git init -b main",
+     "at": "git init"
+    },
+    {
+     "print": "{{init_out}}",
+     "at": "You get a dot git"
+    },
+    {
+     "cmd": "cat .git/HEAD",
+     "at": "a file called HEAD"
+    },
+    {
+     "print": "{{init_head}}",
+     "at": "a branch called main"
+    },
+    {
+     "cmd": "git log",
+     "at": "Ask for the log"
+    },
+    {
+     "print": "{{init_log}}",
+     "at": "git refuses"
+    }
+   ]
+  },
+  {
+   "type": "seriesinit",
+   "mode": "init",
+   "y": 760,
+   "at": "There are no commits yet",
+   "refs_at": "main does not even exist",
+   "stations_at": "nine episodes still to write",
+   "episodes": [
+    [
+     "01",
+     "Objects & hashing",
+     "blob"
+    ],
+    [
+     "02",
+     "Packfiles",
+     "blob"
+    ],
+    [
+     "03",
+     "The index",
+     "tree"
+    ],
+    [
+     "04",
+     "Refs & reflog",
+     "ref"
+    ],
+    [
+     "05",
+     "Diff algorithms",
+     "tree"
+    ],
+    [
+     "06",
+     "Merge",
+     "commit"
+    ],
+    [
+     "07",
+     "Rebase",
+     "commit"
+    ],
+    [
+     "08",
+     "Worktrees & stash",
+     "tag"
+    ],
+    [
+     "09",
+     "The wire",
+     "ref"
+    ]
+   ]
+  }
+ ]
+}

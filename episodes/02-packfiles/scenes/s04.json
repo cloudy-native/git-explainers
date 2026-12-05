@@ -1,0 +1,81 @@
+{
+ "els": [
+  {
+   "type": "statement",
+   "y": 160,
+   "size": 60,
+   "text": "git gc: *garbage collect* (mostly tidying)",
+   "at": "Now run git gc",
+   "out": "All one hundred twenty one"
+  },
+  {
+   "type": "assemble",
+   "n": 121,
+   "x": 160,
+   "y": 170,
+   "w": 1600,
+   "h": 520,
+   "cw": 64,
+   "ch": 36,
+   "pack": "written into a single file",
+   "pack_x": 360,
+   "pack_y": 420,
+   "pack_w": 1200,
+   "at": "All one hundred twenty one",
+   "out": "Count again"
+  },
+  {
+   "type": "text",
+   "x": 360,
+   "y": 500,
+   "w": 1200,
+   "align": "center",
+   "size": 30,
+   "font": "mono",
+   "color": "ink",
+   "text": "pack-….pack",
+   "at": "called a packfile",
+   "out": "Count again"
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 200,
+   "w": 760,
+   "size": 26,
+   "title": "after gc",
+   "at": "Count again",
+   "lines": [
+    {
+     "cmd": "git gc && git count-objects -vH",
+     "at": "Count again"
+    },
+    {
+     "print": "count: 0\nsize: 0 bytes\nin-pack: 121\npacks: 1\nsize-pack: 76.21 KiB\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0 bytes",
+     "at": "zero loose objects"
+    }
+   ]
+  },
+  {
+   "type": "stat",
+   "x": 1000,
+   "y": 240,
+   "w": 760,
+   "value": 76.0,
+   "suffix": " KiB",
+   "size": 150,
+   "tone": "tree",
+   "label": "ONE PACK, 121 OBJECTS",
+   "at": "the pack is seventy six"
+  },
+  {
+   "type": "statement",
+   "x": 1000,
+   "y": 560,
+   "w": 760,
+   "size": 44,
+   "text": "~1.9 MiB → 76 KiB,\n*nothing lost*.",
+   "at": "From almost two megabytes"
+  }
+ ]
+}

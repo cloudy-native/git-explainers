@@ -1,0 +1,78 @@
+{
+ "els": [
+  {
+   "type": "cards",
+   "y": 170,
+   "h": 200,
+   "cols": 3,
+   "title_size": 34,
+   "sub_size": 24,
+   "items": [
+    {
+     "title": "ClearCase · 1992",
+     "lines": [
+      "views and config specs",
+      "an admin, if you were lucky"
+     ],
+     "tone": "tag",
+     "at": "ClearCase, from nineteen"
+    },
+    {
+     "title": "SourceSafe · 1994",
+     "lines": [
+      "on countless Windows desktops",
+      "exclusive checkouts"
+     ],
+     "tone": "red",
+     "at": "Visual SourceSafe"
+    },
+    {
+     "title": "Perforce · 1995",
+     "lines": [
+      "fast and central",
+      "games studios, huge binaries"
+     ],
+     "tone": "ref",
+     "at": "And Perforce"
+    }
+   ]
+  },
+  {
+   "type": "dialog",
+   "x": 500,
+   "y": 440,
+   "w": 920,
+   "h": 260,
+   "title": "Check Out",
+   "icon": "warn",
+   "buttons": [
+    "OK"
+   ],
+   "text": "The file *Main.frm* is checked out by another user.",
+   "at": "someone else had the file checked out",
+   "shake": "someone else had the file checked out"
+  },
+  {
+   "type": "text",
+   "x": 500,
+   "y": 712,
+   "w": 920,
+   "size": 22,
+   "font": "mono",
+   "color": "muted",
+   "text": "ILLUSTRATIVE DIALOG",
+   "at": "someone else had the file checked out"
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 760,
+   "w": 760,
+   "h": 70,
+   "size": 26,
+   "text": "run the repair tool… hold your breath",
+   "tone": "red",
+   "at": "Many teams learned"
+  }
+ ]
+}

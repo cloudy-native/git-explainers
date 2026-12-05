@@ -1,0 +1,102 @@
+{
+ "els": [
+  {
+   "type": "matrix",
+   "x": 160,
+   "y": 180,
+   "label_w": 280,
+   "rh": 96,
+   "size": 28,
+   "cols": [
+    {
+     "title": "HEAD",
+     "tone": "commit",
+     "w": 440,
+     "at": "git is juggling three"
+    },
+    {
+     "title": "index",
+     "tone": "tree",
+     "w": 440,
+     "at": "git is juggling three"
+    },
+    {
+     "title": "working tree",
+     "tone": "blob",
+     "w": 440,
+     "at": "git is juggling three"
+    }
+   ],
+   "rows": [
+    "greet.py"
+   ],
+   "cells": [
+    [
+     [
+      {
+       "text": "a2565cd",
+       "at": "HEAD is the last commit"
+      }
+     ],
+     [
+      {
+       "text": "a2565cd",
+       "at": "And in between sits"
+      }
+     ],
+     [
+      {
+       "text": "a2565cd",
+       "at": "The working tree is"
+      }
+     ]
+    ]
+   ],
+   "at": "git is juggling three"
+  },
+  {
+   "type": "text",
+   "x": 440,
+   "y": 380,
+   "w": 400,
+   "align": "center",
+   "size": 24,
+   "color": "commit",
+   "text": "the last commit",
+   "at": "HEAD is the last commit"
+  },
+  {
+   "type": "text",
+   "x": 880,
+   "y": 380,
+   "w": 400,
+   "align": "center",
+   "size": 24,
+   "color": "tree",
+   "text": "your next commit, in progress",
+   "at": "the snapshot you are preparing"
+  },
+  {
+   "type": "text",
+   "x": 1320,
+   "y": 380,
+   "w": 400,
+   "align": "center",
+   "size": 24,
+   "color": "blob",
+   "text": "files on your disk",
+   "at": "The working tree is"
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 560,
+   "w": 1600,
+   "h": 90,
+   "size": 32,
+   "text": "right after a commit: all three = a2565cd",
+   "tone": "ink",
+   "at": "Right after a commit"
+  }
+ ]
+}

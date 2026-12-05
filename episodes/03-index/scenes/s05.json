@@ -1,0 +1,119 @@
+{
+ "els": [
+  {
+   "type": "matrix",
+   "x": 160,
+   "y": 180,
+   "label_w": 280,
+   "rh": 96,
+   "size": 28,
+   "cols": [
+    {
+     "title": "HEAD",
+     "tone": "commit",
+     "w": 440,
+     "at": 0.3
+    },
+    {
+     "title": "index",
+     "tone": "tree",
+     "w": 440,
+     "at": 0.3
+    },
+    {
+     "title": "working tree",
+     "tone": "blob",
+     "w": 440,
+     "at": 0.3
+    }
+   ],
+   "rows": [
+    "greet.py"
+   ],
+   "cells": [
+    [
+     [
+      {
+       "text": "a2565cd"
+      }
+     ],
+     [
+      {
+       "text": "ac4b817",
+       "tone": "tree"
+      }
+     ],
+     [
+      {
+       "text": "ac4b817",
+       "tone": "blob"
+      },
+      {
+       "text": "2e86510",
+       "tone": "blob",
+       "at": "and now all three trees disagree"
+      }
+     ]
+    ]
+   ],
+   "at": 0.3
+  },
+  {
+   "type": "list",
+   "x": 160,
+   "y": 420,
+   "w": 1000,
+   "size": 26,
+   "items": [
+    {
+     "text": "return 'hello ' + name",
+     "tone": "commit",
+     "mark": "HEAD ",
+     "at": "HEAD has the original"
+    },
+    {
+     "text": "return 'Hello, ' + name",
+     "tone": "tree",
+     "mark": "index",
+     "at": "the index has the staged"
+    },
+    {
+     "text": "return f'Hello, {name}!'",
+     "tone": "blob",
+     "mark": "work ",
+     "at": "the working tree has the newest"
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 1120,
+   "y": 400,
+   "w": 640,
+   "size": 22,
+   "title": "git status",
+   "at": "Status shows M M",
+   "lines": [
+    {
+     "cmd": "git status",
+     "at": "Status shows M M"
+    },
+    {
+     "print": "On branch main\nChanges to be committed:\n\tmodified:   greet.py\n\nChanges not staged for commit:\n\tmodified:   greet.py",
+     "at": "and the long form lists"
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 700,
+   "w": 900,
+   "h": 84,
+   "size": 28,
+   "text": "commit now → you get the *index* version",
+   "tone": "tree",
+   "at": "If you commit now"
+  }
+ ]
+}

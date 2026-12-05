@@ -1,0 +1,373 @@
+<template>
+<style>
+/* How Git Works: the "Plumbing" look.
+   Light and airy but low-glare: dim paper (never white), soft ink (never black), muted accents, no bright flashes.
+   Every git object type owns one colour: blob amber, tree teal, commit vermilion, tag violet, ref blue.
+   Inter for words, JetBrains Mono for hashes/paths/terminal, Playfair Display italic for the emphasised word.
+   Inlined into every scene by tools/build.py; rules on root.L or root.V (with the hash) apply to one format only. */
+#root {
+  --ground: #e5dfd2;
+  --paper: #ece6da;
+  --panel: #f1ece2;
+  --line: #d3cab8;
+  --ink: #2e323c;
+  --ink2: #4a4e58;
+  --muted: #625b4f;
+  --blob: #8a5a08;
+  --tree: #11655f;
+  --commit: #a83a22;
+  --tag: #6a52b0;
+  --ref: #2a5e88;
+  --sans: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --serif: "Playfair Display", serif;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+#root * {
+  box-sizing: border-box;
+}
+.abs {
+  position: absolute;
+}
+em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--commit);
+  letter-spacing: 0;
+}
+
+/* running header: a small branch glyph + series name; episode pill + scene title */
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 600 22px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tag b {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 19px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 19px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mark i {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+  margin-right: 6px;
+  background:
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 0 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 12px 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--tree) 4px, transparent 4.6px) 24px 0 / 10px 10px no-repeat;
+}
+#root .tag { left: 96px; top: 52px; }
+#root .mark { right: 96px; top: 62px; }
+/* labels, chips, panels, notes */
+.lbl {
+  position: absolute;
+  font: 600 22px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.panel {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(60, 50, 30, 0.08);
+}
+.note {
+  position: absolute;
+  font: 400 30px/1.35 var(--sans);
+  color: var(--ink);
+}
+
+/* git objects: a card with a coloured type tab */
+.obj {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #f3eee5;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(60, 50, 30, 0.09);
+}
+.objtype {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  font: 700 18px/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: #f3eee5;
+}
+.ficon {
+  display: inline-block;
+  height: 22px;
+  border: 2px solid;
+}
+.fguide {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  background: var(--line);
+}
+.term { background: #f4efe6; }
+.dagdot {
+  position: absolute;
+  border-radius: 50%;
+  border: 5px solid;
+}
+.refpill {
+  height: 44px;
+  border: 2px solid;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 22px/1 var(--mono);
+}
+.refstem {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+}
+
+/* bar chart rows */
+.bar-track {
+  position: absolute;
+  border-radius: 10px;
+  background: rgba(125, 118, 104, 0.12);
+}
+.bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px;
+  transform-origin: left center;
+}
+
+/* subtitles (drafts only until narration): soft paper pill, ink text */
+.sub {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0;
+}
+.sub span {
+  padding: 8px 20px;
+  border-radius: 10px;
+  background: rgba(241, 236, 226, 0.92);
+  box-shadow: 0 6px 18px rgba(60, 50, 30, 0.1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#root .sub {
+  left: 192px;
+  width: 1536px;
+  top: 880px;
+  height: 92px;
+  font: 500 34px/1.45 var(--sans);
+}
+/* ambient: a warm wash blooms behind each scene and breathes a little */
+.lvglow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(201, 138, 30, 0.09), rgba(201, 138, 30, 0) 62%); opacity: 0; pointer-events: none; }
+
+/* camera rig (build.py): three nested full-frame wrappers so entry/exit, drift and punch-ins never fight */
+.cam { position: absolute; inset: 0; }
+.yt-cm-defocus { position: absolute; inset: 0; pointer-events: none; opacity: 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%); }
+
+.d{opacity:0}
+</style>
+<div id="root" data-composition-id="s11b" data-start="0" data-duration="34.34" data-width="1920" data-height="1080">
+<div class="mark" data-layout-ignore><i></i>How Git Works</div>
+<div class="tag"><b>Ep 01</b>How short can a hash get?</div>
+<div class="lvglow" id="s11b-glow" style="left:260px;top:-160px;width:1400px;height:1400px"></div>
+<div class="cam" id="s11b-cam"><div class="cam" id="s11b-drift"><div class="cam" id="s11b-punch">
+<div id="s11b-e1" class="obj d" style="left:160px;top:160px;width:760px;height:128px;border-color:#8a5a08"><div class="abs" style="left:0;top:0;width:760px;height:58px;background:rgba(201,138,30,0.13);border-bottom:2px solid #8a5a08"></div><div class="abs objtype" style="left:20px;top:13px;background:#8a5a08">BLOB</div><div class="abs" style="left:130px;top:0;height:58px;display:flex;align-items:center;font:600 26px/1 var(--mono);color:#2e323c;white-space:nowrap">note 680</div><div class="abs" style="left:22px;top:72px;font:500 26px/1.2 var(--mono);white-space:nowrap"><span id="s11b-e1-h-a" style="font-weight:700;color:#8a5a08">68d0e</span><span id="s11b-e1-h-b" style="color:#625b4f;font-weight:500">063ad7b38059d31f5ac339e41924d932c71</span></div></div>
+<div id="s11b-e2" class="obj d" style="left:1000px;top:160px;width:760px;height:128px;border-color:#8a5a08"><div class="abs" style="left:0;top:0;width:760px;height:58px;background:rgba(201,138,30,0.13);border-bottom:2px solid #8a5a08"></div><div class="abs objtype" style="left:20px;top:13px;background:#8a5a08">BLOB</div><div class="abs" style="left:130px;top:0;height:58px;display:flex;align-items:center;font:600 26px/1 var(--mono);color:#2e323c;white-space:nowrap">note 1559</div><div class="abs" style="left:22px;top:72px;font:500 26px/1.2 var(--mono);white-space:nowrap"><span id="s11b-e2-h-a" style="font-weight:700;color:#8a5a08">68d0e</span><span id="s11b-e2-h-b" style="color:#625b4f;font-weight:500">17992b05fc1bfdd98e838b9d1c2039f067b</span></div></div>
+<div id="s11b-e3" class="abs" data-layout-ignore style="left:168px;top:222px;width:100px;height:50px;opacity:0"><svg width="100" height="50" viewBox="0 0 100 50" style="overflow:visible"><path id="s11b-e3-p" d="M7.2 12.1 L9.1 9.2 L14.6 7.7 L19.6 6.2 L22.9 3.5 L27.9 1.8 L34.3 1.9 L39.8 1.1 L45.2 -0.6 L51.2 -0.3 L56.8 1.1 L62.7 0.9 L68.9 0.9 L73.5 3.0 L77.6 5.2 L83.6 6.1 L88.4 7.8 L90.1 10.9 L92.9 13.4 L97.7 15.5 L99.2 18.4 L97.9 21.5 L99.5 24.3 L101.5 27.3 L99.0 30.1 L95.7 32.7 L95.6 35.7 L93.8 38.7 L88.4 40.4 L84.1 42.3 L81.5 45.2 L76.5 46.9 L70.2 47.1 L65.1 48.4 L60.0 50.3 L53.9 50.1 L48.1 49.1 L42.2 49.8 L36.0 49.9 L31.2 47.9 L26.5 46.2 L20.2 45.7 L15.3 43.9 L13.2 40.9 L9.4 38.8 L4.2 36.9 L2.7 34.0 L3.2 30.9 L0.5 28.2 L-1.7 25.3 L0.6 22.4 L2.9 19.7 L2.2 16.5 L3.8 13.6 L8.9 11.7 L12.4 9.5 L14.5 6.4 L19.4 4.7 L25.6 4.1" stroke="#a83a22" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="271" stroke-dashoffset="271"/></svg></div>
+<div id="s11b-e4" class="abs" data-layout-ignore style="left:1008px;top:222px;width:100px;height:50px;opacity:0"><svg width="100" height="50" viewBox="0 0 100 50" style="overflow:visible"><path id="s11b-e4-p" d="M7.2 12.1 L9.1 9.2 L14.6 7.7 L19.6 6.2 L22.9 3.5 L27.9 1.8 L34.3 1.9 L39.8 1.1 L45.2 -0.6 L51.2 -0.3 L56.8 1.1 L62.7 0.9 L68.9 0.9 L73.5 3.0 L77.6 5.2 L83.6 6.1 L88.4 7.8 L90.1 10.9 L92.9 13.4 L97.7 15.5 L99.2 18.4 L97.9 21.5 L99.5 24.3 L101.5 27.3 L99.0 30.1 L95.7 32.7 L95.6 35.7 L93.8 38.7 L88.4 40.4 L84.1 42.3 L81.5 45.2 L76.5 46.9 L70.2 47.1 L65.1 48.4 L60.0 50.3 L53.9 50.1 L48.1 49.1 L42.2 49.8 L36.0 49.9 L31.2 47.9 L26.5 46.2 L20.2 45.7 L15.3 43.9 L13.2 40.9 L9.4 38.8 L4.2 36.9 L2.7 34.0 L3.2 30.9 L0.5 28.2 L-1.7 25.3 L0.6 22.4 L2.9 19.7 L2.2 16.5 L3.8 13.6 L8.9 11.7 L12.4 9.5 L14.5 6.4 L19.4 4.7 L25.6 4.1" stroke="#a83a22" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="271" stroke-dashoffset="271"/></svg></div>
+<div id="s11b-e5" class="panel d term" style="left:160px;top:330px;width:1600px;height:474px;overflow:hidden;"><div class="abs" style="left:0;top:0;width:1600px;height:50px;background:#e9e2d5;border-bottom:2px solid #d3cab8"></div><div class="abs" style="left:20px;top:19px;width:12px;height:12px;border-radius:50%;background:#d9826f"></div><div class="abs" style="left:40px;top:19px;width:12px;height:12px;border-radius:50%;background:#d8b25c"></div><div class="abs" style="left:60px;top:19px;width:12px;height:12px;border-radius:50%;background:#8fb487"></div><div class="abs" style="left:96px;top:0;height:50px;display:flex;align-items:center;font:500 20px/1 var(--mono);color:#625b4f">~/ambiguous</div><div id="s11b-e5-r0" class="abs" style="left:24px;top:72px;white-space:pre;font:500 25px/38px var(--mono);color:#2e323c"><span style="color:#11655f;font-weight:700">$ </span><span style="color:#a83a22">git</span> <span style="color:#a83a22">cat</span>-file -p 68d0e06</div><div id="s11b-e5-r1" class="abs" style="left:24px;top:110px;width:1552px;white-space:pre;overflow:hidden;font:400 25px/38px var(--mono);color:#11655f;">note 680</div><div id="s11b-e5-r2" class="abs" style="left:24px;top:148px;white-space:pre;font:500 25px/38px var(--mono);color:#2e323c"><span style="color:#11655f;font-weight:700">$ </span><span style="color:#a83a22">git</span> <span style="color:#a83a22">cat</span>-file -p 68d0e0</div><div id="s11b-e5-r3" class="abs" style="left:24px;top:186px;width:1552px;white-space:pre;overflow:hidden;font:400 25px/38px var(--mono);color:#11655f;">note 680</div><div id="s11b-e5-r4" class="abs" style="left:24px;top:224px;white-space:pre;font:500 25px/38px var(--mono);color:#2e323c"><span style="color:#11655f;font-weight:700">$ </span><span style="color:#a83a22">git</span> <span style="color:#a83a22">cat</span>-file -p 68d0e</div><div id="s11b-e5-r5" class="abs" style="left:24px;top:262px;width:1552px;white-space:pre;overflow:hidden;font:400 25px/38px var(--mono);color:#a83a22;">error: short object ID 68d0e is ambiguous</div><div id="s11b-e5-r5-hl" class="abs" style="left:10px;top:260px;width:1580px;height:42px;border-radius:8px;background:#a83a2222;border-left:5px solid #a83a22;opacity:0"></div><div id="s11b-e5-r6" class="abs" style="left:24px;top:300px;width:1552px;white-space:pre;overflow:hidden;font:400 25px/38px var(--mono);color:#a83a22;">hint: The candidates are:</div><div id="s11b-e5-r6-hl" class="abs" style="left:10px;top:298px;width:1580px;height:42px;border-radius:8px;background:#a83a2222;border-left:5px solid #a83a22;opacity:0"></div><div id="s11b-e5-r7" class="abs" style="left:24px;top:338px;width:1552px;white-space:pre;overflow:hidden;font:400 25px/38px var(--mono);color:#a83a22;">hint:   68d0e06 blob</div><div id="s11b-e5-r7-hl" class="abs" style="left:10px;top:336px;width:1580px;height:42px;border-radius:8px;background:#a83a2222;border-left:5px solid #a83a22;opacity:0"></div><div id="s11b-e5-r8" class="abs" style="left:24px;top:376px;width:1552px;white-space:pre;overflow:hidden;font:400 25px/38px var(--mono);color:#a83a22;">hint:   68d0e17 blob</div><div id="s11b-e5-r8-hl" class="abs" style="left:10px;top:374px;width:1580px;height:42px;border-radius:8px;background:#a83a2222;border-left:5px solid #a83a22;opacity:0"></div><div id="s11b-e5-r9" class="abs" style="left:24px;top:414px;width:1552px;white-space:pre;overflow:hidden;font:400 25px/38px var(--mono);color:#a83a22;">fatal: Not a valid object name 68d0e</div><div id="s11b-e5-r9-hl" class="abs" style="left:10px;top:412px;width:1580px;height:42px;border-radius:8px;background:#a83a2222;border-left:5px solid #a83a22;opacity:0"></div></div>
+<div id="s11b-e6" class="panel d term" style="left:160px;top:200px;width:1600px;height:430px;overflow:hidden;"><div class="abs" style="left:0;top:0;width:1600px;height:50px;background:#e9e2d5;border-bottom:2px solid #d3cab8"></div><div class="abs" style="left:20px;top:19px;width:12px;height:12px;border-radius:50%;background:#d9826f"></div><div class="abs" style="left:40px;top:19px;width:12px;height:12px;border-radius:50%;background:#d8b25c"></div><div class="abs" style="left:60px;top:19px;width:12px;height:12px;border-radius:50%;background:#8fb487"></div><div class="abs" style="left:96px;top:0;height:50px;display:flex;align-items:center;font:500 20px/1 var(--mono);color:#625b4f">~/ambiguous</div><div id="s11b-e6-r0" class="abs" style="left:24px;top:72px;white-space:pre;font:500 28px/42px var(--mono);color:#2e323c"><span style="color:#11655f;font-weight:700">$ </span><span style="color:#a83a22">git</span> <span style="color:#a83a22">cat</span>-file -p 68d0</div><div id="s11b-e6-r1" class="abs" style="left:24px;top:114px;width:1552px;white-space:pre;overflow:hidden;font:400 28px/42px var(--mono);color:#a83a22;">error: short object ID 68d0 is ambiguous</div><div id="s11b-e6-r2" class="abs" style="left:24px;top:156px;width:1552px;white-space:pre;overflow:hidden;font:400 28px/42px var(--mono);color:#a83a22;">hint: The candidates are:</div><div id="s11b-e6-r3" class="abs" style="left:24px;top:198px;width:1552px;white-space:pre;overflow:hidden;font:400 28px/42px var(--mono);color:#a83a22;">hint:   68d0e06 blob</div><div id="s11b-e6-r4" class="abs" style="left:24px;top:240px;width:1552px;white-space:pre;overflow:hidden;font:400 28px/42px var(--mono);color:#a83a22;">hint:   68d0e17 blob</div><div id="s11b-e6-r5" class="abs" style="left:24px;top:282px;width:1552px;white-space:pre;overflow:hidden;font:400 28px/42px var(--mono);color:#a83a22;">fatal: Not a valid object name 68d0</div><div id="s11b-e6-r6" class="abs" style="left:24px;top:324px;white-space:pre;font:500 28px/42px var(--mono);color:#2e323c"><span style="color:#11655f;font-weight:700">$ </span><span style="color:#a83a22">git</span> <span style="color:#a83a22">cat</span>-file -p 68d</div><div id="s11b-e6-r7" class="abs" style="left:24px;top:366px;width:1552px;white-space:pre;overflow:hidden;font:400 28px/42px var(--mono);color:#a83a22;">fatal: Not a valid object name 68d</div></div>
+<div id="s11b-e7" class="chip d " style="left:160px;top:700px;width:1600px;height:90px;font:600 34px/1.15 var(--mono);border-color:#2a5e88;background:rgba(47,104,150,0.11);color:#2a5e88;"><span>minimum 4 characters · then as many as it takes to be unique</span></div>
+</div></div></div><div class="yt-cm-defocus" id="s11b-defocus"></div>
+<div class="sub" id="s11b-sub0"><span>So how short can you go?</span></div>
+<div class="sub" id="s11b-sub1"><span>Let&#x27;s find out.</span></div>
+<div class="sub" id="s11b-sub2"><span>Here are two blobs, note six eighty and note fifteen fifty nine,</span></div>
+<div class="sub" id="s11b-sub3"><span>whose hashes happen to share their first five characters.</span></div>
+<div class="sub" id="s11b-sub4"><span>Ask for the first one with seven characters,</span></div>
+<div class="sub" id="s11b-sub5"><span>and git finds it.</span></div>
+<div class="sub" id="s11b-sub6"><span>Six, still fine. Now five. Git stops:</span></div>
+<div class="sub" id="s11b-sub7"><span>the short object ID is ambiguous,</span></div>
+<div class="sub" id="s11b-sub8"><span>here are the candidates, fatal,</span></div>
+<div class="sub" id="s11b-sub9"><span>not a valid object name.</span></div>
+<div class="sub" id="s11b-sub10"><span>Four is no better.</span></div>
+<div class="sub" id="s11b-sub11"><span>And at three characters git refuses outright,</span></div>
+<div class="sub" id="s11b-sub12"><span>because it never accepts fewer than four,</span></div>
+<div class="sub" id="s11b-sub13"><span>however few objects you have.</span></div>
+</div>
+<script>
+
+const WORDS = ["So", "how", "short", "can", "you", "go?", "Let's", "find", "out.", "Here", "are", "two", "blobs,", "note", "six", "eighty", "and", "note", "fifteen", "fifty", "nine,", "whose", "hashes", "happen", "to", "share", "their", "first", "five", "characters.", "Ask", "for", "the", "first", "one", "with", "seven", "characters,", "and", "git", "finds", "it.", "Six,", "still", "fine.", "Now", "five.", "Git", "stops:", "the", "short", "object", "ID", "is", "ambiguous,", "here", "are", "the", "candidates,", "fatal,", "not", "a", "valid", "object", "name.", "Four", "is", "no", "better.", "And", "at", "three", "characters", "git", "refuses", "outright,", "because", "it", "never", "accepts", "fewer", "than", "four,", "however", "few", "objects", "you", "have."];
+const WPS = 2.6;
+const WT = [0.4, 0.74, 1.0, 1.44, 1.73, 1.95, 2.4, 2.76, 3.05, 3.58, 3.66, 3.94, 4.32, 4.88, 4.92, 5.305, 5.98, 6.33, 6.55, 7.01, 7.355, 7.7, 7.97, 8.27, 8.63, 8.72, 9.04, 9.28, 9.52, 9.84, 10.8, 11.1, 11.2, 11.4, 11.84, 11.94, 12.21, 12.79, 13.43, 13.85, 14.0, 14.48, 14.87, 15.34, 15.82, 16.4, 16.78, 17.44, 17.78, 18.31, 18.57, 19.0, 19.58, 19.7, 19.87, 20.95, 21.15, 21.34, 21.55, 22.4, 23.04, 23.25, 23.42, 23.82, 24.28, 25.16, 25.22, 25.31, 25.45, 26.03, 26.25, 26.39, 26.87, 27.5, 27.93, 28.24, 28.83, 29.35, 29.49, 29.88, 30.38, 30.86, 31.04, 31.58, 31.91, 32.3, 32.77, 33.04]; // real word start times from the narration, or null (then estimated from WPS)
+const LEAD = 0.4;
+const NORM = WORDS.map((w) => w.toLowerCase().replace(/[^a-z0-9']+/g, ""));
+function at(phrase, nth) {
+  const q = phrase.toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z0-9']+/g, "")).filter(Boolean);
+  let hit = 0;
+  for (let i = 0; i + q.length <= NORM.length; i++) {
+    let ok = true;
+    for (let j = 0; j < q.length; j++) if (NORM[i + j] !== q[j]) { ok = false; break; }
+    if (ok) { if (hit === (nth || 0)) return WT ? WT[i] : LEAD + i / WPS; hit++; }
+  }
+  throw new Error("cue not found in narration: " + phrase);
+}
+const tl = gsap.timeline({ paused: true });
+function show(sel, t, o) {
+  o = o || {};
+  return tl.fromTo(sel, { opacity: 0, y: o.y === undefined ? 18 : o.y, x: o.x || 0 },
+    { opacity: 1, y: 0, x: 0, duration: o.d || 0.5, ease: "power3.out" }, t);
+}
+function hide(sel, t, d) {
+  return tl.to(sel, { opacity: 0, duration: d || 0.4, ease: "power2.in" }, t);
+}
+// yt-camera-move (HyperFrames registry): punch-in / camera move on a wrapper, reset, and an edge-defocus pulse
+function ytCameraMove(tl, target, at, opts) {
+  opts = opts || {};
+  var dur = opts.dur === undefined ? 1.2 : opts.dur;
+  gsap.set(target, { transformPerspective: 1200, transformOrigin: opts.origin || "50% 50%" });
+  tl.to(target, { scale: 1 + (opts.zoom === undefined ? 0.11 : opts.zoom), x: opts.slideX || 0, y: opts.slideY || 0,
+    rotationX: opts.tilt || 0, rotationY: opts.pan || 0, rotation: opts.roll || 0, duration: dur, ease: opts.ease || "power2.inOut" }, at);
+}
+function ytCameraReset(tl, target, at, opts) {
+  opts = opts || {};
+  tl.to(target, { scale: 1, x: 0, y: 0, rotationX: 0, rotationY: 0, rotation: 0, duration: opts.dur === undefined ? 1.2 : opts.dur,
+    ease: opts.ease || "power2.inOut" }, at);
+}
+function ytDefocusPulse(tl, target, at, dur) {
+  dur = dur === undefined ? 1.2 : dur;
+  tl.to(target, { opacity: 1, duration: dur * 0.45, ease: "power2.out" }, at);
+  tl.to(target, { opacity: 0, duration: dur * 0.55, ease: "power2.in" }, at + dur * 0.45);
+}
+
+function decodeText(sel, finalText, t, dur) {
+  const el = document.querySelector(sel); const G = "0123456789abcdef"; const n = finalText.length; const p = { v: 0 };
+  tl.fromTo(p, { v: 0 }, { v: 1, duration: dur, ease: "none", onUpdate: () => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const f = 0.25 + 0.75 * i / Math.max(1, n - 1); const ch = finalText[i];
+      s += (p.v >= f || ch === " ") ? ch : G[(i * 7 + Math.floor(p.v * 48) + ch.charCodeAt(0)) % 16];
+    }
+    el.textContent = s; } }, t);
+}
+
+const DUR = 34.34;
+tl.fromTo("#s11b-glow", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 1.6, ease: "sine.out" }, 0);
+tl.to("#s11b-glow", { scale: 1.06, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 12 }, 1.6);
+tl.fromTo("#s11b-cam", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0);
+tl.fromTo("#s11b-drift", { scale: 1, x: 0 }, { scale: 1.035, x: -18, duration: DUR, ease: "sine.inOut" }, 0);
+tl.to("#s11b-cam", { opacity: 0, scale: 1.2, filter: "blur(12px)", duration: 0.45, ease: "power2.in" }, DUR - 0.45);
+
+tl.fromTo("#s11b-e1", { opacity: 0, x: 220 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, at("Here are two blobs", 0));
+decodeText("#s11b-e1-h-a", '68d0e', (at("Here are two blobs", 0)) + 0.2, 0.48);
+decodeText("#s11b-e1-h-b", '063ad7b38059d31f5ac339e41924d932c71', (at("Here are two blobs", 0)) + 0.2, 0.80);
+tl.fromTo("#s11b-e2", { opacity: 0, x: 220 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, at("note fifteen fifty nine", 0));
+decodeText("#s11b-e2-h-a", '68d0e', (at("note fifteen fifty nine", 0)) + 0.2, 0.48);
+decodeText("#s11b-e2-h-b", '17992b05fc1bfdd98e838b9d1c2039f067b', (at("note fifteen fifty nine", 0)) + 0.2, 0.80);
+tl.set("#s11b-e3", { opacity: 1 }, at("share their first five", 0));
+tl.fromTo("#s11b-e3-p", { strokeDashoffset: 271 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, at("share their first five", 0));
+tl.set("#s11b-e4", { opacity: 1 }, at("share their first five", 0));
+tl.fromTo("#s11b-e4-p", { strokeDashoffset: 271 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, at("share their first five", 0));
+tl.fromTo("#s11b-e5", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, at("Ask for the first one", 0));
+tl.fromTo("#s11b-e5-r0", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.56, ease: "steps(25)" }, at("Ask for the first one", 0));
+tl.fromTo("#s11b-e5-r1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("git finds it", 0));
+tl.fromTo("#s11b-e5-r2", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.53, ease: "steps(24)" }, at("Six, still fine", 0));
+tl.fromTo("#s11b-e5-r3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("still fine", 0));
+tl.fromTo("#s11b-e5-r4", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.51, ease: "steps(23)" }, at("Now five", 0));
+tl.fromTo("#s11b-e5-r5", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("Git stops", 0));
+tl.fromTo("#s11b-e5-r5-hl", { opacity: 0, scaleX: 0, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.35, ease: "power3.out" }, at("fatal, not a valid", 0));
+tl.fromTo("#s11b-e5-r6", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("Git stops", 0) + 0.04);
+tl.fromTo("#s11b-e5-r6-hl", { opacity: 0, scaleX: 0, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.35, ease: "power3.out" }, at("fatal, not a valid", 0));
+tl.fromTo("#s11b-e5-r7", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("Git stops", 0) + 0.08);
+tl.fromTo("#s11b-e5-r7-hl", { opacity: 0, scaleX: 0, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.35, ease: "power3.out" }, at("fatal, not a valid", 0));
+tl.fromTo("#s11b-e5-r8", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("Git stops", 0) + 0.12);
+tl.fromTo("#s11b-e5-r8-hl", { opacity: 0, scaleX: 0, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.35, ease: "power3.out" }, at("fatal, not a valid", 0));
+tl.fromTo("#s11b-e5-r9", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("Git stops", 0) + 0.16);
+tl.fromTo("#s11b-e5-r9-hl", { opacity: 0, scaleX: 0, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.35, ease: "power3.out" }, at("fatal, not a valid", 0));
+tl.to("#s11b-e1,#s11b-e2,#s11b-e3,#s11b-e4,#s11b-e5", { opacity: 0, scale: 0.94, filter: "blur(8px)", duration: 0.45, ease: "power2.in" }, at("Four is no better", 0));
+tl.fromTo("#s11b-e6", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, at("Four is no better", 0));
+tl.fromTo("#s11b-e6-r0", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.49, ease: "steps(22)" }, at("Four is no better", 0));
+tl.fromTo("#s11b-e6-r1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("no better", 0) + 0.6);
+tl.fromTo("#s11b-e6-r2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("no better", 0) + 0.64);
+tl.fromTo("#s11b-e6-r3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("no better", 0) + 0.6799999999999999);
+tl.fromTo("#s11b-e6-r4", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("no better", 0) + 0.72);
+tl.fromTo("#s11b-e6-r5", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("no better", 0) + 0.76);
+tl.fromTo("#s11b-e6-r6", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.47, ease: "steps(21)" }, at("at three characters", 0));
+tl.fromTo("#s11b-e6-r7", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("git refuses outright", 0));
+tl.fromTo("#s11b-e7", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("never accepts fewer than four", 0));
+
+tl.fromTo("#s11b-sub0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 0.400);tl.to("#s11b-sub0", { opacity: 0, duration: 0.12, ease: "none" }, 2.230);
+tl.fromTo("#s11b-sub1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 2.400);tl.to("#s11b-sub1", { opacity: 0, duration: 0.12, ease: "none" }, 3.110);
+tl.fromTo("#s11b-sub2", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 3.580);tl.to("#s11b-sub2", { opacity: 0, duration: 0.12, ease: "none" }, 7.530);
+tl.fromTo("#s11b-sub3", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 7.700);tl.to("#s11b-sub3", { opacity: 0, duration: 0.12, ease: "none" }, 10.630);
+tl.fromTo("#s11b-sub4", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 10.800);tl.to("#s11b-sub4", { opacity: 0, duration: 0.12, ease: "none" }, 13.260);
+tl.fromTo("#s11b-sub5", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 13.430);tl.to("#s11b-sub5", { opacity: 0, duration: 0.12, ease: "none" }, 14.700);
+tl.fromTo("#s11b-sub6", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 14.870);tl.to("#s11b-sub6", { opacity: 0, duration: 0.12, ease: "none" }, 18.140);
+tl.fromTo("#s11b-sub7", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 18.310);tl.to("#s11b-sub7", { opacity: 0, duration: 0.12, ease: "none" }, 20.640);
+tl.fromTo("#s11b-sub8", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 20.950);tl.to("#s11b-sub8", { opacity: 0, duration: 0.12, ease: "none" }, 22.870);
+tl.fromTo("#s11b-sub9", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 23.040);tl.to("#s11b-sub9", { opacity: 0, duration: 0.12, ease: "none" }, 24.710);
+tl.fromTo("#s11b-sub10", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 25.160);tl.to("#s11b-sub10", { opacity: 0, duration: 0.12, ease: "none" }, 25.860);
+tl.fromTo("#s11b-sub11", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 26.030);tl.to("#s11b-sub11", { opacity: 0, duration: 0.12, ease: "none" }, 28.610);
+tl.fromTo("#s11b-sub12", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 28.830);tl.to("#s11b-sub12", { opacity: 0, duration: 0.12, ease: "none" }, 31.410);
+tl.fromTo("#s11b-sub13", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 31.580);tl.to("#s11b-sub13", { opacity: 0, duration: 0.12, ease: "none" }, 33.310);
+tl.set({}, {}, DUR);
+window.__timelines["s11b"] = tl;
+</script>
+</template>

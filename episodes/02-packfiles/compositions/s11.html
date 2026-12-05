@@ -1,0 +1,400 @@
+<template>
+<style>
+/* How Git Works: the "Plumbing" look.
+   Light and airy but low-glare: dim paper (never white), soft ink (never black), muted accents, no bright flashes.
+   Every git object type owns one colour: blob amber, tree teal, commit vermilion, tag violet, ref blue.
+   Inter for words, JetBrains Mono for hashes/paths/terminal, Playfair Display italic for the emphasised word.
+   Inlined into every scene by tools/build.py; rules on root.L or root.V (with the hash) apply to one format only. */
+#root {
+  --ground: #e5dfd2;
+  --paper: #ece6da;
+  --panel: #f1ece2;
+  --line: #d3cab8;
+  --ink: #2e323c;
+  --ink2: #4a4e58;
+  --muted: #625b4f;
+  --blob: #8a5a08;
+  --tree: #11655f;
+  --commit: #a83a22;
+  --tag: #6a52b0;
+  --ref: #2a5e88;
+  --sans: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --serif: "Playfair Display", serif;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+#root * {
+  box-sizing: border-box;
+}
+.abs {
+  position: absolute;
+}
+em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--commit);
+  letter-spacing: 0;
+}
+
+/* running header: a small branch glyph + series name; episode pill + scene title */
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 600 22px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tag b {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 19px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 19px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mark i {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+  margin-right: 6px;
+  background:
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 0 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 12px 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--tree) 4px, transparent 4.6px) 24px 0 / 10px 10px no-repeat;
+}
+#root .tag { left: 96px; top: 52px; }
+#root .mark { right: 96px; top: 62px; }
+/* labels, chips, panels, notes */
+.lbl {
+  position: absolute;
+  font: 600 22px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.panel {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(60, 50, 30, 0.08);
+}
+.note {
+  position: absolute;
+  font: 400 30px/1.35 var(--sans);
+  color: var(--ink);
+}
+
+/* git objects: a card with a coloured type tab */
+.obj {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #f3eee5;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(60, 50, 30, 0.09);
+}
+.objtype {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  font: 700 18px/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: #f3eee5;
+}
+.ficon {
+  display: inline-block;
+  height: 22px;
+  border: 2px solid;
+}
+.fguide {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  background: var(--line);
+}
+.term { background: #f4efe6; }
+.dagdot {
+  position: absolute;
+  border-radius: 50%;
+  border: 5px solid;
+}
+.refpill {
+  height: 44px;
+  border: 2px solid;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 22px/1 var(--mono);
+}
+.refstem {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+}
+
+/* bar chart rows */
+.bar-track {
+  position: absolute;
+  border-radius: 10px;
+  background: rgba(125, 118, 104, 0.12);
+}
+.bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px;
+  transform-origin: left center;
+}
+
+/* subtitles (drafts only until narration): soft paper pill, ink text */
+.sub {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0;
+}
+.sub span {
+  padding: 8px 20px;
+  border-radius: 10px;
+  background: rgba(241, 236, 226, 0.92);
+  box-shadow: 0 6px 18px rgba(60, 50, 30, 0.1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#root .sub {
+  left: 192px;
+  width: 1536px;
+  top: 880px;
+  height: 92px;
+  font: 500 34px/1.45 var(--sans);
+}
+/* ambient: a warm wash blooms behind each scene and breathes a little */
+.lvglow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(201, 138, 30, 0.09), rgba(201, 138, 30, 0) 62%); opacity: 0; pointer-events: none; }
+
+/* camera rig (build.py): three nested full-frame wrappers so entry/exit, drift and punch-ins never fight */
+.cam { position: absolute; inset: 0; }
+.yt-cm-defocus { position: absolute; inset: 0; pointer-events: none; opacity: 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%); }
+
+.d{opacity:0}
+</style>
+<div data-hf-id="hf-kxu9" id="root" data-composition-id="s11" data-start="0" data-duration="22.85" data-width="1920" data-height="1080">
+<div data-hf-id="hf-np7y" class="mark" data-layout-ignore><i data-hf-id="hf-wt6k"></i>How Git Works</div>
+<div data-hf-id="hf-q3uk" class="tag"><b data-hf-id="hf-nx9y">Ep 02</b>Delta chains</div>
+<div data-hf-id="hf-bu5w" class="lvglow" id="s11-glow" style="left:260px;top:-160px;width:1400px;height:1400px"></div>
+<div data-hf-id="hf-z18q" class="cam" id="s11-cam"><div data-hf-id="hf-z15y" class="cam" id="s11-drift"><div data-hf-id="hf-rstn" class="cam" id="s11-punch">
+<div data-hf-id="hf-4y5s" id="s11-e1" class="abs" data-layout-ignore style="left:0;top:0;width:1920px;height:1080px;pointer-events:none"><svg data-hf-id="hf-pqiq" width="1920" height="1080" viewBox="0 0 1920 1080"><path data-hf-id="hf-29vz" id="s11-e1-pd1w" d="M494.0 260.0 L292.0 260.0 M304.3 253.3 L292.0 260.0 L304.3 266.7" stroke="#625b4f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="323" stroke-dashoffset="323" opacity="0"/><path data-hf-id="hf-ezwz" id="s11-e1-pd2d1" d="M754.0 260.0 L552.0 260.0 M564.3 253.3 L552.0 260.0 L564.3 266.7" stroke="#625b4f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="323" stroke-dashoffset="323" opacity="0"/><path data-hf-id="hf-fznv" id="s11-e1-pd3d2" d="M1014.0 260.0 L812.0 260.0 M824.3 253.3 L812.0 260.0 L824.3 266.7" stroke="#625b4f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="323" stroke-dashoffset="323" opacity="0"/></svg></div>
+<div data-hf-id="hf-a11t" id="s11-e2" class="abs d" style="left:234px;top:234px;width:52px;height:52px"><div data-hf-id="hf-7ttl" class="abs dagdot" style="inset:0;border-color:#8a5a08;background:rgba(201,138,30,0.33)"></div><div data-hf-id="hf-y719" class="abs" style="left:-94px;top:64px;width:240px;text-align:center;font:600 22px/1.2 var(--mono);color:#8a5a08">whole</div></div>
+<div data-hf-id="hf-i7ow" id="s11-e3" class="abs d" style="left:494px;top:234px;width:52px;height:52px"><div data-hf-id="hf-o2aw" class="abs dagdot" style="inset:0;border-color:#11655f;background:rgba(31,127,121,0.31)"></div><div data-hf-id="hf-4c2r" class="abs" style="left:-94px;top:64px;width:240px;text-align:center;font:600 22px/1.2 var(--mono);color:#11655f">Δ</div></div>
+<div data-hf-id="hf-d1ne" id="s11-e4" class="abs d" style="left:754px;top:234px;width:52px;height:52px"><div data-hf-id="hf-ga74" class="abs dagdot" style="inset:0;border-color:#11655f;background:rgba(31,127,121,0.31)"></div><div data-hf-id="hf-zfab" class="abs" style="left:-94px;top:64px;width:240px;text-align:center;font:600 22px/1.2 var(--mono);color:#11655f">Δ</div></div>
+<div data-hf-id="hf-ibv5" id="s11-e5" class="abs d" style="left:1014px;top:234px;width:52px;height:52px"><div data-hf-id="hf-f3a1" class="abs dagdot" style="inset:0;border-color:#11655f;background:rgba(31,127,121,0.31)"></div><div data-hf-id="hf-z0za" class="abs" style="left:-94px;top:64px;width:240px;text-align:center;font:600 22px/1.2 var(--mono);color:#11655f">Δ</div></div>
+<div data-hf-id="hf-d7vv" id="s11-e6" class="note d" style="left:1120px;top:240px;width:640px;text-align:left;font-family:var(--mono);font-weight:400;font-size:26px;color:#2e323c">read = whole + Δ + Δ + Δ</div>
+<div data-hf-id="hf-8ep8" id="s11-e7" class="abs d" style="left:160px;top:420px;width:1100px;height:16px"><div data-hf-id="hf-aq0q" class="abs" style="left:0;top:0;width:206px;height:16px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font:500 16px/1.1 var(--mono);color:#2e323c">chain 1</div><div data-hf-id="hf-5vfw" class="bar-track" style="left:230px;top:0;width:690px;height:16px"><div data-hf-id="hf-lfy4" id="s11-e7-f" class="bar-fill" style="width:460px;background:#11655f"></div></div><div data-hf-id="hf-nn9q" id="s11-e7-v" class="abs" style="left:710px;top:0;height:16px;display:flex;align-items:center;font:700 20px/1 var(--mono);color:#11655f;white-space:nowrap">2</div></div>
+<div data-hf-id="hf-2kcl" id="s11-e8" class="abs d" style="left:160px;top:439px;width:1100px;height:16px"><div data-hf-id="hf-b4br" class="abs" style="left:0;top:0;width:206px;height:16px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font:500 16px/1.1 var(--mono);color:#2e323c">chain 2</div><div data-hf-id="hf-76ys" class="bar-track" style="left:230px;top:0;width:690px;height:16px"><div data-hf-id="hf-p9fs" id="s11-e8-f" class="bar-fill" style="width:690px;background:#11655f"></div></div><div data-hf-id="hf-1ahh" id="s11-e8-v" class="abs" style="left:940px;top:0;height:16px;display:flex;align-items:center;font:700 20px/1 var(--mono);color:#11655f;white-space:nowrap">3</div></div>
+<div data-hf-id="hf-vvl1" id="s11-e9" class="abs d" style="left:160px;top:458px;width:1100px;height:16px"><div data-hf-id="hf-bims" class="abs" style="left:0;top:0;width:206px;height:16px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font:500 16px/1.1 var(--mono);color:#2e323c">chain 3</div><div data-hf-id="hf-601p" class="bar-track" style="left:230px;top:0;width:690px;height:16px"><div data-hf-id="hf-91ku" id="s11-e9-f" class="bar-fill" style="width:460px;background:#11655f"></div></div><div data-hf-id="hf-bls0" id="s11-e9-v" class="abs" style="left:710px;top:0;height:16px;display:flex;align-items:center;font:700 20px/1 var(--mono);color:#11655f;white-space:nowrap">2</div></div>
+<div data-hf-id="hf-lmfu" id="s11-e10" class="abs d" style="left:160px;top:477px;width:1100px;height:16px"><div data-hf-id="hf-bwxt" class="abs" style="left:0;top:0;width:206px;height:16px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font:500 16px/1.1 var(--mono);color:#2e323c">chain 4</div><div data-hf-id="hf-6ecq" class="bar-track" style="left:230px;top:0;width:690px;height:16px"><div data-hf-id="hf-nthc" id="s11-e10-f" class="bar-fill" style="width:460px;background:#11655f"></div></div><div data-hf-id="hf-h6jg" id="s11-e10-v" class="abs" style="left:710px;top:0;height:16px;display:flex;align-items:center;font:700 20px/1 var(--mono);color:#11655f;white-space:nowrap">2</div></div>
+<div data-hf-id="hf-qvqe" id="s11-e11" class="abs d" style="left:160px;top:496px;width:1100px;height:16px"><div data-hf-id="hf-cb8u" class="abs" style="left:0;top:0;width:206px;height:16px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font:500 16px/1.1 var(--mono);color:#2e323c">chain 5</div><div data-hf-id="hf-8dvv" class="bar-track" style="left:230px;top:0;width:690px;height:16px"><div data-hf-id="hf-48qy" id="s11-e11-f" class="bar-fill" style="width:690px;background:#11655f"></div></div><div data-hf-id="hf-xg81" id="s11-e11-v" class="abs" style="left:940px;top:0;height:16px;display:flex;align-items:center;font:700 20px/1 var(--mono);color:#11655f;white-space:nowrap">3</div></div>
+<div data-hf-id="hf-f2sb" id="s11-e12" class="abs d" style="left:160px;top:515px;width:1100px;height:16px"><div data-hf-id="hf-cpjv" class="abs" style="left:0;top:0;width:206px;height:16px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font:500 16px/1.1 var(--mono);color:#2e323c">chain 6</div><div data-hf-id="hf-8s6w" class="bar-track" style="left:230px;top:0;width:690px;height:16px"><div data-hf-id="hf-usvy" id="s11-e12-f" class="bar-fill" style="width:460px;background:#11655f"></div></div><div data-hf-id="hf-l49q" id="s11-e12-v" class="abs" style="left:710px;top:0;height:16px;display:flex;align-items:center;font:700 20px/1 var(--mono);color:#11655f;white-space:nowrap">2</div></div>
+<div data-hf-id="hf-2xw7" id="s11-e13" class="abs d" style="left:160px;top:534px;width:1100px;height:16px"><div data-hf-id="hf-d3uw" class="abs" style="left:0;top:0;width:206px;height:16px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font:500 16px/1.1 var(--mono);color:#2e323c">chain 7</div><div data-hf-id="hf-7l9t" class="bar-track" style="left:230px;top:0;width:690px;height:16px"><div data-hf-id="hf-b0qw" id="s11-e13-f" class="bar-fill" style="width:690px;background:#11655f"></div></div><div data-hf-id="hf-ggla" id="s11-e13-v" class="abs" style="left:940px;top:0;height:16px;display:flex;align-items:center;font:700 20px/1 var(--mono);color:#11655f;white-space:nowrap">4</div></div>
+<div data-hf-id="hf-nbpn" id="s11-e14" class="abs d" style="left:160px;top:553px;width:1100px;height:16px"><div data-hf-id="hf-di5x" class="abs" style="left:0;top:0;width:206px;height:16px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font:500 16px/1.1 var(--mono);color:#2e323c">chain 8</div><div data-hf-id="hf-7zku" class="bar-track" style="left:230px;top:0;width:690px;height:16px"><div data-hf-id="hf-w904" id="s11-e14-f" class="bar-fill" style="width:460px;background:#11655f"></div></div><div data-hf-id="hf-7mrc" id="s11-e14-v" class="abs" style="left:710px;top:0;height:16px;display:flex;align-items:center;font:700 20px/1 var(--mono);color:#11655f;white-space:nowrap">2</div></div>
+<div data-hf-id="hf-2pc3" id="s11-e15" class="abs d" style="left:160px;top:572px;width:1100px;height:16px"><div data-hf-id="hf-dwgy" class="abs" style="left:0;top:0;width:206px;height:16px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font:500 16px/1.1 var(--mono);color:#2e323c">chain 9</div><div data-hf-id="hf-9z3z" class="bar-track" style="left:230px;top:0;width:690px;height:16px"><div data-hf-id="hf-iw2b" id="s11-e15-f" class="bar-fill" style="width:460px;background:#11655f"></div></div><div data-hf-id="hf-qrnf" id="s11-e15-v" class="abs" style="left:710px;top:0;height:16px;display:flex;align-items:center;font:700 20px/1 var(--mono);color:#11655f;white-space:nowrap">2</div></div>
+<div data-hf-id="hf-ez2r" id="s11-e16" class="abs d" style="left:160px;top:591px;width:1100px;height:16px"><div data-hf-id="hf-833y" class="abs" style="left:0;top:0;width:206px;height:16px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font:500 16px/1.1 var(--mono);color:#2e323c">chain 10</div><div data-hf-id="hf-adf0" class="bar-track" style="left:230px;top:0;width:690px;height:16px"><div data-hf-id="hf-4a7m" id="s11-e16-f" class="bar-fill" style="width:460px;background:#11655f"></div></div><div data-hf-id="hf-6kmy" id="s11-e16-v" class="abs" style="left:710px;top:0;height:16px;display:flex;align-items:center;font:700 20px/1 var(--mono);color:#11655f;white-space:nowrap">2</div></div>
+<div data-hf-id="hf-6b10" id="s11-e17" class="abs d" style="left:160px;top:610px;width:1100px;height:16px"><div data-hf-id="hf-7osx" class="abs" style="left:0;top:0;width:206px;height:16px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font:500 16px/1.1 var(--mono);color:#2e323c">chain 11</div><div data-hf-id="hf-cxy4" class="bar-track" style="left:230px;top:0;width:690px;height:16px"><div data-hf-id="hf-pvk1" id="s11-e17-f" class="bar-fill" style="width:460px;background:#11655f"></div></div><div data-hf-id="hf-uqhx" id="s11-e17-v" class="abs" style="left:710px;top:0;height:16px;display:flex;align-items:center;font:700 20px/1 var(--mono);color:#11655f;white-space:nowrap">2</div></div>
+<div data-hf-id="hf-wuyn" id="s11-e18" class="abs d" style="left:160px;top:629px;width:1100px;height:16px"><div data-hf-id="hf-8vq0" class="abs" style="left:0;top:0;width:206px;height:16px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font:500 16px/1.1 var(--mono);color:#2e323c">chain 12</div><div data-hf-id="hf-cjn3" class="bar-track" style="left:230px;top:0;width:690px;height:16px"><div data-hf-id="hf-ge5k" id="s11-e18-f" class="bar-fill" style="width:460px;background:#11655f"></div></div><div data-hf-id="hf-bnbo" id="s11-e18-v" class="abs" style="left:710px;top:0;height:16px;display:flex;align-items:center;font:700 20px/1 var(--mono);color:#11655f;white-space:nowrap">2</div></div>
+<div data-hf-id="hf-fq73" id="s11-e19" class="abs d" style="left:160px;top:648px;width:1100px;height:16px"><div data-hf-id="hf-8hez" class="abs" style="left:0;top:0;width:206px;height:16px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font:500 16px/1.1 var(--mono);color:#2e323c">chain 13</div><div data-hf-id="hf-c5c2" class="bar-track" style="left:230px;top:0;width:690px;height:16px"><div data-hf-id="hf-xuyq" id="s11-e19-f" class="bar-fill" style="width:690px;background:#11655f"></div></div><div data-hf-id="hf-x3yh" id="s11-e19-v" class="abs" style="left:940px;top:0;height:16px;display:flex;align-items:center;font:700 20px/1 var(--mono);color:#11655f;white-space:nowrap">3</div></div>
+<div data-hf-id="hf-4mro" id="s11-e20" class="abs d" style="left:160px;top:667px;width:1100px;height:16px"><div data-hf-id="hf-6hvu" class="abs" style="left:0;top:0;width:206px;height:16px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font:500 16px/1.1 var(--mono);color:#2e323c">chain 14</div><div data-hf-id="hf-br11" class="bar-track" style="left:230px;top:0;width:690px;height:16px"><div data-hf-id="hf-0idq" id="s11-e20-f" class="bar-fill" style="width:690px;background:#11655f"></div></div><div data-hf-id="hf-mur1" id="s11-e20-v" class="abs" style="left:940px;top:0;height:16px;display:flex;align-items:center;font:700 20px/1 var(--mono);color:#11655f;white-space:nowrap">3</div></div>
+<div data-hf-id="hf-w1co" id="s11-e21" class="abs d" style="left:160px;top:686px;width:1100px;height:16px"><div data-hf-id="hf-63kt" class="abs" style="left:0;top:0;width:206px;height:16px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font:500 16px/1.1 var(--mono);color:#2e323c">chain 15</div><div data-hf-id="hf-ej68" class="bar-track" style="left:230px;top:0;width:690px;height:16px"><div data-hf-id="hf-9bj3" id="s11-e21-f" class="bar-fill" style="width:230px;background:#11655f"></div></div><div data-hf-id="hf-tu0x" id="s11-e21-v" class="abs" style="left:480px;top:0;height:16px;display:flex;align-items:center;font:700 20px/1 var(--mono);color:#11655f;white-space:nowrap">1</div></div>
+<div data-hf-id="hf-pf7p" id="s11-e22" class="abs d" style="left:160px;top:705px;width:1100px;height:16px"><div data-hf-id="hf-7ahw" class="abs" style="left:0;top:0;width:206px;height:16px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font:500 16px/1.1 var(--mono);color:#2e323c">chain 16</div><div data-hf-id="hf-e4v7" class="bar-track" style="left:230px;top:0;width:690px;height:16px"><div data-hf-id="hf-6vdy" id="s11-e22-f" class="bar-fill" style="width:230px;background:#11655f"></div></div><div data-hf-id="hf-zxkw" id="s11-e22-v" class="abs" style="left:480px;top:0;height:16px;display:flex;align-items:center;font:700 20px/1 var(--mono);color:#11655f;white-space:nowrap">1</div></div>
+<div data-hf-id="hf-enrl" id="s11-e23" class="abs d" style="left:160px;top:724px;width:1100px;height:16px"><div data-hf-id="hf-6w6v" class="abs" style="left:0;top:0;width:206px;height:16px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font:500 16px/1.1 var(--mono);color:#2e323c">chain 17</div><div data-hf-id="hf-dqk6" class="bar-track" style="left:230px;top:0;width:690px;height:16px"><div data-hf-id="hf-w0jd" id="s11-e23-f" class="bar-fill" style="width:230px;background:#11655f"></div></div><div data-hf-id="hf-jasj" id="s11-e23-v" class="abs" style="left:480px;top:0;height:16px;display:flex;align-items:center;font:700 20px/1 var(--mono);color:#11655f;white-space:nowrap">1</div></div>
+<div data-hf-id="hf-999x" id="s11-e24" class="abs d" style="left:160px;top:743px;width:1100px;height:16px"><div data-hf-id="hf-b9k6" class="abs" style="left:0;top:0;width:206px;height:16px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font:500 16px/1.1 var(--mono);color:#2e323c">chain 18</div><div data-hf-id="hf-dc95" class="bar-track" style="left:230px;top:0;width:690px;height:16px"><div data-hf-id="hf-uj80" id="s11-e24-f" class="bar-fill" style="width:230px;background:#11655f"></div></div><div data-hf-id="hf-qaoy" id="s11-e24-v" class="abs" style="left:480px;top:0;height:16px;display:flex;align-items:center;font:700 20px/1 var(--mono);color:#11655f;white-space:nowrap">1</div></div>
+<div data-hf-id="hf-bmy0" id="s11-e25" class="abs d" style="left:1300px;top:430px;width:460px;text-align:center"><div data-hf-id="hf-6kfq" style="font:700 110px/1 var(--sans);letter-spacing:-0.03em;color:#11655f;white-space:nowrap"><span data-hf-id="hf-ba8c" id="s11-e25-n">38</span></div><div data-hf-id="hf-4jlx" style="margin-top:18px;font:500 28px/1.3 var(--mono);letter-spacing:0.06em;color:#625b4f">DELTAS IN OUR PACK</div></div>
+<div data-hf-id="hf-glq7" id="s11-e26" class="abs d" style="left:1300px;top:650px;width:460px;text-align:center"><div data-hf-id="hf-9jgw" style="font:700 90px/1 var(--sans);letter-spacing:-0.03em;color:#a83a22;white-space:nowrap"><span data-hf-id="hf-kzqh" id="s11-e26-n">50</span></div><div data-hf-id="hf-lab6" style="margin-top:18px;font:500 28px/1.3 var(--mono);letter-spacing:0.06em;color:#625b4f">DEFAULT MAX DEPTH</div></div>
+</div></div></div><div data-hf-id="hf-kuuf" class="yt-cm-defocus" id="s11-defocus"></div>
+
+</div>
+<script>
+
+const WORDS = ["A", "delta's", "base", "can", "itself", "be", "a", "delta,", "forming", "a", "chain.", "To", "read", "the", "far", "end,", "git", "starts", "from", "the", "whole", "object", "and", "applies", "each", "recipe", "in", "turn.", "Our", "pack", "has", "thirty", "eight", "deltas,", "in", "chains", "up", "to", "nineteen", "long.", "Long", "chains", "save", "space", "but", "cost", "time", "to", "read,", "so", "git", "caps", "the", "depth.", "The", "default", "limit", "is", "fifty."];
+const WPS = 2.6;
+const WT = [0.43, 0.48, 1.06, 1.42, 1.67, 2.16, 2.33, 2.41, 3.13, 3.96, 4.34, 4.82, 4.94, 5.27, 5.52, 5.8, 6.22, 6.46, 6.96, 7.14, 7.51, 7.83, 8.31, 8.52, 9.09, 9.42, 9.96, 10.07, 10.71, 10.95, 11.32, 11.59, 11.886, 12.14, 12.68, 12.86, 13.41, 13.59, 13.75, 14.6, 15.07, 15.43, 15.89, 16.23, 16.72, 16.94, 17.24, 17.77, 17.84, 18.36, 18.49, 18.74, 19.08, 19.34, 20.08, 20.25, 20.76, 21.12, 21.23]; // real word start times from the narration, or null (then estimated from WPS)
+const LEAD = 0.4;
+const NORM = WORDS.map((w) => w.toLowerCase().replace(/[^a-z0-9']+/g, ""));
+function at(phrase, nth) {
+  const q = phrase.toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z0-9']+/g, "")).filter(Boolean);
+  let hit = 0;
+  for (let i = 0; i + q.length <= NORM.length; i++) {
+    let ok = true;
+    for (let j = 0; j < q.length; j++) if (NORM[i + j] !== q[j]) { ok = false; break; }
+    if (ok) { if (hit === (nth || 0)) return WT ? WT[i] : LEAD + i / WPS; hit++; }
+  }
+  throw new Error("cue not found in narration: " + phrase);
+}
+const tl = gsap.timeline({ paused: true });
+function show(sel, t, o) {
+  o = o || {};
+  return tl.fromTo(sel, { opacity: 0, y: o.y === undefined ? 18 : o.y, x: o.x || 0 },
+    { opacity: 1, y: 0, x: 0, duration: o.d || 0.5, ease: "power3.out" }, t);
+}
+function hide(sel, t, d) {
+  return tl.to(sel, { opacity: 0, duration: d || 0.4, ease: "power2.in" }, t);
+}
+// yt-camera-move (HyperFrames registry): punch-in / camera move on a wrapper, reset, and an edge-defocus pulse
+function ytCameraMove(tl, target, at, opts) {
+  opts = opts || {};
+  var dur = opts.dur === undefined ? 1.2 : opts.dur;
+  gsap.set(target, { transformPerspective: 1200, transformOrigin: opts.origin || "50% 50%" });
+  tl.to(target, { scale: 1 + (opts.zoom === undefined ? 0.11 : opts.zoom), x: opts.slideX || 0, y: opts.slideY || 0,
+    rotationX: opts.tilt || 0, rotationY: opts.pan || 0, rotation: opts.roll || 0, duration: dur, ease: opts.ease || "power2.inOut" }, at);
+}
+function ytCameraReset(tl, target, at, opts) {
+  opts = opts || {};
+  tl.to(target, { scale: 1, x: 0, y: 0, rotationX: 0, rotationY: 0, rotation: 0, duration: opts.dur === undefined ? 1.2 : opts.dur,
+    ease: opts.ease || "power2.inOut" }, at);
+}
+function ytDefocusPulse(tl, target, at, dur) {
+  dur = dur === undefined ? 1.2 : dur;
+  tl.to(target, { opacity: 1, duration: dur * 0.45, ease: "power2.out" }, at);
+  tl.to(target, { opacity: 0, duration: dur * 0.55, ease: "power2.in" }, at + dur * 0.45);
+}
+
+function decodeText(sel, finalText, t, dur) {
+  const el = document.querySelector(sel); const G = "0123456789abcdef"; const n = finalText.length; const p = { v: 0 };
+  tl.fromTo(p, { v: 0 }, { v: 1, duration: dur, ease: "none", onUpdate: () => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const f = 0.25 + 0.75 * i / Math.max(1, n - 1); const ch = finalText[i];
+      s += (p.v >= f || ch === " ") ? ch : G[(i * 7 + Math.floor(p.v * 48) + ch.charCodeAt(0)) % 16];
+    }
+    el.textContent = s; } }, t);
+}
+
+const DUR = 22.85;
+tl.fromTo("#s11-glow", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 1.6, ease: "sine.out" }, 0);
+tl.to("#s11-glow", { scale: 1.06, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 7 }, 1.6);
+tl.fromTo("#s11-cam", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0);
+tl.fromTo("#s11-drift", { scale: 1, x: 0 }, { scale: 1.035, x: -18, duration: DUR, ease: "sine.inOut" }, 0);
+tl.to("#s11-cam", { opacity: 0, scale: 1.2, filter: "blur(12px)", duration: 0.45, ease: "power2.in" }, DUR - 0.45);
+
+tl.fromTo("#s11-e2", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("A delta's base can itself", 0));
+tl.fromTo("#s11-e3", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("forming a chain", 0));
+tl.fromTo("#s11-e4", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("forming a chain", 0) + 0.2);
+tl.fromTo("#s11-e5", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("forming a chain", 0) + 0.4);
+tl.set("#s11-e1-pd1w", { opacity: 1 }, (at("forming a chain", 0)) + 0.15);
+tl.fromTo("#s11-e1-pd1w", { strokeDashoffset: 323 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, (at("forming a chain", 0)) + 0.15);
+tl.set("#s11-e1-pd2d1", { opacity: 1 }, (at("forming a chain", 0) + 0.2) + 0.15);
+tl.fromTo("#s11-e1-pd2d1", { strokeDashoffset: 323 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, (at("forming a chain", 0) + 0.2) + 0.15);
+tl.set("#s11-e1-pd3d2", { opacity: 1 }, (at("forming a chain", 0) + 0.4) + 0.15);
+tl.fromTo("#s11-e1-pd3d2", { strokeDashoffset: 323 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, (at("forming a chain", 0) + 0.4) + 0.15);
+tl.fromTo("#s11-e6", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, at("applies each recipe in turn", 0));
+tl.fromTo("#s11-e7", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("Our pack has thirty eight", 0));
+tl.fromTo("#s11-e7-f", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "back.out(1.2)" }, at("Our pack has thirty eight", 0));
+tl.fromTo("#s11-e7-v", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, (at("Our pack has thirty eight", 0)) + 0.5);
+tl.fromTo("#s11-e8", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("Our pack has thirty eight", 0) + 0.04);
+tl.fromTo("#s11-e8-f", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "back.out(1.2)" }, at("Our pack has thirty eight", 0) + 0.04);
+tl.fromTo("#s11-e8-v", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, (at("Our pack has thirty eight", 0) + 0.04) + 0.5);
+tl.fromTo("#s11-e9", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("Our pack has thirty eight", 0) + 0.08);
+tl.fromTo("#s11-e9-f", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "back.out(1.2)" }, at("Our pack has thirty eight", 0) + 0.08);
+tl.fromTo("#s11-e9-v", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, (at("Our pack has thirty eight", 0) + 0.08) + 0.5);
+tl.fromTo("#s11-e10", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("Our pack has thirty eight", 0) + 0.12);
+tl.fromTo("#s11-e10-f", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "back.out(1.2)" }, at("Our pack has thirty eight", 0) + 0.12);
+tl.fromTo("#s11-e10-v", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, (at("Our pack has thirty eight", 0) + 0.12) + 0.5);
+tl.fromTo("#s11-e11", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("Our pack has thirty eight", 0) + 0.16);
+tl.fromTo("#s11-e11-f", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "back.out(1.2)" }, at("Our pack has thirty eight", 0) + 0.16);
+tl.fromTo("#s11-e11-v", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, (at("Our pack has thirty eight", 0) + 0.16) + 0.5);
+tl.fromTo("#s11-e12", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("Our pack has thirty eight", 0) + 0.2);
+tl.fromTo("#s11-e12-f", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "back.out(1.2)" }, at("Our pack has thirty eight", 0) + 0.2);
+tl.fromTo("#s11-e12-v", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, (at("Our pack has thirty eight", 0) + 0.2) + 0.5);
+tl.fromTo("#s11-e13", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("Our pack has thirty eight", 0) + 0.24);
+tl.fromTo("#s11-e13-f", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "back.out(1.2)" }, at("Our pack has thirty eight", 0) + 0.24);
+tl.fromTo("#s11-e13-v", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, (at("Our pack has thirty eight", 0) + 0.24) + 0.5);
+tl.fromTo("#s11-e14", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("Our pack has thirty eight", 0) + 0.28);
+tl.fromTo("#s11-e14-f", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "back.out(1.2)" }, at("Our pack has thirty eight", 0) + 0.28);
+tl.fromTo("#s11-e14-v", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, (at("Our pack has thirty eight", 0) + 0.28) + 0.5);
+tl.fromTo("#s11-e15", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("Our pack has thirty eight", 0) + 0.32);
+tl.fromTo("#s11-e15-f", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "back.out(1.2)" }, at("Our pack has thirty eight", 0) + 0.32);
+tl.fromTo("#s11-e15-v", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, (at("Our pack has thirty eight", 0) + 0.32) + 0.5);
+tl.fromTo("#s11-e16", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("Our pack has thirty eight", 0) + 0.36);
+tl.fromTo("#s11-e16-f", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "back.out(1.2)" }, at("Our pack has thirty eight", 0) + 0.36);
+tl.fromTo("#s11-e16-v", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, (at("Our pack has thirty eight", 0) + 0.36) + 0.5);
+tl.fromTo("#s11-e17", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("Our pack has thirty eight", 0) + 0.4);
+tl.fromTo("#s11-e17-f", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "back.out(1.2)" }, at("Our pack has thirty eight", 0) + 0.4);
+tl.fromTo("#s11-e17-v", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, (at("Our pack has thirty eight", 0) + 0.4) + 0.5);
+tl.fromTo("#s11-e18", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("Our pack has thirty eight", 0) + 0.44);
+tl.fromTo("#s11-e18-f", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "back.out(1.2)" }, at("Our pack has thirty eight", 0) + 0.44);
+tl.fromTo("#s11-e18-v", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, (at("Our pack has thirty eight", 0) + 0.44) + 0.5);
+tl.fromTo("#s11-e19", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("Our pack has thirty eight", 0) + 0.48);
+tl.fromTo("#s11-e19-f", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "back.out(1.2)" }, at("Our pack has thirty eight", 0) + 0.48);
+tl.fromTo("#s11-e19-v", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, (at("Our pack has thirty eight", 0) + 0.48) + 0.5);
+tl.fromTo("#s11-e20", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("Our pack has thirty eight", 0) + 0.52);
+tl.fromTo("#s11-e20-f", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "back.out(1.2)" }, at("Our pack has thirty eight", 0) + 0.52);
+tl.fromTo("#s11-e20-v", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, (at("Our pack has thirty eight", 0) + 0.52) + 0.5);
+tl.fromTo("#s11-e21", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("Our pack has thirty eight", 0) + 0.56);
+tl.fromTo("#s11-e21-f", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "back.out(1.2)" }, at("Our pack has thirty eight", 0) + 0.56);
+tl.fromTo("#s11-e21-v", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, (at("Our pack has thirty eight", 0) + 0.56) + 0.5);
+tl.fromTo("#s11-e22", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("Our pack has thirty eight", 0) + 0.6);
+tl.fromTo("#s11-e22-f", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "back.out(1.2)" }, at("Our pack has thirty eight", 0) + 0.6);
+tl.fromTo("#s11-e22-v", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, (at("Our pack has thirty eight", 0) + 0.6) + 0.5);
+tl.fromTo("#s11-e23", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("Our pack has thirty eight", 0) + 0.64);
+tl.fromTo("#s11-e23-f", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "back.out(1.2)" }, at("Our pack has thirty eight", 0) + 0.64);
+tl.fromTo("#s11-e23-v", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, (at("Our pack has thirty eight", 0) + 0.64) + 0.5);
+tl.fromTo("#s11-e24", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("Our pack has thirty eight", 0) + 0.68);
+tl.fromTo("#s11-e24-f", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "back.out(1.2)" }, at("Our pack has thirty eight", 0) + 0.68);
+tl.fromTo("#s11-e24-v", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, (at("Our pack has thirty eight", 0) + 0.68) + 0.5);
+tl.fromTo("#s11-e25", { opacity: 0, x: 0, y: 18 }, { opacity: 1, x: 0, y: 0, duration: 0.5, ease: "power3.out" }, at("Our pack has thirty eight", 0));
+tl.fromTo("#s11-e25 > div:first-child", { scale: 0.5, transformOrigin: "50% 50%" }, { scale: 1, duration: 1.1, ease: "power3.out" }, at("Our pack has thirty eight", 0));
+tl.fromTo("#s11-e25-n", { innerText: 0 }, { innerText: 38, duration: 1.2, ease: "power2.out", snap: { innerText: 1 }, modifiers: { innerText: (v) => Number(v).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 }) } }, at("Our pack has thirty eight", 0));
+tl.fromTo("#s11-e26", { opacity: 0, x: 0, y: 18 }, { opacity: 1, x: 0, y: 0, duration: 0.5, ease: "power3.out" }, at("The default limit is fifty", 0));
+tl.fromTo("#s11-e26 > div:first-child", { scale: 0.5, transformOrigin: "50% 50%" }, { scale: 1, duration: 1.1, ease: "power3.out" }, at("The default limit is fifty", 0));
+tl.fromTo("#s11-e26-n", { innerText: 0 }, { innerText: 50, duration: 1.2, ease: "power2.out", snap: { innerText: 1 }, modifiers: { innerText: (v) => Number(v).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 }) } }, at("The default limit is fifty", 0));
+
+
+tl.set({}, {}, DUR);
+window.__timelines["s11"] = tl;
+</script>
+</template>

@@ -1,0 +1,70 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 170,
+   "w": 1600,
+   "size": 27,
+   "title": "~/app",
+   "at": "delete feature with a capital",
+   "lines": [
+    {
+     "cmd": "git branch -D feature",
+     "at": "delete feature with a capital"
+    },
+    {
+     "cmd": "git branch",
+     "at": "The branch is gone"
+    },
+    {
+     "print": "* main",
+     "at": "The branch is gone",
+     "delay": 0.5
+    },
+    {
+     "cmd": "git reflog | grep -i 'dark\\|feature'",
+     "at": "But the reflog for HEAD"
+    },
+    {
+     "print": "863136a HEAD@{1}: checkout: moving from feature to 863136a",
+     "tone": "ink",
+     "at": "still remembers committing",
+     "delay": 0.0
+    },
+    {
+     "print": "be8ba99 HEAD@{2}: commit: Add dark mode",
+     "tone": "tree",
+     "at": "still remembers committing",
+     "delay": 0.2
+    },
+    {
+     "print": "13ecba3 HEAD@{3}: checkout: moving from main to feature",
+     "tone": "ink",
+     "at": "still remembers committing",
+     "delay": 0.4
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 640,
+   "w": 1600,
+   "size": 27,
+   "title": "~/app",
+   "at": "Create a new branch at",
+   "lines": [
+    {
+     "cmd": "git branch feature be8ba99",
+     "at": "Create a new branch at"
+    },
+    {
+     "print": "(the work is back)",
+     "tone": "tree",
+     "at": "and the work is back"
+    }
+   ]
+  }
+ ]
+}

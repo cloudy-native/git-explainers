@@ -1,0 +1,64 @@
+{
+ "els": [
+  {
+   "type": "statement",
+   "y": 150,
+   "size": 56,
+   "text": "Every copy is a *complete* repository.",
+   "at": "where every copy is a complete"
+  },
+  {
+   "type": "dag",
+   "r": 34,
+   "nodes": [
+    {
+     "id": "ar",
+     "x": 380,
+     "y": 420,
+     "label": "GNU arch",
+     "sub": "~2001",
+     "tone": "muted",
+     "at": "GNU arch"
+    },
+    {
+     "id": "da",
+     "x": 760,
+     "y": 560,
+     "label": "Darcs",
+     "sub": "a theory of patches",
+     "tone": "tag",
+     "at": "Darcs, with its theory"
+    },
+    {
+     "id": "mo",
+     "x": 1160,
+     "y": 400,
+     "label": "Monotone",
+     "sub": "Graydon Hoare · 2003",
+     "tone": "tree",
+     "at": "Monotone, by Graydon Hoare"
+    },
+    {
+     "id": "bk",
+     "x": 1540,
+     "y": 560,
+     "label": "BitKeeper",
+     "sub": "commercial",
+     "tone": "commit",
+     "at": "And one commercial tool"
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 860,
+   "y": 730,
+   "w": 900,
+   "h": 70,
+   "size": 26,
+   "text": "later: created Rust · named everything by hash",
+   "tone": "tree",
+   "at": "who later created the Rust"
+  }
+ ]
+}

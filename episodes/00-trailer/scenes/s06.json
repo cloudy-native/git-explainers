@@ -1,0 +1,21 @@
+{"els": [
+ {"type": "bgword", "text": "refs/heads", "y": 620},
+ {"type": "files", "x": 160, "y": 190, "w": 640, "size": 30, "rows": [
+   {"name": ".git/", "kind": "dir", "at": "Open the dot git folder"},
+   {"name": "HEAD", "depth": 1, "kind": "file", "at": "Open the dot git folder", "delay": 0.1},
+   {"name": "objects/", "depth": 1, "kind": "dir", "at": "Open the dot git folder", "delay": 0.2},
+   {"name": "refs/", "depth": 1, "kind": "dir", "at": "look in refs"},
+   {"name": "heads/", "depth": 2, "kind": "dir", "at": "heads. There is"},
+   {"name": "main", "depth": 3, "kind": "ref", "note": "{{main_ref_bytes}} bytes", "tone": "ref", "at": "file called main", "hl": "Inside it is"}]},
+ {"type": "term", "x": 880, "y": 190, "w": 880, "size": 26, "title": "~/hello", "at": "Inside it is",
+  "lines": [{"cmd": "cat .git/refs/heads/main", "at": "Inside it is"},
+            {"print": "{{main_ref}}", "tone": "commit", "at": "a single line"},
+            {"cmd": "cat .git/HEAD", "at": "a name that points"},
+            {"print": "{{head_file}}", "tone": "ref", "at": "a name that points", "delay": 0.6}]},
+ {"type": "statement", "x": 160, "y": 600, "w": 760, "align": "left", "size": 52, "text": "A branch is a *name*\nfor a commit.", "at": "That is all a branch is"},
+ {"type": "dag", "r": 26, "nodes": [
+   {"id": "a", "x": 1040, "y": 660, "label": "{{c1_short}}", "at": "When you commit"},
+   {"id": "b", "x": 1320, "y": 660, "label": "{{c2_short}}", "parents": ["a"], "at": "When you commit", "delay": 0.15},
+   {"id": "n", "x": 1600, "y": 660, "label": "new", "tone": "muted", "parents": ["b"], "at": "writes the new hash"}],
+  "refs": [{"name": "main", "node": "b", "at": "When you commit", "delay": 0.3, "moves": [{"node": "n", "at": "the branch moves forward"}]}]}
+]}

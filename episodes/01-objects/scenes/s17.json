@@ -1,0 +1,7 @@
+{"els": [
+ {"type": "cards", "y": 180, "h": 200, "cols": 2, "title_size": 40, "sub_size": 28, "items": [
+   {"title": "author", "lines": ["who wrote the change", "kept through rebase and cherry-pick"], "tone": "ref", "at": "The author is the person"},
+   {"title": "committer", "lines": ["who last applied it", "becomes you, with a new timestamp"], "tone": "commit", "at": "The committer is whoever"}]},
+ {"type": "strip", "x": 160, "y": 470, "w": 400, "h": 84, "gap": 30, "size": 30, "tokens": ["cherry-pick", "rebase", "git am (email)"], "tones": ["tag", "tag", "tag"], "label": "AUTHOR STAYS, COMMITTER CHANGES", "at": "when you cherry-pick, rebase"},
+ {"type": "statement", "y": 650, "size": 52, "text": "New committer time → *new commit hash*.", "at": "Change the committer time"}
+]}

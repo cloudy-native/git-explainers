@@ -1,0 +1,108 @@
+{
+ "els": [
+  {
+   "type": "files",
+   "x": 160,
+   "y": 170,
+   "w": 700,
+   "size": 28,
+   "rows": [
+    {
+     "name": ".git/logs/",
+     "kind": "dir",
+     "at": "git appends a line"
+    },
+    {
+     "name": "HEAD",
+     "depth": 1,
+     "kind": "file",
+     "at": "git appends a line"
+    },
+    {
+     "name": "refs/heads/main",
+     "depth": 1,
+     "kind": "file",
+     "at": "git appends a line"
+    }
+   ]
+  },
+  {
+   "type": "hexdump",
+   "x": 900,
+   "y": 180,
+   "bytes": "old new who when why",
+   "cell": 150,
+   "gap": 14,
+   "size": 26,
+   "at": "the old hash, the new",
+   "groups": [
+    {
+     "from": 0,
+     "to": 1,
+     "label": "hash → hash",
+     "tone": "commit",
+     "at": "the old hash, the new"
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "label": "Ada · time",
+     "tone": "ref",
+     "at": "who, when"
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "label": "reset: …",
+     "tone": "tree",
+     "at": "and why"
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 430,
+   "w": 1600,
+   "size": 28,
+   "title": "~/oops",
+   "at": "Git reflog shows it",
+   "lines": [
+    {
+     "cmd": "git reflog",
+     "at": "Git reflog shows it"
+    },
+    {
+     "print": "ba7494f HEAD@{0}: reset: moving to HEAD~2",
+     "tone": "ink",
+     "at": "Git reflog shows it",
+     "delay": 0.0
+    },
+    {
+     "print": "13ecba3 HEAD@{1}: commit: Add logout",
+     "tone": "commit",
+     "at": "Git reflog shows it",
+     "delay": 0.2,
+     "hl": [
+      {
+       "at": "is the commit we just lost",
+       "tone": "commit"
+      }
+     ]
+    },
+    {
+     "print": "863136a HEAD@{2}: commit: Add login",
+     "tone": "ink",
+     "at": "Git reflog shows it",
+     "delay": 0.4
+    },
+    {
+     "print": "ba7494f HEAD@{3}: commit (initial): Start the app",
+     "tone": "ink",
+     "at": "Git reflog shows it",
+     "delay": 0.6000000000000001
+    }
+   ]
+  }
+ ]
+}

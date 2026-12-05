@@ -1,0 +1,609 @@
+<template>
+<style>
+/* How Git Works: the "Plumbing" look.
+   Light and airy but low-glare: dim paper (never white), soft ink (never black), muted accents, no bright flashes.
+   Every git object type owns one colour: blob amber, tree teal, commit vermilion, tag violet, ref blue.
+   Inter for words, JetBrains Mono for hashes/paths/terminal, Playfair Display italic for the emphasised word.
+   Inlined into every scene by tools/build.py; rules on root.L or root.V (with the hash) apply to one format only. */
+#root {
+  --ground: #e5dfd2;
+  --paper: #ece6da;
+  --panel: #f1ece2;
+  --line: #d3cab8;
+  --ink: #2e323c;
+  --ink2: #4a4e58;
+  --muted: #625b4f;
+  --blob: #8a5a08;
+  --tree: #11655f;
+  --commit: #a83a22;
+  --tag: #6a52b0;
+  --ref: #2a5e88;
+  --sans: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --serif: "Playfair Display", serif;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+#root * {
+  box-sizing: border-box;
+}
+.abs {
+  position: absolute;
+}
+em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--commit);
+  letter-spacing: 0;
+}
+
+/* running header: a small branch glyph + series name; episode pill + scene title */
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 600 22px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tag b {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 19px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 19px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mark i {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+  margin-right: 6px;
+  background:
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 0 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 12px 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--tree) 4px, transparent 4.6px) 24px 0 / 10px 10px no-repeat;
+}
+#root .tag { left: 96px; top: 52px; }
+#root .mark { right: 96px; top: 62px; }
+/* labels, chips, panels, notes */
+.lbl {
+  position: absolute;
+  font: 600 22px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.panel {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(60, 50, 30, 0.08);
+}
+.note {
+  position: absolute;
+  font: 400 30px/1.35 var(--sans);
+  color: var(--ink);
+}
+
+/* git objects: a card with a coloured type tab */
+.obj {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #f3eee5;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(60, 50, 30, 0.09);
+}
+.objtype {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  font: 700 18px/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: #f3eee5;
+}
+.ficon {
+  display: inline-block;
+  height: 22px;
+  border: 2px solid;
+}
+.fguide {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  background: var(--line);
+}
+.term { background: #f4efe6; }
+.dagdot {
+  position: absolute;
+  border-radius: 50%;
+  border: 5px solid;
+}
+.refpill {
+  height: 44px;
+  border: 2px solid;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 22px/1 var(--mono);
+}
+.refstem {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+}
+
+/* bar chart rows */
+.bar-track {
+  position: absolute;
+  border-radius: 10px;
+  background: rgba(125, 118, 104, 0.12);
+}
+.bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px;
+  transform-origin: left center;
+}
+
+/* subtitles (drafts only until narration): soft paper pill, ink text */
+.sub {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0;
+}
+.sub span {
+  padding: 8px 20px;
+  border-radius: 10px;
+  background: rgba(241, 236, 226, 0.92);
+  box-shadow: 0 6px 18px rgba(60, 50, 30, 0.1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#root .sub {
+  left: 192px;
+  width: 1536px;
+  top: 880px;
+  height: 92px;
+  font: 500 34px/1.45 var(--sans);
+}
+/* ambient: a warm wash blooms behind each scene and breathes a little */
+.lvglow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(201, 138, 30, 0.09), rgba(201, 138, 30, 0) 62%); opacity: 0; pointer-events: none; }
+
+/* camera rig (build.py): three nested full-frame wrappers so entry/exit, drift and punch-ins never fight */
+.cam { position: absolute; inset: 0; }
+.yt-cm-defocus { position: absolute; inset: 0; pointer-events: none; opacity: 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%); }
+
+.d{opacity:0}
+</style>
+<div id="root" data-composition-id="s09" data-start="0" data-duration="32.85" data-width="1920" data-height="1080">
+<div class="mark" data-layout-ignore><i></i>How Git Works</div>
+<div class="tag"><b>Ep 01</b>Why two characters?</div>
+<div class="lvglow" id="s09-glow" style="left:260px;top:-160px;width:1400px;height:1400px"></div>
+<div class="cam" id="s09-cam"><div class="cam" id="s09-drift"><div class="cam" id="s09-punch">
+<div id="s09-e1" class="abs" data-layout-ignore style="left:900px;top:560px;white-space:nowrap;font:700 300px/1 var(--sans);letter-spacing:-0.04em;color:rgba(46,50,60,0.032);opacity:0">00 … ff</div>
+<div id="s09-e2-0" class="chip d s09-e2-t" style="left:160px;top:170px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>00</span></div>
+<div id="s09-e2-1" class="chip d s09-e2-t" style="left:205px;top:170px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>01</span></div>
+<div id="s09-e2-2" class="chip d s09-e2-t" style="left:250px;top:170px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>02</span></div>
+<div id="s09-e2-3" class="chip d s09-e2-t" style="left:295px;top:170px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>03</span></div>
+<div id="s09-e2-4" class="chip d s09-e2-t" style="left:340px;top:170px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>04</span></div>
+<div id="s09-e2-5" class="chip d s09-e2-t" style="left:385px;top:170px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>05</span></div>
+<div id="s09-e2-6" class="chip d s09-e2-t" style="left:430px;top:170px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>06</span></div>
+<div id="s09-e2-7" class="chip d s09-e2-t" style="left:475px;top:170px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>07</span></div>
+<div id="s09-e2-8" class="chip d s09-e2-t" style="left:520px;top:170px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>08</span></div>
+<div id="s09-e2-9" class="chip d s09-e2-t" style="left:565px;top:170px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>09</span></div>
+<div id="s09-e2-10" class="chip d s09-e2-t" style="left:610px;top:170px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>0a</span></div>
+<div id="s09-e2-11" class="chip d s09-e2-t" style="left:655px;top:170px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>0b</span></div>
+<div id="s09-e2-12" class="chip d s09-e2-t" style="left:700px;top:170px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>0c</span></div>
+<div id="s09-e2-13" class="chip d s09-e2-t" style="left:745px;top:170px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>0d</span></div>
+<div id="s09-e2-14" class="chip d s09-e2-t" style="left:790px;top:170px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>0e</span></div>
+<div id="s09-e2-15" class="chip d s09-e2-t" style="left:835px;top:170px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>0f</span></div>
+<div id="s09-e3-0" class="chip d s09-e3-t" style="left:160px;top:212px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>10</span></div>
+<div id="s09-e3-1" class="chip d s09-e3-t" style="left:205px;top:212px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>11</span></div>
+<div id="s09-e3-2" class="chip d s09-e3-t" style="left:250px;top:212px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>12</span></div>
+<div id="s09-e3-3" class="chip d s09-e3-t" style="left:295px;top:212px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>13</span></div>
+<div id="s09-e3-4" class="chip d s09-e3-t" style="left:340px;top:212px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>14</span></div>
+<div id="s09-e3-5" class="chip d s09-e3-t" style="left:385px;top:212px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>15</span></div>
+<div id="s09-e3-6" class="chip d s09-e3-t" style="left:430px;top:212px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>16</span></div>
+<div id="s09-e3-7" class="chip d s09-e3-t" style="left:475px;top:212px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#8a5a08;background:rgba(201,138,30,0.13);color:#8a5a08;"><span>17</span></div>
+<div id="s09-e3-8" class="chip d s09-e3-t" style="left:520px;top:212px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>18</span></div>
+<div id="s09-e3-9" class="chip d s09-e3-t" style="left:565px;top:212px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>19</span></div>
+<div id="s09-e3-10" class="chip d s09-e3-t" style="left:610px;top:212px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>1a</span></div>
+<div id="s09-e3-11" class="chip d s09-e3-t" style="left:655px;top:212px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>1b</span></div>
+<div id="s09-e3-12" class="chip d s09-e3-t" style="left:700px;top:212px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>1c</span></div>
+<div id="s09-e3-13" class="chip d s09-e3-t" style="left:745px;top:212px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>1d</span></div>
+<div id="s09-e3-14" class="chip d s09-e3-t" style="left:790px;top:212px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>1e</span></div>
+<div id="s09-e3-15" class="chip d s09-e3-t" style="left:835px;top:212px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>1f</span></div>
+<div id="s09-e4-0" class="chip d s09-e4-t" style="left:160px;top:254px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>20</span></div>
+<div id="s09-e4-1" class="chip d s09-e4-t" style="left:205px;top:254px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#8a5a08;background:rgba(201,138,30,0.13);color:#8a5a08;"><span>21</span></div>
+<div id="s09-e4-2" class="chip d s09-e4-t" style="left:250px;top:254px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>22</span></div>
+<div id="s09-e4-3" class="chip d s09-e4-t" style="left:295px;top:254px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>23</span></div>
+<div id="s09-e4-4" class="chip d s09-e4-t" style="left:340px;top:254px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>24</span></div>
+<div id="s09-e4-5" class="chip d s09-e4-t" style="left:385px;top:254px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>25</span></div>
+<div id="s09-e4-6" class="chip d s09-e4-t" style="left:430px;top:254px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>26</span></div>
+<div id="s09-e4-7" class="chip d s09-e4-t" style="left:475px;top:254px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>27</span></div>
+<div id="s09-e4-8" class="chip d s09-e4-t" style="left:520px;top:254px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>28</span></div>
+<div id="s09-e4-9" class="chip d s09-e4-t" style="left:565px;top:254px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>29</span></div>
+<div id="s09-e4-10" class="chip d s09-e4-t" style="left:610px;top:254px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>2a</span></div>
+<div id="s09-e4-11" class="chip d s09-e4-t" style="left:655px;top:254px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>2b</span></div>
+<div id="s09-e4-12" class="chip d s09-e4-t" style="left:700px;top:254px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>2c</span></div>
+<div id="s09-e4-13" class="chip d s09-e4-t" style="left:745px;top:254px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>2d</span></div>
+<div id="s09-e4-14" class="chip d s09-e4-t" style="left:790px;top:254px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#8a5a08;background:rgba(201,138,30,0.13);color:#8a5a08;"><span>2e</span></div>
+<div id="s09-e4-15" class="chip d s09-e4-t" style="left:835px;top:254px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>2f</span></div>
+<div id="s09-e5-0" class="chip d s09-e5-t" style="left:160px;top:296px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>30</span></div>
+<div id="s09-e5-1" class="chip d s09-e5-t" style="left:205px;top:296px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>31</span></div>
+<div id="s09-e5-2" class="chip d s09-e5-t" style="left:250px;top:296px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>32</span></div>
+<div id="s09-e5-3" class="chip d s09-e5-t" style="left:295px;top:296px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>33</span></div>
+<div id="s09-e5-4" class="chip d s09-e5-t" style="left:340px;top:296px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>34</span></div>
+<div id="s09-e5-5" class="chip d s09-e5-t" style="left:385px;top:296px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>35</span></div>
+<div id="s09-e5-6" class="chip d s09-e5-t" style="left:430px;top:296px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>36</span></div>
+<div id="s09-e5-7" class="chip d s09-e5-t" style="left:475px;top:296px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>37</span></div>
+<div id="s09-e5-8" class="chip d s09-e5-t" style="left:520px;top:296px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>38</span></div>
+<div id="s09-e5-9" class="chip d s09-e5-t" style="left:565px;top:296px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>39</span></div>
+<div id="s09-e5-10" class="chip d s09-e5-t" style="left:610px;top:296px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>3a</span></div>
+<div id="s09-e5-11" class="chip d s09-e5-t" style="left:655px;top:296px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>3b</span></div>
+<div id="s09-e5-12" class="chip d s09-e5-t" style="left:700px;top:296px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>3c</span></div>
+<div id="s09-e5-13" class="chip d s09-e5-t" style="left:745px;top:296px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>3d</span></div>
+<div id="s09-e5-14" class="chip d s09-e5-t" style="left:790px;top:296px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>3e</span></div>
+<div id="s09-e5-15" class="chip d s09-e5-t" style="left:835px;top:296px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>3f</span></div>
+<div id="s09-e6-0" class="chip d s09-e6-t" style="left:160px;top:338px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>40</span></div>
+<div id="s09-e6-1" class="chip d s09-e6-t" style="left:205px;top:338px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>41</span></div>
+<div id="s09-e6-2" class="chip d s09-e6-t" style="left:250px;top:338px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>42</span></div>
+<div id="s09-e6-3" class="chip d s09-e6-t" style="left:295px;top:338px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>43</span></div>
+<div id="s09-e6-4" class="chip d s09-e6-t" style="left:340px;top:338px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>44</span></div>
+<div id="s09-e6-5" class="chip d s09-e6-t" style="left:385px;top:338px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>45</span></div>
+<div id="s09-e6-6" class="chip d s09-e6-t" style="left:430px;top:338px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>46</span></div>
+<div id="s09-e6-7" class="chip d s09-e6-t" style="left:475px;top:338px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>47</span></div>
+<div id="s09-e6-8" class="chip d s09-e6-t" style="left:520px;top:338px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>48</span></div>
+<div id="s09-e6-9" class="chip d s09-e6-t" style="left:565px;top:338px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>49</span></div>
+<div id="s09-e6-10" class="chip d s09-e6-t" style="left:610px;top:338px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>4a</span></div>
+<div id="s09-e6-11" class="chip d s09-e6-t" style="left:655px;top:338px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>4b</span></div>
+<div id="s09-e6-12" class="chip d s09-e6-t" style="left:700px;top:338px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>4c</span></div>
+<div id="s09-e6-13" class="chip d s09-e6-t" style="left:745px;top:338px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>4d</span></div>
+<div id="s09-e6-14" class="chip d s09-e6-t" style="left:790px;top:338px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>4e</span></div>
+<div id="s09-e6-15" class="chip d s09-e6-t" style="left:835px;top:338px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>4f</span></div>
+<div id="s09-e7-0" class="chip d s09-e7-t" style="left:160px;top:380px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>50</span></div>
+<div id="s09-e7-1" class="chip d s09-e7-t" style="left:205px;top:380px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>51</span></div>
+<div id="s09-e7-2" class="chip d s09-e7-t" style="left:250px;top:380px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>52</span></div>
+<div id="s09-e7-3" class="chip d s09-e7-t" style="left:295px;top:380px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>53</span></div>
+<div id="s09-e7-4" class="chip d s09-e7-t" style="left:340px;top:380px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>54</span></div>
+<div id="s09-e7-5" class="chip d s09-e7-t" style="left:385px;top:380px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>55</span></div>
+<div id="s09-e7-6" class="chip d s09-e7-t" style="left:430px;top:380px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>56</span></div>
+<div id="s09-e7-7" class="chip d s09-e7-t" style="left:475px;top:380px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>57</span></div>
+<div id="s09-e7-8" class="chip d s09-e7-t" style="left:520px;top:380px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>58</span></div>
+<div id="s09-e7-9" class="chip d s09-e7-t" style="left:565px;top:380px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>59</span></div>
+<div id="s09-e7-10" class="chip d s09-e7-t" style="left:610px;top:380px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>5a</span></div>
+<div id="s09-e7-11" class="chip d s09-e7-t" style="left:655px;top:380px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>5b</span></div>
+<div id="s09-e7-12" class="chip d s09-e7-t" style="left:700px;top:380px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>5c</span></div>
+<div id="s09-e7-13" class="chip d s09-e7-t" style="left:745px;top:380px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>5d</span></div>
+<div id="s09-e7-14" class="chip d s09-e7-t" style="left:790px;top:380px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>5e</span></div>
+<div id="s09-e7-15" class="chip d s09-e7-t" style="left:835px;top:380px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>5f</span></div>
+<div id="s09-e8-0" class="chip d s09-e8-t" style="left:160px;top:422px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>60</span></div>
+<div id="s09-e8-1" class="chip d s09-e8-t" style="left:205px;top:422px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>61</span></div>
+<div id="s09-e8-2" class="chip d s09-e8-t" style="left:250px;top:422px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>62</span></div>
+<div id="s09-e8-3" class="chip d s09-e8-t" style="left:295px;top:422px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>63</span></div>
+<div id="s09-e8-4" class="chip d s09-e8-t" style="left:340px;top:422px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>64</span></div>
+<div id="s09-e8-5" class="chip d s09-e8-t" style="left:385px;top:422px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>65</span></div>
+<div id="s09-e8-6" class="chip d s09-e8-t" style="left:430px;top:422px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>66</span></div>
+<div id="s09-e8-7" class="chip d s09-e8-t" style="left:475px;top:422px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>67</span></div>
+<div id="s09-e8-8" class="chip d s09-e8-t" style="left:520px;top:422px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>68</span></div>
+<div id="s09-e8-9" class="chip d s09-e8-t" style="left:565px;top:422px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>69</span></div>
+<div id="s09-e8-10" class="chip d s09-e8-t" style="left:610px;top:422px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>6a</span></div>
+<div id="s09-e8-11" class="chip d s09-e8-t" style="left:655px;top:422px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>6b</span></div>
+<div id="s09-e8-12" class="chip d s09-e8-t" style="left:700px;top:422px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>6c</span></div>
+<div id="s09-e8-13" class="chip d s09-e8-t" style="left:745px;top:422px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>6d</span></div>
+<div id="s09-e8-14" class="chip d s09-e8-t" style="left:790px;top:422px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>6e</span></div>
+<div id="s09-e8-15" class="chip d s09-e8-t" style="left:835px;top:422px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>6f</span></div>
+<div id="s09-e9-0" class="chip d s09-e9-t" style="left:160px;top:464px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>70</span></div>
+<div id="s09-e9-1" class="chip d s09-e9-t" style="left:205px;top:464px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>71</span></div>
+<div id="s09-e9-2" class="chip d s09-e9-t" style="left:250px;top:464px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>72</span></div>
+<div id="s09-e9-3" class="chip d s09-e9-t" style="left:295px;top:464px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>73</span></div>
+<div id="s09-e9-4" class="chip d s09-e9-t" style="left:340px;top:464px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>74</span></div>
+<div id="s09-e9-5" class="chip d s09-e9-t" style="left:385px;top:464px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>75</span></div>
+<div id="s09-e9-6" class="chip d s09-e9-t" style="left:430px;top:464px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>76</span></div>
+<div id="s09-e9-7" class="chip d s09-e9-t" style="left:475px;top:464px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>77</span></div>
+<div id="s09-e9-8" class="chip d s09-e9-t" style="left:520px;top:464px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>78</span></div>
+<div id="s09-e9-9" class="chip d s09-e9-t" style="left:565px;top:464px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>79</span></div>
+<div id="s09-e9-10" class="chip d s09-e9-t" style="left:610px;top:464px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>7a</span></div>
+<div id="s09-e9-11" class="chip d s09-e9-t" style="left:655px;top:464px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>7b</span></div>
+<div id="s09-e9-12" class="chip d s09-e9-t" style="left:700px;top:464px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>7c</span></div>
+<div id="s09-e9-13" class="chip d s09-e9-t" style="left:745px;top:464px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>7d</span></div>
+<div id="s09-e9-14" class="chip d s09-e9-t" style="left:790px;top:464px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>7e</span></div>
+<div id="s09-e9-15" class="chip d s09-e9-t" style="left:835px;top:464px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>7f</span></div>
+<div id="s09-e10-0" class="chip d s09-e10-t" style="left:160px;top:506px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>80</span></div>
+<div id="s09-e10-1" class="chip d s09-e10-t" style="left:205px;top:506px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>81</span></div>
+<div id="s09-e10-2" class="chip d s09-e10-t" style="left:250px;top:506px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>82</span></div>
+<div id="s09-e10-3" class="chip d s09-e10-t" style="left:295px;top:506px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>83</span></div>
+<div id="s09-e10-4" class="chip d s09-e10-t" style="left:340px;top:506px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>84</span></div>
+<div id="s09-e10-5" class="chip d s09-e10-t" style="left:385px;top:506px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>85</span></div>
+<div id="s09-e10-6" class="chip d s09-e10-t" style="left:430px;top:506px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>86</span></div>
+<div id="s09-e10-7" class="chip d s09-e10-t" style="left:475px;top:506px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>87</span></div>
+<div id="s09-e10-8" class="chip d s09-e10-t" style="left:520px;top:506px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>88</span></div>
+<div id="s09-e10-9" class="chip d s09-e10-t" style="left:565px;top:506px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>89</span></div>
+<div id="s09-e10-10" class="chip d s09-e10-t" style="left:610px;top:506px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>8a</span></div>
+<div id="s09-e10-11" class="chip d s09-e10-t" style="left:655px;top:506px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>8b</span></div>
+<div id="s09-e10-12" class="chip d s09-e10-t" style="left:700px;top:506px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>8c</span></div>
+<div id="s09-e10-13" class="chip d s09-e10-t" style="left:745px;top:506px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>8d</span></div>
+<div id="s09-e10-14" class="chip d s09-e10-t" style="left:790px;top:506px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>8e</span></div>
+<div id="s09-e10-15" class="chip d s09-e10-t" style="left:835px;top:506px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#8a5a08;background:rgba(201,138,30,0.13);color:#8a5a08;"><span>8f</span></div>
+<div id="s09-e11-0" class="chip d s09-e11-t" style="left:160px;top:548px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>90</span></div>
+<div id="s09-e11-1" class="chip d s09-e11-t" style="left:205px;top:548px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>91</span></div>
+<div id="s09-e11-2" class="chip d s09-e11-t" style="left:250px;top:548px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>92</span></div>
+<div id="s09-e11-3" class="chip d s09-e11-t" style="left:295px;top:548px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>93</span></div>
+<div id="s09-e11-4" class="chip d s09-e11-t" style="left:340px;top:548px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>94</span></div>
+<div id="s09-e11-5" class="chip d s09-e11-t" style="left:385px;top:548px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>95</span></div>
+<div id="s09-e11-6" class="chip d s09-e11-t" style="left:430px;top:548px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>96</span></div>
+<div id="s09-e11-7" class="chip d s09-e11-t" style="left:475px;top:548px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>97</span></div>
+<div id="s09-e11-8" class="chip d s09-e11-t" style="left:520px;top:548px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>98</span></div>
+<div id="s09-e11-9" class="chip d s09-e11-t" style="left:565px;top:548px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>99</span></div>
+<div id="s09-e11-10" class="chip d s09-e11-t" style="left:610px;top:548px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>9a</span></div>
+<div id="s09-e11-11" class="chip d s09-e11-t" style="left:655px;top:548px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>9b</span></div>
+<div id="s09-e11-12" class="chip d s09-e11-t" style="left:700px;top:548px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>9c</span></div>
+<div id="s09-e11-13" class="chip d s09-e11-t" style="left:745px;top:548px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>9d</span></div>
+<div id="s09-e11-14" class="chip d s09-e11-t" style="left:790px;top:548px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>9e</span></div>
+<div id="s09-e11-15" class="chip d s09-e11-t" style="left:835px;top:548px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>9f</span></div>
+<div id="s09-e12-0" class="chip d s09-e12-t" style="left:160px;top:590px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>a0</span></div>
+<div id="s09-e12-1" class="chip d s09-e12-t" style="left:205px;top:590px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>a1</span></div>
+<div id="s09-e12-2" class="chip d s09-e12-t" style="left:250px;top:590px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>a2</span></div>
+<div id="s09-e12-3" class="chip d s09-e12-t" style="left:295px;top:590px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>a3</span></div>
+<div id="s09-e12-4" class="chip d s09-e12-t" style="left:340px;top:590px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>a4</span></div>
+<div id="s09-e12-5" class="chip d s09-e12-t" style="left:385px;top:590px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#8a5a08;background:rgba(201,138,30,0.13);color:#8a5a08;"><span>a5</span></div>
+<div id="s09-e12-6" class="chip d s09-e12-t" style="left:430px;top:590px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>a6</span></div>
+<div id="s09-e12-7" class="chip d s09-e12-t" style="left:475px;top:590px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>a7</span></div>
+<div id="s09-e12-8" class="chip d s09-e12-t" style="left:520px;top:590px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>a8</span></div>
+<div id="s09-e12-9" class="chip d s09-e12-t" style="left:565px;top:590px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>a9</span></div>
+<div id="s09-e12-10" class="chip d s09-e12-t" style="left:610px;top:590px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>aa</span></div>
+<div id="s09-e12-11" class="chip d s09-e12-t" style="left:655px;top:590px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>ab</span></div>
+<div id="s09-e12-12" class="chip d s09-e12-t" style="left:700px;top:590px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>ac</span></div>
+<div id="s09-e12-13" class="chip d s09-e12-t" style="left:745px;top:590px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>ad</span></div>
+<div id="s09-e12-14" class="chip d s09-e12-t" style="left:790px;top:590px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>ae</span></div>
+<div id="s09-e12-15" class="chip d s09-e12-t" style="left:835px;top:590px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>af</span></div>
+<div id="s09-e13-0" class="chip d s09-e13-t" style="left:160px;top:632px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>b0</span></div>
+<div id="s09-e13-1" class="chip d s09-e13-t" style="left:205px;top:632px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>b1</span></div>
+<div id="s09-e13-2" class="chip d s09-e13-t" style="left:250px;top:632px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>b2</span></div>
+<div id="s09-e13-3" class="chip d s09-e13-t" style="left:295px;top:632px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#8a5a08;background:rgba(201,138,30,0.13);color:#8a5a08;"><span>b3</span></div>
+<div id="s09-e13-4" class="chip d s09-e13-t" style="left:340px;top:632px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#8a5a08;background:rgba(201,138,30,0.13);color:#8a5a08;"><span>b4</span></div>
+<div id="s09-e13-5" class="chip d s09-e13-t" style="left:385px;top:632px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>b5</span></div>
+<div id="s09-e13-6" class="chip d s09-e13-t" style="left:430px;top:632px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>b6</span></div>
+<div id="s09-e13-7" class="chip d s09-e13-t" style="left:475px;top:632px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>b7</span></div>
+<div id="s09-e13-8" class="chip d s09-e13-t" style="left:520px;top:632px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>b8</span></div>
+<div id="s09-e13-9" class="chip d s09-e13-t" style="left:565px;top:632px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>b9</span></div>
+<div id="s09-e13-10" class="chip d s09-e13-t" style="left:610px;top:632px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>ba</span></div>
+<div id="s09-e13-11" class="chip d s09-e13-t" style="left:655px;top:632px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>bb</span></div>
+<div id="s09-e13-12" class="chip d s09-e13-t" style="left:700px;top:632px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>bc</span></div>
+<div id="s09-e13-13" class="chip d s09-e13-t" style="left:745px;top:632px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>bd</span></div>
+<div id="s09-e13-14" class="chip d s09-e13-t" style="left:790px;top:632px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>be</span></div>
+<div id="s09-e13-15" class="chip d s09-e13-t" style="left:835px;top:632px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>bf</span></div>
+<div id="s09-e14-0" class="chip d s09-e14-t" style="left:160px;top:674px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>c0</span></div>
+<div id="s09-e14-1" class="chip d s09-e14-t" style="left:205px;top:674px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>c1</span></div>
+<div id="s09-e14-2" class="chip d s09-e14-t" style="left:250px;top:674px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>c2</span></div>
+<div id="s09-e14-3" class="chip d s09-e14-t" style="left:295px;top:674px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>c3</span></div>
+<div id="s09-e14-4" class="chip d s09-e14-t" style="left:340px;top:674px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#8a5a08;background:rgba(201,138,30,0.13);color:#8a5a08;"><span>c4</span></div>
+<div id="s09-e14-5" class="chip d s09-e14-t" style="left:385px;top:674px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>c5</span></div>
+<div id="s09-e14-6" class="chip d s09-e14-t" style="left:430px;top:674px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>c6</span></div>
+<div id="s09-e14-7" class="chip d s09-e14-t" style="left:475px;top:674px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>c7</span></div>
+<div id="s09-e14-8" class="chip d s09-e14-t" style="left:520px;top:674px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>c8</span></div>
+<div id="s09-e14-9" class="chip d s09-e14-t" style="left:565px;top:674px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>c9</span></div>
+<div id="s09-e14-10" class="chip d s09-e14-t" style="left:610px;top:674px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>ca</span></div>
+<div id="s09-e14-11" class="chip d s09-e14-t" style="left:655px;top:674px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>cb</span></div>
+<div id="s09-e14-12" class="chip d s09-e14-t" style="left:700px;top:674px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>cc</span></div>
+<div id="s09-e14-13" class="chip d s09-e14-t" style="left:745px;top:674px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>cd</span></div>
+<div id="s09-e14-14" class="chip d s09-e14-t" style="left:790px;top:674px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>ce</span></div>
+<div id="s09-e14-15" class="chip d s09-e14-t" style="left:835px;top:674px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>cf</span></div>
+<div id="s09-e15-0" class="chip d s09-e15-t" style="left:160px;top:716px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>d0</span></div>
+<div id="s09-e15-1" class="chip d s09-e15-t" style="left:205px;top:716px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>d1</span></div>
+<div id="s09-e15-2" class="chip d s09-e15-t" style="left:250px;top:716px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>d2</span></div>
+<div id="s09-e15-3" class="chip d s09-e15-t" style="left:295px;top:716px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>d3</span></div>
+<div id="s09-e15-4" class="chip d s09-e15-t" style="left:340px;top:716px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>d4</span></div>
+<div id="s09-e15-5" class="chip d s09-e15-t" style="left:385px;top:716px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>d5</span></div>
+<div id="s09-e15-6" class="chip d s09-e15-t" style="left:430px;top:716px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>d6</span></div>
+<div id="s09-e15-7" class="chip d s09-e15-t" style="left:475px;top:716px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>d7</span></div>
+<div id="s09-e15-8" class="chip d s09-e15-t" style="left:520px;top:716px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>d8</span></div>
+<div id="s09-e15-9" class="chip d s09-e15-t" style="left:565px;top:716px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>d9</span></div>
+<div id="s09-e15-10" class="chip d s09-e15-t" style="left:610px;top:716px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>da</span></div>
+<div id="s09-e15-11" class="chip d s09-e15-t" style="left:655px;top:716px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>db</span></div>
+<div id="s09-e15-12" class="chip d s09-e15-t" style="left:700px;top:716px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>dc</span></div>
+<div id="s09-e15-13" class="chip d s09-e15-t" style="left:745px;top:716px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>dd</span></div>
+<div id="s09-e15-14" class="chip d s09-e15-t" style="left:790px;top:716px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>de</span></div>
+<div id="s09-e15-15" class="chip d s09-e15-t" style="left:835px;top:716px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#8a5a08;background:rgba(201,138,30,0.13);color:#8a5a08;"><span>df</span></div>
+<div id="s09-e16-0" class="chip d s09-e16-t" style="left:160px;top:758px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>e0</span></div>
+<div id="s09-e16-1" class="chip d s09-e16-t" style="left:205px;top:758px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>e1</span></div>
+<div id="s09-e16-2" class="chip d s09-e16-t" style="left:250px;top:758px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>e2</span></div>
+<div id="s09-e16-3" class="chip d s09-e16-t" style="left:295px;top:758px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>e3</span></div>
+<div id="s09-e16-4" class="chip d s09-e16-t" style="left:340px;top:758px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>e4</span></div>
+<div id="s09-e16-5" class="chip d s09-e16-t" style="left:385px;top:758px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>e5</span></div>
+<div id="s09-e16-6" class="chip d s09-e16-t" style="left:430px;top:758px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>e6</span></div>
+<div id="s09-e16-7" class="chip d s09-e16-t" style="left:475px;top:758px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#8a5a08;background:rgba(201,138,30,0.13);color:#8a5a08;"><span>e7</span></div>
+<div id="s09-e16-8" class="chip d s09-e16-t" style="left:520px;top:758px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>e8</span></div>
+<div id="s09-e16-9" class="chip d s09-e16-t" style="left:565px;top:758px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>e9</span></div>
+<div id="s09-e16-10" class="chip d s09-e16-t" style="left:610px;top:758px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>ea</span></div>
+<div id="s09-e16-11" class="chip d s09-e16-t" style="left:655px;top:758px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>eb</span></div>
+<div id="s09-e16-12" class="chip d s09-e16-t" style="left:700px;top:758px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>ec</span></div>
+<div id="s09-e16-13" class="chip d s09-e16-t" style="left:745px;top:758px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>ed</span></div>
+<div id="s09-e16-14" class="chip d s09-e16-t" style="left:790px;top:758px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>ee</span></div>
+<div id="s09-e16-15" class="chip d s09-e16-t" style="left:835px;top:758px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>ef</span></div>
+<div id="s09-e17-0" class="chip d s09-e17-t" style="left:160px;top:800px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#8a5a08;background:rgba(201,138,30,0.13);color:#8a5a08;"><span>f0</span></div>
+<div id="s09-e17-1" class="chip d s09-e17-t" style="left:205px;top:800px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>f1</span></div>
+<div id="s09-e17-2" class="chip d s09-e17-t" style="left:250px;top:800px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>f2</span></div>
+<div id="s09-e17-3" class="chip d s09-e17-t" style="left:295px;top:800px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>f3</span></div>
+<div id="s09-e17-4" class="chip d s09-e17-t" style="left:340px;top:800px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>f4</span></div>
+<div id="s09-e17-5" class="chip d s09-e17-t" style="left:385px;top:800px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>f5</span></div>
+<div id="s09-e17-6" class="chip d s09-e17-t" style="left:430px;top:800px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>f6</span></div>
+<div id="s09-e17-7" class="chip d s09-e17-t" style="left:475px;top:800px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>f7</span></div>
+<div id="s09-e17-8" class="chip d s09-e17-t" style="left:520px;top:800px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>f8</span></div>
+<div id="s09-e17-9" class="chip d s09-e17-t" style="left:565px;top:800px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>f9</span></div>
+<div id="s09-e17-10" class="chip d s09-e17-t" style="left:610px;top:800px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>fa</span></div>
+<div id="s09-e17-11" class="chip d s09-e17-t" style="left:655px;top:800px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>fb</span></div>
+<div id="s09-e17-12" class="chip d s09-e17-t" style="left:700px;top:800px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>fc</span></div>
+<div id="s09-e17-13" class="chip d s09-e17-t" style="left:745px;top:800px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>fd</span></div>
+<div id="s09-e17-14" class="chip d s09-e17-t" style="left:790px;top:800px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>fe</span></div>
+<div id="s09-e17-15" class="chip d s09-e17-t" style="left:835px;top:800px;width:40px;height:36px;font:600 16px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>ff</span></div>
+<div id="s09-e18" class="note d" style="left:960px;top:200px;width:800px;text-align:left;font:700 52px/1.15 var(--sans);letter-spacing:-0.02em;color:#2e323c"><span class="w" style="display:inline-block">Millions</span> <span class="w" style="display:inline-block">of</span> <span class="w" style="display:inline-block">files</span> <span class="w" style="display:inline-block">in</span><br><span class="w" style="display:inline-block">one</span> <span class="w" style="display:inline-block">folder?</span> <span class="w" style="display:inline-block"><em>Slow.</em></span></div>
+<div id="s09-e19" class="abs d" style="left:960px;top:400px;width:800px;text-align:left"><div style="font:700 120px/1 var(--sans);letter-spacing:-0.03em;color:#2a5e88;white-space:nowrap"><span id="s09-e19-n">256</span></div><div style="margin-top:18px;font:500 28px/1.3 var(--mono);letter-spacing:0.06em;color:#625b4f">SUBDIRECTORIES · 16 × 16</div></div>
+<div id="s09-e20" class="abs d" style="left:960px;top:610px;width:800px;text-align:left"><div style="font:700 90px/1 var(--sans);letter-spacing:-0.03em;color:#8a5a08;white-space:nowrap"><span id="s09-e20-n">11</span></div><div style="margin-top:18px;font:500 28px/1.3 var(--mono);letter-spacing:0.06em;color:#625b4f">USED BY OUR DEMO REPO</div></div>
+</div></div></div><div class="yt-cm-defocus" id="s09-defocus"></div>
+<div class="sub" id="s09-sub0"><span>Why split off the first two characters?</span></div>
+<div class="sub" id="s09-sub1"><span>Speed and sanity.</span></div>
+<div class="sub" id="s09-sub2"><span>A big project has millions of objects,</span></div>
+<div class="sub" id="s09-sub3"><span>and many filesystems slow to a crawl with millions of files in</span></div>
+<div class="sub" id="s09-sub4"><span>one directory.</span></div>
+<div class="sub" id="s09-sub5"><span>Two hex characters give two hundred fifty six possible subdirectories,</span></div>
+<div class="sub" id="s09-sub6"><span>which spreads the files evenly,</span></div>
+<div class="sub" id="s09-sub7"><span>because hashes are uniformly random.</span></div>
+<div class="sub" id="s09-sub8"><span>Our little demo repository already uses eleven of them.</span></div>
+<div class="sub" id="s09-sub9"><span>Later we will see that git packs most objects into larger files</span></div>
+<div class="sub" id="s09-sub10"><span>anyway, but the fan-out idea comes back again and again.</span></div>
+</div>
+<script>
+
+const WORDS = ["Why", "split", "off", "the", "first", "two", "characters?", "Speed", "and", "sanity.", "A", "big", "project", "has", "millions", "of", "objects,", "and", "many", "filesystems", "slow", "to", "a", "crawl", "with", "millions", "of", "files", "in", "one", "directory.", "Two", "hex", "characters", "give", "two", "hundred", "fifty", "six", "possible", "subdirectories,", "which", "spreads", "the", "files", "evenly,", "because", "hashes", "are", "uniformly", "random.", "Our", "little", "demo", "repository", "already", "uses", "eleven", "of", "them.", "Later", "we", "will", "see", "that", "git", "packs", "most", "objects", "into", "larger", "files", "anyway,", "but", "the", "fan-out", "idea", "comes", "back", "again", "and", "again."];
+const WPS = 2.6;
+const WT = [0.42, 0.6, 0.93, 1.2, 1.38, 1.67, 1.86, 2.78, 3.39, 3.77, 4.94, 4.99, 5.27, 5.76, 5.99, 6.62, 6.75, 7.33, 7.56, 7.88, 8.586, 8.88, 9.06, 9.15, 9.66, 9.99, 10.46, 10.62, 10.93, 11.07, 11.26, 12.14, 12.33, 12.54, 13.34, 13.63, 13.781, 14.083, 14.309, 14.46, 15.14, 16.38, 16.71, 17.2, 17.41, 17.75, 18.22, 18.76, 19.24, 19.48, 20.2, 20.98, 21.14, 21.51, 21.76, 22.4, 23.29, 23.34, 23.98, 24.02, 24.66, 24.99, 25.13, 25.44, 25.62, 25.86, 26.06, 26.4, 26.98, 27.26, 27.59, 28.07, 28.47, 29.02, 29.2, 29.4, 29.86, 30.13, 30.47, 30.74, 31.02, 31.34]; // real word start times from the narration, or null (then estimated from WPS)
+const LEAD = 0.4;
+const NORM = WORDS.map((w) => w.toLowerCase().replace(/[^a-z0-9']+/g, ""));
+function at(phrase, nth) {
+  const q = phrase.toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z0-9']+/g, "")).filter(Boolean);
+  let hit = 0;
+  for (let i = 0; i + q.length <= NORM.length; i++) {
+    let ok = true;
+    for (let j = 0; j < q.length; j++) if (NORM[i + j] !== q[j]) { ok = false; break; }
+    if (ok) { if (hit === (nth || 0)) return WT ? WT[i] : LEAD + i / WPS; hit++; }
+  }
+  throw new Error("cue not found in narration: " + phrase);
+}
+const tl = gsap.timeline({ paused: true });
+function show(sel, t, o) {
+  o = o || {};
+  return tl.fromTo(sel, { opacity: 0, y: o.y === undefined ? 18 : o.y, x: o.x || 0 },
+    { opacity: 1, y: 0, x: 0, duration: o.d || 0.5, ease: "power3.out" }, t);
+}
+function hide(sel, t, d) {
+  return tl.to(sel, { opacity: 0, duration: d || 0.4, ease: "power2.in" }, t);
+}
+// yt-camera-move (HyperFrames registry): punch-in / camera move on a wrapper, reset, and an edge-defocus pulse
+function ytCameraMove(tl, target, at, opts) {
+  opts = opts || {};
+  var dur = opts.dur === undefined ? 1.2 : opts.dur;
+  gsap.set(target, { transformPerspective: 1200, transformOrigin: opts.origin || "50% 50%" });
+  tl.to(target, { scale: 1 + (opts.zoom === undefined ? 0.11 : opts.zoom), x: opts.slideX || 0, y: opts.slideY || 0,
+    rotationX: opts.tilt || 0, rotationY: opts.pan || 0, rotation: opts.roll || 0, duration: dur, ease: opts.ease || "power2.inOut" }, at);
+}
+function ytCameraReset(tl, target, at, opts) {
+  opts = opts || {};
+  tl.to(target, { scale: 1, x: 0, y: 0, rotationX: 0, rotationY: 0, rotation: 0, duration: opts.dur === undefined ? 1.2 : opts.dur,
+    ease: opts.ease || "power2.inOut" }, at);
+}
+function ytDefocusPulse(tl, target, at, dur) {
+  dur = dur === undefined ? 1.2 : dur;
+  tl.to(target, { opacity: 1, duration: dur * 0.45, ease: "power2.out" }, at);
+  tl.to(target, { opacity: 0, duration: dur * 0.55, ease: "power2.in" }, at + dur * 0.45);
+}
+
+function decodeText(sel, finalText, t, dur) {
+  const el = document.querySelector(sel); const G = "0123456789abcdef"; const n = finalText.length; const p = { v: 0 };
+  tl.fromTo(p, { v: 0 }, { v: 1, duration: dur, ease: "none", onUpdate: () => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const f = 0.25 + 0.75 * i / Math.max(1, n - 1); const ch = finalText[i];
+      s += (p.v >= f || ch === " ") ? ch : G[(i * 7 + Math.floor(p.v * 48) + ch.charCodeAt(0)) % 16];
+    }
+    el.textContent = s; } }, t);
+}
+
+const DUR = 32.85;
+tl.fromTo("#s09-glow", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 1.6, ease: "sine.out" }, 0);
+tl.to("#s09-glow", { scale: 1.06, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 11 }, 1.6);
+tl.fromTo("#s09-cam", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0);
+tl.fromTo("#s09-drift", { scale: 1, x: 0 }, { scale: 1.035, x: -18, duration: DUR, ease: "sine.inOut" }, 0);
+tl.to("#s09-cam", { opacity: 0, scale: 1.2, filter: "blur(12px)", duration: 0.45, ease: "power2.in" }, DUR - 0.45);
+
+tl.fromTo("#s09-e1", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 1.2, ease: "power2.out" }, 0.2);
+tl.to("#s09-e1", { x: -160, duration: DUR, ease: "none" }, 0.2);
+tl.fromTo(".s09-e2-t", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)", stagger: 0.01 }, at("two hundred fifty six", 0));
+tl.fromTo(".s09-e3-t", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)", stagger: 0.01 }, at("two hundred fifty six", 0) + 0.04);
+tl.fromTo(".s09-e4-t", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)", stagger: 0.01 }, at("two hundred fifty six", 0) + 0.08);
+tl.fromTo(".s09-e5-t", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)", stagger: 0.01 }, at("two hundred fifty six", 0) + 0.12);
+tl.fromTo(".s09-e6-t", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)", stagger: 0.01 }, at("two hundred fifty six", 0) + 0.16);
+tl.fromTo(".s09-e7-t", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)", stagger: 0.01 }, at("two hundred fifty six", 0) + 0.2);
+tl.fromTo(".s09-e8-t", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)", stagger: 0.01 }, at("two hundred fifty six", 0) + 0.24);
+tl.fromTo(".s09-e9-t", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)", stagger: 0.01 }, at("two hundred fifty six", 0) + 0.28);
+tl.fromTo(".s09-e10-t", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)", stagger: 0.01 }, at("two hundred fifty six", 0) + 0.32);
+tl.fromTo(".s09-e11-t", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)", stagger: 0.01 }, at("two hundred fifty six", 0) + 0.36);
+tl.fromTo(".s09-e12-t", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)", stagger: 0.01 }, at("two hundred fifty six", 0) + 0.4);
+tl.fromTo(".s09-e13-t", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)", stagger: 0.01 }, at("two hundred fifty six", 0) + 0.44);
+tl.fromTo(".s09-e14-t", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)", stagger: 0.01 }, at("two hundred fifty six", 0) + 0.48);
+tl.fromTo(".s09-e15-t", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)", stagger: 0.01 }, at("two hundred fifty six", 0) + 0.52);
+tl.fromTo(".s09-e16-t", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)", stagger: 0.01 }, at("two hundred fifty six", 0) + 0.56);
+tl.fromTo(".s09-e17-t", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)", stagger: 0.01 }, at("two hundred fifty six", 0) + 0.6);
+tl.set("#s09-e18", { opacity: 1 }, at("many filesystems slow", 0));
+tl.fromTo("#s09-e18 .w", { opacity: 0, x: 70, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out", stagger: 0.07 }, at("many filesystems slow", 0));
+tl.fromTo("#s09-e19", { opacity: 0, x: 0, y: 18 }, { opacity: 1, x: 0, y: 0, duration: 0.5, ease: "power3.out" }, at("Two hex characters", 0));
+tl.fromTo("#s09-e19 > div:first-child", { scale: 0.5, transformOrigin: "0% 50%" }, { scale: 1, duration: 1.1, ease: "power3.out" }, at("Two hex characters", 0));
+tl.fromTo("#s09-e19-n", { innerText: 0 }, { innerText: 256, duration: 1.2, ease: "power2.out", snap: { innerText: 1 }, modifiers: { innerText: (v) => Number(v).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 }) } }, at("Two hex characters", 0));
+tl.fromTo("#s09-e20", { opacity: 0, x: 0, y: 18 }, { opacity: 1, x: 0, y: 0, duration: 0.5, ease: "power3.out" }, at("Our little demo", 0));
+tl.fromTo("#s09-e20 > div:first-child", { scale: 0.5, transformOrigin: "0% 50%" }, { scale: 1, duration: 1.1, ease: "power3.out" }, at("Our little demo", 0));
+tl.fromTo("#s09-e20-n", { innerText: 0 }, { innerText: 11, duration: 1.2, ease: "power2.out", snap: { innerText: 1 }, modifiers: { innerText: (v) => Number(v).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 }) } }, at("Our little demo", 0));
+
+tl.fromTo("#s09-sub0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 0.420);tl.to("#s09-sub0", { opacity: 0, duration: 0.12, ease: "none" }, 2.590);
+tl.fromTo("#s09-sub1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 2.780);tl.to("#s09-sub1", { opacity: 0, duration: 0.12, ease: "none" }, 4.610);
+tl.fromTo("#s09-sub2", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 4.940);tl.to("#s09-sub2", { opacity: 0, duration: 0.12, ease: "none" }, 7.150);
+tl.fromTo("#s09-sub3", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 7.330);tl.to("#s09-sub3", { opacity: 0, duration: 0.12, ease: "none" }, 10.870);
+tl.fromTo("#s09-sub4", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 11.070);tl.to("#s09-sub4", { opacity: 0, duration: 0.12, ease: "none" }, 11.910);
+tl.fromTo("#s09-sub5", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 12.140);tl.to("#s09-sub5", { opacity: 0, duration: 0.12, ease: "none" }, 16.180);
+tl.fromTo("#s09-sub6", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 16.380);tl.to("#s09-sub6", { opacity: 0, duration: 0.12, ease: "none" }, 18.030);
+tl.fromTo("#s09-sub7", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 18.220);tl.to("#s09-sub7", { opacity: 0, duration: 0.12, ease: "none" }, 20.790);
+tl.fromTo("#s09-sub8", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 20.980);tl.to("#s09-sub8", { opacity: 0, duration: 0.12, ease: "none" }, 24.470);
+tl.fromTo("#s09-sub9", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 24.660);tl.to("#s09-sub9", { opacity: 0, duration: 0.12, ease: "none" }, 28.300);
+tl.fromTo("#s09-sub10", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 28.470);tl.to("#s09-sub10", { opacity: 0, duration: 0.12, ease: "none" }, 31.610);
+tl.set({}, {}, DUR);
+window.__timelines["s09"] = tl;
+</script>
+</template>

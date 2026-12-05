@@ -1,0 +1,16 @@
+{
+ "els": [
+  {
+   "type": "text",
+   "x": 160,
+   "y": 700,
+   "w": 1600,
+   "align": "center",
+   "size": 40,
+   "font": "mono",
+   "color": "paper",
+   "text": "the kernel moves to BitKeeper",
+   "at": 1.2
+  }
+ ]
+}

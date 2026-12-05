@@ -1,0 +1,85 @@
+{
+ "els": [
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 170,
+   "w": 760,
+   "h": 80,
+   "size": 28,
+   "text": "Andrew Tridgell · a tool that talks to BitKeeper",
+   "tone": "ref",
+   "at": "Andrew Tridgell, of Samba"
+  },
+  {
+   "type": "split",
+   "y": 290,
+   "h": 200,
+   "at": "BitMover saw it",
+   "left": {
+    "title": "BitMover",
+    "lines": [
+     "reverse engineering"
+    ],
+    "tone": "commit",
+    "at": "BitMover saw it"
+   },
+   "right": {
+    "title": "Tridgell",
+    "lines": [
+     "never used BitKeeper at all"
+    ],
+    "tone": "ref",
+    "at": "Tridgell said he had never"
+   }
+  },
+  {
+   "type": "statement",
+   "x": 160,
+   "y": 530,
+   "w": 700,
+   "align": "left",
+   "size": 110,
+   "text": "REVOKED.",
+   "color": "red",
+   "at": "BitMover withdrew the free"
+  },
+  {
+   "type": "camera",
+   "at": "BitMover withdrew the free",
+   "zoom": 0.08,
+   "slideX": 80,
+   "reset": "On the sixth of April"
+  },
+  {
+   "type": "post",
+   "x": 900,
+   "y": 520,
+   "w": 860,
+   "size": 22,
+   "skin": "mail",
+   "rot": 1.2,
+   "at": "On the sixth of April",
+   "label": "RECONSTRUCTION · SUBJECT + DATE: LKML",
+   "headers": [
+    [
+     "From",
+     "Linus Torvalds"
+    ],
+    [
+     "To",
+     "Linux Kernel Mailing List"
+    ],
+    [
+     "Date",
+     "Wed, 6 Apr 2005"
+    ],
+    [
+     "Subject",
+     "Kernel SCM saga.."
+    ]
+   ],
+   "body": "(paraphrased) No more BitKeeper for the kernel.\nLooking at the alternatives…"
+  }
+ ]
+}

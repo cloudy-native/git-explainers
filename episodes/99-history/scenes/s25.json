@@ -1,0 +1,77 @@
+{
+ "els": [
+  {
+   "type": "box",
+   "x": 160,
+   "y": 170,
+   "w": 1000,
+   "h": 320,
+   "title": "octocat / hello-world",
+   "tone": "tree",
+   "at": "It is git, plus a web page",
+   "sub": "★ Star   ⑂ Fork   ⇄ Pull requests   Issues\n\nREADME.md\nA tiny project. Contributions welcome!"
+  },
+  {
+   "type": "text",
+   "x": 160,
+   "y": 505,
+   "w": 1000,
+   "size": 22,
+   "font": "mono",
+   "color": "muted",
+   "text": "RECONSTRUCTION · NOT A SCREENSHOT · A 2008-ERA PROJECT PAGE",
+   "at": "It is git, plus a web page"
+  },
+  {
+   "type": "flow",
+   "x": 160,
+   "y": 580,
+   "w": 1600,
+   "h": 120,
+   "title_size": 30,
+   "sub_size": 22,
+   "items": [
+    {
+     "title": "fork",
+     "sub": "your own copy",
+     "tone": "ref",
+     "at": "a fork button"
+    },
+    {
+     "title": "change",
+     "sub": "push a branch",
+     "tone": "blob",
+     "at": "and the pull request"
+    },
+    {
+     "title": "pull request",
+     "sub": "a few clicks",
+     "tone": "tree",
+     "at": "Contributing to a stranger's"
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 1220,
+   "y": 200,
+   "w": 540,
+   "h": 80,
+   "size": 28,
+   "text": "\"social coding\"",
+   "tone": "tree",
+   "at": "with the slogan social coding"
+  },
+  {
+   "type": "chip",
+   "x": 1220,
+   "y": 320,
+   "w": 540,
+   "h": 80,
+   "size": 26,
+   "text": "Bitbucket · 2008 · Mercurial",
+   "tone": "tag",
+   "at": "Bitbucket launches the same"
+  }
+ ]
+}

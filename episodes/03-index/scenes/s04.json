@@ -1,0 +1,108 @@
+{
+ "els": [
+  {
+   "type": "matrix",
+   "x": 160,
+   "y": 180,
+   "label_w": 280,
+   "rh": 96,
+   "size": 28,
+   "cols": [
+    {
+     "title": "HEAD",
+     "tone": "commit",
+     "w": 440,
+     "at": 0.3
+    },
+    {
+     "title": "index",
+     "tone": "tree",
+     "w": 440,
+     "at": 0.3
+    },
+    {
+     "title": "working tree",
+     "tone": "blob",
+     "w": 440,
+     "at": 0.3
+    }
+   ],
+   "rows": [
+    "greet.py"
+   ],
+   "cells": [
+    [
+     [
+      {
+       "text": "a2565cd"
+      }
+     ],
+     [
+      {
+       "text": "a2565cd"
+      },
+      {
+       "text": "ac4b817",
+       "tone": "tree",
+       "at": "Then it updates the index"
+      }
+     ],
+     [
+      {
+       "text": "2e86510"
+      }
+     ]
+    ]
+   ],
+   "at": 0.3
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 420,
+   "w": 760,
+   "size": 28,
+   "title": "~/greet",
+   "at": "Run git add",
+   "lines": [
+    {
+     "cmd": "git add greet.py",
+     "at": "Run git add"
+    },
+    {
+     "cmd": "git status --short",
+     "at": "Status now shows"
+    },
+    {
+     "print": "M  greet.py",
+     "tone": "tree",
+     "at": "M and then a space"
+    }
+   ]
+  },
+  {
+   "type": "object",
+   "x": 1000,
+   "y": 420,
+   "w": 760,
+   "kind": "blob",
+   "title": "ac4b817 · written now",
+   "lines": [
+    "    return 'Hello, ' + name"
+   ],
+   "size": 26,
+   "at": "writes it into the object store",
+   "motion": "pop"
+  },
+  {
+   "type": "statement",
+   "x": 160,
+   "y": 700,
+   "w": 1600,
+   "size": 40,
+   "align": "left",
+   "text": "Staging = write a blob, *point the index at it*.",
+   "at": "That is all staging is"
+  }
+ ]
+}

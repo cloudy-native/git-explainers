@@ -1,0 +1,7 @@
+{"els": [
+ {"type": "bgword", "text": "plumbing", "y": 620},
+ {"type": "box", "x": 260, "y": 190, "w": 1400, "h": 200, "title": "porcelain · the polished part you touch", "sub": "git add · git commit · git log · git status · git switch", "tone": "ref", "at": "Porcelain is the polished"},
+ {"type": "arrow", "x1": 960, "y1": 400, "x2": 960, "y2": 480, "tone": "muted", "label": "built from", "at": "Every porcelain command"},
+ {"type": "box", "x": 260, "y": 490, "w": 1400, "h": 200, "title": "plumbing · the pipework underneath", "sub": "hash-object · cat-file · mktree · commit-tree · update-ref", "tone": "blob", "at": "Plumbing is the pipework"},
+ {"type": "statement", "y": 750, "size": 40, "text": "Know the plumbing, and the porcelain *stops being mysterious*.", "at": "Once you know the plumbing"}
+]}

@@ -1,0 +1,126 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 180,
+   "w": 1120,
+   "size": 30,
+   "title": "~/hello",
+   "at": "Print one",
+   "lines": [
+    {
+     "cmd": "git cat-file -p {{c1_short}}",
+     "at": "Print one"
+    },
+    {
+     "print": "{{c1_cat}}",
+     "at": "it is plain text",
+     "hl": []
+    }
+   ]
+  },
+  {
+   "type": "marker",
+   "x": 168,
+   "y": 302,
+   "w": 1090,
+   "h": 46,
+   "style": "box",
+   "tone": "tree",
+   "at": "The first line names a tree"
+  },
+  {
+   "type": "marker",
+   "x": 168,
+   "y": 347,
+   "w": 1090,
+   "h": 46,
+   "style": "box",
+   "tone": "ref",
+   "at": "Then the author"
+  },
+  {
+   "type": "marker",
+   "x": 168,
+   "y": 392,
+   "w": 1090,
+   "h": 46,
+   "style": "box",
+   "tone": "muted",
+   "at": "Then the committer"
+  },
+  {
+   "type": "marker",
+   "x": 168,
+   "y": 482,
+   "w": 1090,
+   "h": 46,
+   "style": "box",
+   "tone": "commit",
+   "at": "and the message"
+  },
+  {
+   "type": "text",
+   "x": 1320,
+   "y": 300,
+   "w": 440,
+   "size": 28,
+   "color": "tree",
+   "text": "the snapshot",
+   "at": "The first line names a tree"
+  },
+  {
+   "type": "text",
+   "x": 1320,
+   "y": 345,
+   "w": 440,
+   "size": 28,
+   "color": "ref",
+   "text": "who wrote it",
+   "at": "Then the author"
+  },
+  {
+   "type": "text",
+   "x": 1320,
+   "y": 390,
+   "w": 440,
+   "size": 28,
+   "color": "muted",
+   "text": "who committed it",
+   "at": "Then the committer"
+  },
+  {
+   "type": "text",
+   "x": 1320,
+   "y": 480,
+   "w": 440,
+   "size": 28,
+   "color": "commit",
+   "text": "the message",
+   "at": "and the message"
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 620,
+   "w": 760,
+   "h": 84,
+   "size": 28,
+   "text": "1767603600 = {{c1_time}}",
+   "tone": "ref",
+   "at": "seconds since nineteen seventy"
+  },
+  {
+   "type": "chip",
+   "x": 980,
+   "y": 620,
+   "w": 780,
+   "h": 84,
+   "size": 28,
+   "text": "git log reads objects like this",
+   "tone": "muted",
+   "at": "Everything git log shows"
+  }
+ ]
+}

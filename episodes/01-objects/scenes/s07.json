@@ -1,0 +1,19 @@
+{"els": [
+ {"type": "bgword", "text": "content-addressable", "y": 640, "size": 260},
+ {"type": "statement", "y": 160, "size": 64, "text": "*Content-addressable* storage", "at": "it has a name"},
+ {"type": "box", "x": 160, "y": 320, "w": 760, "h": 190, "title": "most systems", "sub": "you choose the name, then look it up by it\n~/docs/report-final-v2.txt", "tone": "muted", "at": "In most systems"},
+ {"type": "box", "x": 1000, "y": 320, "w": 760, "h": 190, "title": "git", "sub": "the name is computed from the data\nname = SHA-1(header + content)", "tone": "commit", "at": "In git, the name"},
+ {"type": "flow", "x": 160, "y": 580, "w": 1600, "h": 120, "title_size": 30, "sub_size": 22, "items": [
+   {"title": "content", "sub": "print('hello')", "tone": "blob", "at": "Store some content"},
+   {"title": "hash", "sub": "{{hellopy_short}}", "tone": "commit", "at": "you get its hash"},
+   {"title": "content again", "sub": "ask by hash", "tone": "tree", "at": "Ask for that hash"}]},
+ {"type": "clear", "at": "If two files"},
+ {"type": "files", "x": 300, "y": 300, "w": 560, "size": 34, "rows": [
+   {"name": "src/logo.svg", "kind": "file", "at": "If two files anywhere"},
+   {"name": "docs/logo.svg", "kind": "file", "at": "have identical bytes"}]},
+ {"type": "arrow", "x1": 870, "y1": 330, "x2": 1080, "y2": 380, "tone": "blob", "at": "the same hash"},
+ {"type": "arrow", "x1": 870, "y1": 390, "x2": 1080, "y2": 390, "tone": "blob", "at": "the same hash"},
+ {"type": "object", "x": 1100, "y": 310, "w": 520, "kind": "blob", "title": "one blob", "lines": ["<svg …>"], "size": 28, "at": "stores them exactly once", "motion": "pop"},
+ {"type": "text", "x": 300, "y": 520, "w": 1320, "size": 26, "color": "muted", "font": "mono", "text": "ILLUSTRATIVE PATHS", "at": "If two files anywhere"},
+ {"type": "statement", "y": 640, "size": 56, "text": "Identical bytes are stored *once*.", "at": "stores them exactly once"}
+]}

@@ -1,0 +1,60 @@
+{
+ "els": [
+  {
+   "type": "bars",
+   "x": 160,
+   "y": 200,
+   "w": 1600,
+   "max": 3127.0,
+   "label_w": 380,
+   "rh": 80,
+   "gap": 40,
+   "rows": [
+    {
+     "label": "raw content",
+     "value": 3127.0,
+     "text": "3127 KiB",
+     "tone": "muted",
+     "at": "The raw content of every"
+    },
+    {
+     "label": "loose objects",
+     "value": 1924.0,
+     "text": "1924 KiB",
+     "tone": "blob",
+     "at": "Stored as loose, compressed"
+    },
+    {
+     "label": "packfile",
+     "value": 72.0,
+     "text": "72 KiB",
+     "tone": "tree",
+     "at": "Stored in a packfile"
+    }
+   ]
+  },
+  {
+   "type": "stat",
+   "x": 160,
+   "y": 560,
+   "w": 800,
+   "align": "left",
+   "value": 44,
+   "suffix": "× smaller",
+   "size": 130,
+   "tone": "commit",
+   "label": "THAN THE RAW CONTENT",
+   "at": "That is about forty four"
+  },
+  {
+   "type": "statement",
+   "x": 1000,
+   "y": 600,
+   "w": 760,
+   "align": "left",
+   "size": 44,
+   "text": "Compression alone\ncan't do *that*.",
+   "at": "Compression alone cannot"
+  }
+ ]
+}

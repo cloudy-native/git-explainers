@@ -1,0 +1,63 @@
+{
+ "els": [
+  {
+   "type": "files",
+   "x": 160,
+   "y": 190,
+   "w": 1600,
+   "size": 30,
+   "rows": [
+    {
+     "name": ".git/objects/pack/",
+     "kind": "dir",
+     "at": "Look in dot git"
+    },
+    {
+     "name": "pack-bf36b1557c0d2e1a3e000ba1a2d977f927376786.pack",
+     "depth": 1,
+     "kind": "blob",
+     "note": "the objects",
+     "tone": "blob",
+     "at": "The dot pack file",
+     "hl": "The dot pack file"
+    },
+    {
+     "name": "pack-bf36b1557c0d2e1a3e000ba1a2d977f927376786.idx",
+     "depth": 1,
+     "kind": "file",
+     "note": "the index",
+     "tone": "ref",
+     "at": "The dot idx file",
+     "hl": "The dot idx file"
+    },
+    {
+     "name": "pack-bf36b1557c0d2e1a3e000ba1a2d977f927376786.rev",
+     "depth": 1,
+     "kind": "file",
+     "note": "reverse index",
+     "tone": "tag",
+     "at": "And the dot rev",
+     "hl": "And the dot rev"
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 520,
+   "w": 1600,
+   "h": 90,
+   "size": 32,
+   "text": "name = checksum of the pack's contents",
+   "tone": "commit",
+   "at": "The name is a checksum"
+  },
+  {
+   "type": "statement",
+   "y": 680,
+   "size": 48,
+   "text": "Packs are named by what's *inside*, too.",
+   "at": "a pack is named by"
+  }
+ ]
+}

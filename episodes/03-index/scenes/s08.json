@@ -1,0 +1,68 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 180,
+   "w": 1600,
+   "size": 30,
+   "title": "~/greet",
+   "at": "Git ls-files dash dash",
+   "lines": [
+    {
+     "cmd": "git ls-files --stage",
+     "at": "Git ls-files dash dash"
+    },
+    {
+     "print": "100644 50df479a41eae33d98bdf763ca02eebd1fb60214 0\tREADME.md\n100644 ac4b8177ebb28b0cff775c4f8350c16f0efbf91c 0\tgreet.py",
+     "at": "prints the entries"
+    }
+   ]
+  },
+  {
+   "type": "strip",
+   "x": 160,
+   "y": 470,
+   "w": 360,
+   "h": 80,
+   "gap": 26,
+   "size": 28,
+   "tokens": [
+    "mode",
+    "blob hash",
+    "stage",
+    "path"
+   ],
+   "tones": [
+    "ref",
+    "blob",
+    "commit",
+    "ink"
+   ],
+   "at": "Each one has a mode",
+   "stagger": 0.35
+  },
+  {
+   "type": "split",
+   "y": 600,
+   "h": 200,
+   "at": "it is almost a tree",
+   "left": {
+    "title": "index",
+    "lines": [
+     "flat: every path, in one list"
+    ],
+    "tone": "tree",
+    "at": "it is almost a tree"
+   },
+   "right": {
+    "title": "tree objects",
+    "lines": [
+     "nested: one per folder"
+    ],
+    "tone": "commit",
+    "at": "When you commit"
+   }
+  }
+ ]
+}

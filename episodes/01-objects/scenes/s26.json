@@ -1,0 +1,9 @@
+{"els": [
+ {"type": "term", "x": 160, "y": 170, "w": 1600, "size": 28, "title": "~/hello-sha256", "at": "Create a repository",
+  "lines": [{"cmd": "git init --object-format=sha256", "at": "Create a repository"},
+            {"cmd": "echo hello | git hash-object --stdin", "at": "hash the same hello"},
+            {"print": "{{hello_sha256}}", "tone": "tree", "at": "you get sixty four"}]},
+ {"type": "hash", "x": 160, "y": 470, "size": 30, "text": "{{hello_hash}}", "tone": "blob", "short": 7, "label": "SHA-1 · 40 CHARACTERS", "at": "instead of forty"},
+ {"type": "hash", "x": 160, "y": 590, "size": 30, "text": "{{hello_sha256}}", "tone": "tree", "short": 7, "label": "SHA-256 · 64 CHARACTERS", "at": "you get sixty four"},
+ {"type": "strip", "x": 160, "y": 740, "w": 240, "h": 70, "gap": 18, "size": 26, "tokens": ["headers", "blobs", "trees", "commits", "tags"], "tones": ["muted", "blob", "tree", "commit", "tag"], "at": "Everything else we covered"}
+]}

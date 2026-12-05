@@ -1,0 +1,164 @@
+{
+ "els": [
+  {
+   "type": "statement",
+   "y": 160,
+   "size": 60,
+   "text": "What changed? Who changed it? *Can we put it back?*",
+   "at": "what changed, who changed it"
+  },
+  {
+   "type": "dag",
+   "r": 24,
+   "nodes": [
+    {
+     "id": "y0",
+     "x": 200,
+     "y": 470,
+     "label": "1972",
+     "sub": "SCCS",
+     "tone": "muted",
+     "at": "fifty years of trying",
+     "delay": 0.0
+    },
+    {
+     "id": "y1",
+     "x": 390,
+     "y": 470,
+     "label": "1982",
+     "sub": "RCS",
+     "tone": "muted",
+     "at": "fifty years of trying",
+     "delay": 0.18,
+     "parents": [
+      "y0"
+     ]
+    },
+    {
+     "id": "y2",
+     "x": 580,
+     "y": 470,
+     "label": "1986",
+     "sub": "CVS",
+     "tone": "ref",
+     "at": "fifty years of trying",
+     "delay": 0.36,
+     "parents": [
+      "y1"
+     ]
+    },
+    {
+     "id": "y3",
+     "x": 770,
+     "y": 470,
+     "label": "1994",
+     "sub": "SourceSafe",
+     "tone": "red",
+     "at": "fifty years of trying",
+     "delay": 0.54,
+     "parents": [
+      "y2"
+     ]
+    },
+    {
+     "id": "y4",
+     "x": 960,
+     "y": 470,
+     "label": "2000",
+     "sub": "Subversion",
+     "tone": "ref",
+     "at": "fifty years of trying",
+     "delay": 0.72,
+     "parents": [
+      "y3"
+     ]
+    },
+    {
+     "id": "y5",
+     "x": 1150,
+     "y": 470,
+     "label": "2002",
+     "sub": "BitKeeper",
+     "tone": "tag",
+     "at": "fifty years of trying",
+     "delay": 0.8999999999999999,
+     "parents": [
+      "y4"
+     ]
+    },
+    {
+     "id": "y6",
+     "x": 1340,
+     "y": 470,
+     "label": "2005",
+     "sub": "git",
+     "tone": "commit",
+     "at": "fifty years of trying",
+     "delay": 1.08,
+     "parents": [
+      "y5"
+     ]
+    },
+    {
+     "id": "y7",
+     "x": 1530,
+     "y": 470,
+     "label": "2008",
+     "sub": "GitHub",
+     "tone": "tree",
+     "at": "fifty years of trying",
+     "delay": 1.26,
+     "parents": [
+      "y6"
+     ]
+    },
+    {
+     "id": "y8",
+     "x": 1720,
+     "y": 470,
+     "label": "today",
+     "sub": "?",
+     "tone": "blob",
+     "at": "fifty years of trying",
+     "delay": 1.44,
+     "parents": [
+      "y7"
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "name": "you are here",
+     "node": "y0",
+     "tone": "commit",
+     "at": "Let's start at the beginning"
+    }
+   ]
+  },
+  {
+   "type": "strip",
+   "x": 160,
+   "y": 680,
+   "w": 290,
+   "h": 76,
+   "gap": 26,
+   "size": 26,
+   "tokens": [
+    "locks",
+    "corruption",
+    "licence fights",
+    "mailing lists",
+    "two weeks"
+   ],
+   "tones": [
+    "red",
+    "red",
+    "tag",
+    "ref",
+    "commit"
+   ],
+   "at": "It is a story of locks",
+   "stagger": 0.5
+  }
+ ]
+}

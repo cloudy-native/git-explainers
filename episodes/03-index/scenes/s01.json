@@ -1,0 +1,139 @@
+{
+ "els": [
+  {
+   "type": "statement",
+   "y": 230,
+   "size": 130,
+   "text": "How Git *Works*",
+   "at": 0.2,
+   "out": "So far we have met"
+  },
+  {
+   "type": "strip",
+   "x": 400,
+   "y": 300,
+   "w": 260,
+   "h": 90,
+   "gap": 30,
+   "size": 32,
+   "tokens": [
+    "blob",
+    "tree",
+    "commit",
+    "pack"
+   ],
+   "tones": [
+    "blob",
+    "tree",
+    "commit",
+    "ref"
+   ],
+   "label": "EPISODES 01 + 02 · THE OBJECT STORE",
+   "at": "So far we have met",
+   "out": "But you never write"
+  },
+  {
+   "type": "statement",
+   "y": 250,
+   "size": 70,
+   "text": "Between your files and your commit…",
+   "at": "Between your files",
+   "out": "This is episode three"
+  },
+  {
+   "type": "branchline",
+   "num": "03",
+   "branch": "ep/03-the-index",
+   "commits": [
+    [
+     "a08239a",
+     "Three trees"
+    ],
+    [
+     "3432122",
+     "Edit a file"
+    ],
+    [
+     "0f6fefd",
+     "git add"
+    ],
+    [
+     "4a0f61a",
+     "Three different versions"
+    ],
+    [
+     "5c7df42",
+     "Two diffs"
+    ],
+    [
+     "c273bf3",
+     "The index is a file"
+    ],
+    [
+     "2cb994a",
+     "An entry"
+    ],
+    [
+     "c769553",
+     "The stat cache"
+    ],
+    [
+     "da87850",
+     "Racy git"
+    ],
+    [
+     "1ffb588",
+     "What git status does"
+    ],
+    [
+     "380a396",
+     "What git commit does"
+    ],
+    [
+     "edeab52",
+     "Staging part of a file"
+    ],
+    [
+     "2b14cd5",
+     "Unstaging"
+    ],
+    [
+     "0478f6a",
+     "Reset, three ways"
+    ],
+    [
+     "4c9026c",
+     "reset --soft"
+    ],
+    [
+     "e76002e",
+     "reset --mixed"
+    ],
+    [
+     "62fc231",
+     "reset --hard"
+    ],
+    [
+     "9a887b1",
+     "The index during a merge"
+    ],
+    [
+     "a27d0b3",
+     "Recap"
+    ]
+   ],
+   "merge_hash": "55ad5ba",
+   "labels": [
+    0,
+    2,
+    5,
+    10,
+    14,
+    18
+   ],
+   "mode": "start",
+   "at": "This is episode three",
+   "branch_at": "the index, also called"
+  }
+ ]
+}

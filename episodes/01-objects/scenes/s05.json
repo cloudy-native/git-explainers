@@ -1,0 +1,10 @@
+{"els": [
+ {"type": "term", "x": 210, "y": 200, "w": 1500, "size": 32, "title": "~/hello", "at": "Let's ask git",
+  "lines": [{"cmd": "echo hello | git hash-object --stdin", "at": "Pipe in the word"},
+            {"print": "{{hello_hash}}", "tone": "blob", "at": "git answers c e"},
+            {"cmd": "echo hello | sha1sum", "at": "an ordinary SHA one tool"},
+            {"print": "{{hello_plain_sha1}}  -", "tone": "commit", "at": "You get f five"}]},
+ {"type": "chip", "x": 210, "y": 560, "w": 700, "h": 90, "size": 34, "text": "same bytes, same algorithm…", "tone": "muted", "at": "Same bytes, same algorithm"},
+ {"type": "chip", "x": 960, "y": 560, "w": 750, "h": 90, "size": 34, "text": "…*different hash*", "tone": "commit", "at": "different hash. So"},
+ {"type": "statement", "y": 720, "size": 44, "text": "Git hashes *more* than your content.", "at": "git must be hashing"}
+]}

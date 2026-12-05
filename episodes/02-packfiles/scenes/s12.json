@@ -1,0 +1,120 @@
+{
+ "els": [
+  {
+   "type": "strip",
+   "x": 160,
+   "y": 260,
+   "w": 120,
+   "h": 70,
+   "gap": 10,
+   "size": 20,
+   "tokens": [
+    "commit",
+    "commit",
+    "tree",
+    "tree",
+    "a.csv",
+    "a.csv",
+    "a.csv",
+    "a.csv",
+    "a.csv",
+    "a.csv",
+    "a.csv",
+    "b.md",
+    "b.md"
+   ],
+   "tones": [
+    "commit",
+    "commit",
+    "tree",
+    "tree",
+    "blob",
+    "blob",
+    "blob",
+    "blob",
+    "blob",
+    "blob",
+    "blob",
+    "muted",
+    "muted"
+   ],
+   "label": "SORTED: TYPE → NAME → SIZE",
+   "at": "Instead git sorts the objects",
+   "stagger": 0.04
+  },
+  {
+   "type": "marker",
+   "x": 150,
+   "y": 250,
+   "w": 1300,
+   "h": 90,
+   "style": "box",
+   "tone": "ref",
+   "at": "Then it slides a window",
+   "out": "For each object it tries"
+  },
+  {
+   "type": "marker",
+   "x": 410,
+   "y": 250,
+   "w": 1300,
+   "h": 90,
+   "style": "box",
+   "tone": "ref",
+   "at": "For each object it tries"
+  },
+  {
+   "type": "text",
+   "x": 1330,
+   "y": 360,
+   "w": 300,
+   "align": "center",
+   "size": 24,
+   "font": "mono",
+   "color": "commit",
+   "text": "↑ current object",
+   "at": "For each object it tries"
+  },
+  {
+   "type": "cards",
+   "y": 470,
+   "h": 170,
+   "cols": 3,
+   "title_size": 34,
+   "sub_size": 26,
+   "items": [
+    {
+     "title": "window = 10",
+     "lines": [
+      "candidates tried per object"
+     ],
+     "tone": "ref",
+     "at": "tries the ten objects"
+    },
+    {
+     "title": "depth ≤ 50",
+     "lines": [
+      "longest chain allowed"
+     ],
+     "tone": "tree",
+     "at": "keeps whichever gives"
+    },
+    {
+     "title": "smallest wins",
+     "lines": [
+      "the delta that's shortest"
+     ],
+     "tone": "commit",
+     "at": "keeps whichever gives"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "y": 720,
+   "size": 44,
+   "text": "Simple, fast, *remarkably effective*.",
+   "at": "Simple, fast, and remarkably"
+  }
+ ]
+}

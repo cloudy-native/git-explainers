@@ -1,0 +1,56 @@
+{
+  "title": "How Git Works: the trailer",
+  "format": "landscape",
+  "draft": true,
+  "wps": 2.6,
+  "lead": 0.4,
+  "tail": 1.2,
+  "mark": "How Git Works",
+  "facts": [
+    "../../design/branch-merge/facts.json",
+    "../../demo/out/ep01.json"
+  ],
+  "notes": "DRAFT 1 (2026-11-26): silent, timing estimated at 2.6 words/s. Hashes from demo/ep01.py.",
+  "scenes": [
+    {
+      "id": "s00",
+      "yt_chapter": "git init"
+    },
+    {
+      "id": "s01",
+      "yt_chapter": "What happens when you commit?"
+    },
+    {
+      "id": "s02",
+      "yt_chapter": "A key-value store"
+    },
+    {
+      "id": "s03",
+      "yt_chapter": "Four kinds of object"
+    },
+    {
+      "id": "s04",
+      "yt_chapter": "A commit is a snapshot"
+    },
+    {
+      "id": "s05",
+      "yt_chapter": "History is a graph"
+    },
+    {
+      "id": "s06",
+      "yt_chapter": "Branches are names"
+    },
+    {
+      "id": "s07",
+      "yt_chapter": "The road map"
+    },
+    {
+      "id": "s08",
+      "yt_chapter": "Open the box"
+    },
+    {
+      "id": "s09",
+      "yt_chapter": "The first commit"
+    }
+  ]
+}

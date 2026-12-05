@@ -1,0 +1,106 @@
+{
+ "els": [
+  {
+   "type": "post",
+   "x": 160,
+   "y": 160,
+   "w": 980,
+   "size": 23,
+   "skin": "paper",
+   "rot": -1.2,
+   "at": "Dick Grune posts",
+   "label": "RECONSTRUCTION · NOT A SCREENSHOT · DATE AND GROUP FROM GRUNE'S CVS PAGE",
+   "headers": [
+    [
+     "Newsgroups",
+     "comp.sources.unix"
+    ],
+    [
+     "From",
+     "Dick Grune"
+    ],
+    [
+     "Date",
+     "23 Jun 1986"
+    ],
+    [
+     "Subject",
+     "cvs: concurrent versions on top of RCS"
+    ]
+   ],
+   "body": "A set of shell scripts around RCS.\nSeveral people can work on the same files\nat the same time. No locks: the scripts\nmerge your changes when you update."
+  },
+  {
+   "type": "dag",
+   "r": 26,
+   "nodes": [
+    {
+     "id": "base",
+     "x": 1300,
+     "y": 220,
+     "label": "1.4",
+     "sub": "shared",
+     "tone": "muted",
+     "at": "Everyone edits their own copy"
+    },
+    {
+     "id": "al",
+     "x": 1220,
+     "y": 420,
+     "label": "alice",
+     "tone": "ref",
+     "parents": [
+      "base"
+     ],
+     "at": "Everyone edits their own copy",
+     "delay": 0.2
+    },
+    {
+     "id": "bo",
+     "x": 1560,
+     "y": 420,
+     "label": "bob",
+     "tone": "tag",
+     "parents": [
+      "base"
+     ],
+     "at": "Everyone edits their own copy",
+     "delay": 0.4
+    },
+    {
+     "id": "m",
+     "x": 1400,
+     "y": 600,
+     "label": "1.5",
+     "sub": "merged on update",
+     "tone": "tree",
+     "parents": [
+      "al",
+      "bo"
+     ],
+     "at": "the tool merges the changes"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "x": 1180,
+   "y": 100,
+   "w": 580,
+   "size": 64,
+   "text": "No *locks*.",
+   "at": "with a radical idea"
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 700,
+   "w": 980,
+   "h": 84,
+   "size": 28,
+   "text": "1989: Brian Berliner rewrites it in C → CVS",
+   "tone": "ref",
+   "at": "In nineteen eighty nine"
+  }
+ ]
+}

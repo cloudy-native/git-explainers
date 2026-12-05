@@ -1,0 +1,65 @@
+{
+ "els": [
+  {
+   "type": "flow",
+   "x": 160,
+   "y": 190,
+   "w": 1600,
+   "h": 140,
+   "title_size": 30,
+   "sub_size": 22,
+   "items": [
+    {
+     "title": "contributors",
+     "sub": "email patches",
+     "tone": "ref",
+     "at": "Contributors emailed patches"
+    },
+    {
+     "title": "Linus",
+     "sub": "applies them by hand",
+     "tone": "commit",
+     "at": "applied them by hand"
+    },
+    {
+     "title": "a release",
+     "sub": "tarball + patch",
+     "tone": "blob",
+     "at": "applied them by hand",
+     "delay": 0.4
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "y": 400,
+   "size": 52,
+   "text": "Then it *stopped scaling*.",
+   "at": "By two thousand two"
+  },
+  {
+   "type": "split",
+   "y": 520,
+   "h": 260,
+   "at": "he moved the kernel to BitKeeper",
+   "left": {
+    "title": "BitKeeper",
+    "lines": [
+     "fast, distributed",
+     "free for open source"
+    ],
+    "tone": "tree",
+    "at": "It was fast, distributed"
+   },
+   "right": {
+    "title": "…with conditions",
+    "lines": [
+     "no work on a competing",
+     "version control tool"
+    ],
+    "tone": "red",
+    "at": "with conditions"
+   }
+  }
+ ]
+}

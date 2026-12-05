@@ -1,0 +1,105 @@
+{
+ "title": "How Git Works 03: The index",
+ "format": "landscape",
+ "wps": 2.6,
+ "lead": 0.4,
+ "tail": 1.2,
+ "mark": "How Git Works",
+ "facts": "../../demo/out/ep03.json",
+ "notes": "Narrated with Fish (6213fa0a...) on 2026-11-27 at the user's request; subtitles burned in on 2026-12-05 at the user's request (so do not upload the .srt).",
+ "scenes": [
+  {
+   "id": "s01",
+   "yt_chapter": "Welcome"
+  },
+  {
+   "id": "s02",
+   "yt_chapter": "Three trees"
+  },
+  {
+   "id": "s03",
+   "yt_chapter": "Edit a file"
+  },
+  {
+   "id": "s04",
+   "yt_chapter": "git add"
+  },
+  {
+   "id": "s05",
+   "yt_chapter": "Three different versions"
+  },
+  {
+   "id": "s06",
+   "yt_chapter": "Two diffs"
+  },
+  {
+   "id": "s07",
+   "yt_chapter": "The index is a file"
+  },
+  {
+   "id": "s08",
+   "yt_chapter": "An entry"
+  },
+  {
+   "id": "s09",
+   "yt_chapter": "The stat cache"
+  },
+  {
+   "id": "s10",
+   "yt_chapter": "Racy git"
+  },
+  {
+   "id": "s11",
+   "yt_chapter": "What git status does"
+  },
+  {
+   "id": "s12",
+   "yt_chapter": "What git commit does"
+  },
+  {
+   "id": "s13",
+   "yt_chapter": "Staging part of a file"
+  },
+  {
+   "id": "s14",
+   "yt_chapter": "Unstaging"
+  },
+  {
+   "id": "s15",
+   "yt_chapter": "Reset, three ways"
+  },
+  {
+   "id": "s16",
+   "yt_chapter": "reset --soft"
+  },
+  {
+   "id": "s17",
+   "yt_chapter": "reset --mixed"
+  },
+  {
+   "id": "s18",
+   "yt_chapter": "reset --hard"
+  },
+  {
+   "id": "s19",
+   "yt_chapter": "The index during a merge"
+  },
+  {
+   "id": "s20",
+   "yt_chapter": "Recap"
+  }
+ ],
+ "voice": {
+  "provider": "fish",
+  "style_tags": [
+   "[upbeat, confident]",
+   "[intrigued]",
+   "[bright, brisk]",
+   "[emphatic, punchy]",
+   "[warm, energetic]"
+  ],
+  "notes": "Same Fish clone and style tags as whambam-explainer (approved there 2026-11-17)."
+ },
+ "captions": true,
+ "audio": false
+}

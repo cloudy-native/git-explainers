@@ -1,0 +1,75 @@
+{
+ "els": [
+  {
+   "type": "statement",
+   "y": 170,
+   "size": 64,
+   "text": "Same hash, different input: a *collision*.",
+   "at": "Two different inputs"
+  },
+  {
+   "type": "text",
+   "x": 160,
+   "y": 330,
+   "w": 1600,
+   "align": "center",
+   "size": 32,
+   "color": "muted",
+   "text": "infinitely many inputs → finitely many hashes → collisions must exist",
+   "at": "They must exist",
+   "out": "In February"
+  },
+  {
+   "type": "table",
+   "x": 260,
+   "y": 330,
+   "cols": [
+    360,
+    1040
+   ],
+   "rh": 70,
+   "size": 28,
+   "header": [
+    "when",
+    "what"
+   ],
+   "at": "In February twenty seventeen",
+   "rows": [
+    {
+     "cells": [
+      "Feb 2017",
+      "SHAttered: first SHA-1 collision · Google + CWI Amsterdam"
+     ],
+     "at": "In February twenty seventeen"
+    },
+    {
+     "cells": [
+      "~2⁶³",
+      "SHA-1 computations · 9 quintillion"
+     ],
+     "at": "nine quintillion"
+    },
+    {
+     "cells": [
+      "git 2.13",
+      "hardened SHA-1: detects the attack"
+     ],
+     "at": "version two point thirteen"
+    },
+    {
+     "cells": [
+      "git 2.29",
+      "--object-format=sha256"
+     ],
+     "at": "version two point twenty nine",
+     "hl": [
+      {
+       "tone": "tree",
+       "at": "We will come back"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

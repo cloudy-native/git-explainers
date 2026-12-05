@@ -1,0 +1,372 @@
+<template>
+<style>
+/* How Git Works: the "Plumbing" look.
+   Light and airy but low-glare: dim paper (never white), soft ink (never black), muted accents, no bright flashes.
+   Every git object type owns one colour: blob amber, tree teal, commit vermilion, tag violet, ref blue.
+   Inter for words, JetBrains Mono for hashes/paths/terminal, Playfair Display italic for the emphasised word.
+   Inlined into every scene by tools/build.py; rules on root.L or root.V (with the hash) apply to one format only. */
+#root {
+  --ground: #e5dfd2;
+  --paper: #ece6da;
+  --panel: #f1ece2;
+  --line: #d3cab8;
+  --ink: #2e323c;
+  --ink2: #4a4e58;
+  --muted: #625b4f;
+  --blob: #8a5a08;
+  --tree: #11655f;
+  --commit: #a83a22;
+  --tag: #6a52b0;
+  --ref: #2a5e88;
+  --sans: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --serif: "Playfair Display", serif;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+#root * {
+  box-sizing: border-box;
+}
+.abs {
+  position: absolute;
+}
+em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--commit);
+  letter-spacing: 0;
+}
+
+/* running header: a small branch glyph + series name; episode pill + scene title */
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 600 22px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tag b {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 19px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 19px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mark i {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+  margin-right: 6px;
+  background:
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 0 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 12px 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--tree) 4px, transparent 4.6px) 24px 0 / 10px 10px no-repeat;
+}
+#root .tag { left: 96px; top: 52px; }
+#root .mark { right: 96px; top: 62px; }
+/* labels, chips, panels, notes */
+.lbl {
+  position: absolute;
+  font: 600 22px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.panel {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(60, 50, 30, 0.08);
+}
+.note {
+  position: absolute;
+  font: 400 30px/1.35 var(--sans);
+  color: var(--ink);
+}
+
+/* git objects: a card with a coloured type tab */
+.obj {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #f3eee5;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(60, 50, 30, 0.09);
+}
+.objtype {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  font: 700 18px/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: #f3eee5;
+}
+.ficon {
+  display: inline-block;
+  height: 22px;
+  border: 2px solid;
+}
+.fguide {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  background: var(--line);
+}
+.term { background: #f4efe6; }
+.dagdot {
+  position: absolute;
+  border-radius: 50%;
+  border: 5px solid;
+}
+.refpill {
+  height: 44px;
+  border: 2px solid;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 22px/1 var(--mono);
+}
+.refstem {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+}
+
+/* bar chart rows */
+.bar-track {
+  position: absolute;
+  border-radius: 10px;
+  background: rgba(125, 118, 104, 0.12);
+}
+.bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px;
+  transform-origin: left center;
+}
+
+/* subtitles (drafts only until narration): soft paper pill, ink text */
+.sub {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0;
+}
+.sub span {
+  padding: 8px 20px;
+  border-radius: 10px;
+  background: rgba(241, 236, 226, 0.92);
+  box-shadow: 0 6px 18px rgba(60, 50, 30, 0.1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#root .sub {
+  left: 192px;
+  width: 1536px;
+  top: 880px;
+  height: 92px;
+  font: 500 34px/1.45 var(--sans);
+}
+/* ambient: a warm wash blooms behind each scene and breathes a little */
+.lvglow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(201, 138, 30, 0.09), rgba(201, 138, 30, 0) 62%); opacity: 0; pointer-events: none; }
+
+/* camera rig (build.py): three nested full-frame wrappers so entry/exit, drift and punch-ins never fight */
+.cam { position: absolute; inset: 0; }
+.yt-cm-defocus { position: absolute; inset: 0; pointer-events: none; opacity: 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%); }
+
+.d{opacity:0}
+</style>
+<div id="root" data-composition-id="s20" data-start="0" data-duration="27.63" data-width="1920" data-height="1080">
+<div class="mark" data-layout-ignore><i></i>How Git Works</div>
+<div class="tag"><b>Ep 04</b>Recap</div>
+<div class="lvglow" id="s20-glow" style="left:260px;top:-160px;width:1400px;height:1400px"></div>
+<div class="cam" id="s20-cam"><div class="cam" id="s20-drift"><div class="cam" id="s20-punch">
+<div id="s20-e1" class="abs" style="left:0;top:0;width:1920px;height:1080px"><svg class="abs" style="left:0;top:0" width="1920" height="1080"><line id="s20-e1-main" x1="110" y1="800" x2="1810" y2="800" stroke="#2e323c" stroke-width="8" stroke-linecap="round" opacity="0"/><circle id="s20-e1-st2" cx="190" cy="800" r="18" fill="#2a5e88" stroke="#2e323c" stroke-width="3" opacity="0"/><circle id="s20-e1-st3" cx="360" cy="800" r="18" fill="#11655f" stroke="#2e323c" stroke-width="3" opacity="0"/><circle id="s20-e1-st4" cx="1600" cy="800" r="18" fill="#6a52b0" stroke="#2e323c" stroke-width="3" opacity="0"/><circle id="s20-e1-st5" cx="1740" cy="800" r="16" fill="#e5dfd2" stroke="#625b4f" stroke-width="5" opacity="0"/><path id="s20-e1-out" d="M410 800 C500 800 470 470 560 470" fill="none" stroke="#6a52b0" stroke-width="7" stroke-dasharray="700" stroke-dashoffset="700"/><path id="s20-e1-ghost" d="M560 470 L1440 470 C1540 470 1560 800 1600 800" fill="none" stroke="#6a52b0" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round" opacity="0"/><line id="s20-e1-track" x1="560" y1="470" x2="1440" y2="470" stroke="#6a52b0" stroke-width="7" stroke-dasharray="880" stroke-dashoffset="880"/><circle id="s20-e1-c0-g" cx="560.0" cy="470" r="9" fill="#e5dfd2" stroke="#6a52b0" stroke-width="4" opacity="0"/><circle id="s20-e1-c0" cx="560.0" cy="470" r="13" fill="#6a52b0" stroke="#6a52b0" stroke-width="4" opacity="0" style="transform-origin:560.0px 470px"/><circle id="s20-e1-c1-g" cx="608.8888888888889" cy="470" r="9" fill="#e5dfd2" stroke="#6a52b0" stroke-width="4" opacity="0"/><circle id="s20-e1-c1" cx="608.8888888888889" cy="470" r="13" fill="#6a52b0" stroke="#6a52b0" stroke-width="4" opacity="0" style="transform-origin:608.8888888888889px 470px"/><circle id="s20-e1-c2-g" cx="657.7777777777778" cy="470" r="9" fill="#e5dfd2" stroke="#6a52b0" stroke-width="4" opacity="0"/><circle id="s20-e1-c2" cx="657.7777777777778" cy="470" r="13" fill="#6a52b0" stroke="#6a52b0" stroke-width="4" opacity="0" style="transform-origin:657.7777777777778px 470px"/><circle id="s20-e1-c3-g" cx="706.6666666666666" cy="470" r="9" fill="#e5dfd2" stroke="#6a52b0" stroke-width="4" opacity="0"/><circle id="s20-e1-c3" cx="706.6666666666666" cy="470" r="13" fill="#6a52b0" stroke="#6a52b0" stroke-width="4" opacity="0" style="transform-origin:706.6666666666666px 470px"/><circle id="s20-e1-c4-g" cx="755.5555555555555" cy="470" r="9" fill="#e5dfd2" stroke="#6a52b0" stroke-width="4" opacity="0"/><circle id="s20-e1-c4" cx="755.5555555555555" cy="470" r="13" fill="#6a52b0" stroke="#6a52b0" stroke-width="4" opacity="0" style="transform-origin:755.5555555555555px 470px"/><circle id="s20-e1-c5-g" cx="804.4444444444445" cy="470" r="9" fill="#e5dfd2" stroke="#6a52b0" stroke-width="4" opacity="0"/><circle id="s20-e1-c5" cx="804.4444444444445" cy="470" r="13" fill="#6a52b0" stroke="#6a52b0" stroke-width="4" opacity="0" style="transform-origin:804.4444444444445px 470px"/><circle id="s20-e1-c6-g" cx="853.3333333333333" cy="470" r="9" fill="#e5dfd2" stroke="#6a52b0" stroke-width="4" opacity="0"/><circle id="s20-e1-c6" cx="853.3333333333333" cy="470" r="13" fill="#6a52b0" stroke="#6a52b0" stroke-width="4" opacity="0" style="transform-origin:853.3333333333333px 470px"/><circle id="s20-e1-c7-g" cx="902.2222222222222" cy="470" r="9" fill="#e5dfd2" stroke="#6a52b0" stroke-width="4" opacity="0"/><circle id="s20-e1-c7" cx="902.2222222222222" cy="470" r="13" fill="#6a52b0" stroke="#6a52b0" stroke-width="4" opacity="0" style="transform-origin:902.2222222222222px 470px"/><circle id="s20-e1-c8-g" cx="951.1111111111111" cy="470" r="9" fill="#e5dfd2" stroke="#6a52b0" stroke-width="4" opacity="0"/><circle id="s20-e1-c8" cx="951.1111111111111" cy="470" r="13" fill="#6a52b0" stroke="#6a52b0" stroke-width="4" opacity="0" style="transform-origin:951.1111111111111px 470px"/><circle id="s20-e1-c9-g" cx="1000.0" cy="470" r="9" fill="#e5dfd2" stroke="#6a52b0" stroke-width="4" opacity="0"/><circle id="s20-e1-c9" cx="1000.0" cy="470" r="13" fill="#6a52b0" stroke="#6a52b0" stroke-width="4" opacity="0" style="transform-origin:1000.0px 470px"/><circle id="s20-e1-c10-g" cx="1048.888888888889" cy="470" r="9" fill="#e5dfd2" stroke="#6a52b0" stroke-width="4" opacity="0"/><circle id="s20-e1-c10" cx="1048.888888888889" cy="470" r="13" fill="#6a52b0" stroke="#6a52b0" stroke-width="4" opacity="0" style="transform-origin:1048.888888888889px 470px"/><circle id="s20-e1-c11-g" cx="1097.7777777777778" cy="470" r="9" fill="#e5dfd2" stroke="#6a52b0" stroke-width="4" opacity="0"/><circle id="s20-e1-c11" cx="1097.7777777777778" cy="470" r="13" fill="#6a52b0" stroke="#6a52b0" stroke-width="4" opacity="0" style="transform-origin:1097.7777777777778px 470px"/><circle id="s20-e1-c12-g" cx="1146.6666666666665" cy="470" r="9" fill="#e5dfd2" stroke="#6a52b0" stroke-width="4" opacity="0"/><circle id="s20-e1-c12" cx="1146.6666666666665" cy="470" r="13" fill="#6a52b0" stroke="#6a52b0" stroke-width="4" opacity="0" style="transform-origin:1146.6666666666665px 470px"/><circle id="s20-e1-c13-g" cx="1195.5555555555557" cy="470" r="9" fill="#e5dfd2" stroke="#6a52b0" stroke-width="4" opacity="0"/><circle id="s20-e1-c13" cx="1195.5555555555557" cy="470" r="13" fill="#6a52b0" stroke="#6a52b0" stroke-width="4" opacity="0" style="transform-origin:1195.5555555555557px 470px"/><circle id="s20-e1-c14-g" cx="1244.4444444444443" cy="470" r="9" fill="#e5dfd2" stroke="#6a52b0" stroke-width="4" opacity="0"/><circle id="s20-e1-c14" cx="1244.4444444444443" cy="470" r="13" fill="#6a52b0" stroke="#6a52b0" stroke-width="4" opacity="0" style="transform-origin:1244.4444444444443px 470px"/><circle id="s20-e1-c15-g" cx="1293.3333333333335" cy="470" r="9" fill="#e5dfd2" stroke="#6a52b0" stroke-width="4" opacity="0"/><circle id="s20-e1-c15" cx="1293.3333333333335" cy="470" r="13" fill="#6a52b0" stroke="#6a52b0" stroke-width="4" opacity="0" style="transform-origin:1293.3333333333335px 470px"/><circle id="s20-e1-c16-g" cx="1342.2222222222222" cy="470" r="9" fill="#e5dfd2" stroke="#6a52b0" stroke-width="4" opacity="0"/><circle id="s20-e1-c16" cx="1342.2222222222222" cy="470" r="13" fill="#6a52b0" stroke="#6a52b0" stroke-width="4" opacity="0" style="transform-origin:1342.2222222222222px 470px"/><circle id="s20-e1-c17-g" cx="1391.111111111111" cy="470" r="9" fill="#e5dfd2" stroke="#6a52b0" stroke-width="4" opacity="0"/><circle id="s20-e1-c17" cx="1391.111111111111" cy="470" r="13" fill="#6a52b0" stroke="#6a52b0" stroke-width="4" opacity="0" style="transform-origin:1391.111111111111px 470px"/><circle id="s20-e1-c18-g" cx="1440.0" cy="470" r="9" fill="#e5dfd2" stroke="#6a52b0" stroke-width="4" opacity="0"/><circle id="s20-e1-c18" cx="1440.0" cy="470" r="13" fill="#6a52b0" stroke="#6a52b0" stroke-width="4" opacity="0" style="transform-origin:1440.0px 470px"/><path id="s20-e1-merge" d="M1440 470 C1540 470 1560 800 1600 800" fill="none" stroke="#6a52b0" stroke-width="7" stroke-dasharray="600" stroke-dashoffset="600"/></svg><div id="s20-e1-st2-l" class="abs" style="left:130px;top:834px;width:120px;text-align:center;font:700 24px/1 var(--mono);color:#2a5e88;opacity:0">02</div><div id="s20-e1-st3-l" class="abs" style="left:300px;top:834px;width:120px;text-align:center;font:700 24px/1 var(--mono);color:#11655f;opacity:0">03</div><div id="s20-e1-st4-l" class="abs" style="left:1540px;top:834px;width:120px;text-align:center;font:700 24px/1 var(--mono);color:#6a52b0;opacity:0">04</div><div id="s20-e1-st5-l" class="abs" style="left:1680px;top:834px;width:120px;text-align:center;font:700 24px/1 var(--mono);color:#625b4f;opacity:0">05</div><div id="s20-e1-t0" class="abs" data-layout-allow-overlap style="left:548.0px;top:440px;transform:rotate(-38deg);transform-origin:0 100%;white-space:nowrap;font:500 20px/1 var(--sans);color:#2e323c;opacity:0">A branch is a file</div><div id="s20-e1-t3" class="abs" data-layout-allow-overlap style="left:694.6666666666666px;top:440px;transform:rotate(-38deg);transform-origin:0 100%;white-space:nowrap;font:500 20px/1 var(--sans);color:#2e323c;opacity:0">Switching and committing</div><div id="s20-e1-t7" class="abs" data-layout-allow-overlap style="left:890.2222222222222px;top:440px;transform:rotate(-38deg);transform-origin:0 100%;white-space:nowrap;font:500 20px/1 var(--sans);color:#2e323c;opacity:0">Refspecs</div><div id="s20-e1-t11" class="abs" data-layout-allow-overlap style="left:1085.7777777777778px;top:440px;transform:rotate(-38deg);transform-origin:0 100%;white-space:nowrap;font:500 20px/1 var(--sans);color:#2e323c;opacity:0">Oops</div><div id="s20-e1-t15" class="abs" data-layout-allow-overlap style="left:1281.3333333333335px;top:440px;transform:rotate(-38deg);transform-origin:0 100%;white-space:nowrap;font:500 20px/1 var(--sans);color:#2e323c;opacity:0">A deleted branch</div><div id="s20-e1-t18" class="abs" data-layout-allow-overlap style="left:1428.0px;top:440px;transform:rotate(-38deg);transform-origin:0 100%;white-space:nowrap;font:500 20px/1 var(--sans);color:#2e323c;opacity:0">Recap</div><div id="s20-e1-bp" class="abs" style="left:500.0px;top:514px;height:76px;border-radius:38px;padding:0 30px;border:5px solid #6a52b0;color:#6a52b0;background:#f1ece2;display:flex;align-items:center;font:700 40px/1 var(--mono);white-space:nowrap;opacity:0">ep/04-refs</div><div id="s20-e1-hp" class="abs" style="left:500.0px;top:606px;height:56px;border-radius:28px;padding:0 22px;border:4px solid #a83a22;color:#a83a22;background:#f1ece2;display:flex;align-items:center;font:700 30px/1 var(--mono);opacity:0">HEAD</div><div id="s20-e1-co" class="abs" style="left:1180.0px;top:220px;padding:14px 22px;border-radius:14px;background:#2e323c;color:#f1ece2;font:600 30px/1.2 var(--mono);font-variant-ligatures:none;white-space:nowrap;box-shadow:0 16px 36px rgba(0,0,0,.18);opacity:0"><span style="color:#e0a93a">740feec</span> Recap<span style="color:#8fb487;margin-left:18px">19/19</span></div><div id="s20-e1-ml" class="abs" style="left:960px;top:730px;width:600px;text-align:right;font:600 24px/1.3 var(--mono);font-variant-ligatures:none;color:#6a52b0;opacity:0">74c3787 Merge ep/04-refs</div><div id="s20-e1-mp0" class="abs" style="left:1554px;top:866px;height:44px;padding:0 18px;border-radius:22px;border:3px solid #2e323c;color:#2e323c;background:#f1ece2;display:flex;align-items:center;font:700 22px/1 var(--mono);opacity:0">main</div><div id="s20-e1-mp1" class="abs" style="left:1554px;top:922px;height:44px;padding:0 18px;border-radius:22px;border:3px solid #a83a22;color:#a83a22;background:#f1ece2;display:flex;align-items:center;font:700 22px/1 var(--mono);opacity:0">HEAD</div><div id="s20-e1-nx" class="abs" style="left:1660px;top:650px;font:600 26px/1.2 var(--mono);color:#6a52b0;opacity:0">next: 05 →</div></div>
+</div></div></div><div class="yt-cm-defocus" id="s20-defocus"></div>
+
+</div>
+<script>
+
+const WORDS = ["So,", "refs", "are", "just", "names:", "tiny", "files,", "or", "lines", "in", "packed", "refs,", "or", "entries", "in", "a", "reftable,", "each", "holding", "a", "hash.", "HEAD", "names", "the", "branch", "you", "are", "on,", "and", "the", "branch", "names", "a", "commit.", "Tags", "and", "remote-tracking", "refs", "are", "the", "same", "idea", "in", "other", "folders.", "And", "because", "every", "move", "is", "written", "to", "the", "reflog,", "almost", "nothing", "is", "ever", "lost.", "Next", "time,", "episode", "five:", "how", "git", "actually", "calculates", "a", "diff."];
+const WPS = 2.6;
+const WT = [0.46, 0.8, 1.16, 1.43, 1.81, 2.56, 3.08, 3.93, 4.06, 4.4, 4.544, 4.88, 5.68, 5.72, 6.32, 6.37, 6.4, 7.52, 7.69, 8.08, 8.28, 9.2, 9.42, 9.77, 9.97, 10.4, 10.61, 10.82, 11.29, 11.36, 11.52, 11.93, 12.17, 12.57, 13.26, 13.54, 13.79, 14.98, 15.36, 15.56, 15.81, 16.15, 16.63, 16.66, 17.08, 17.8, 17.93, 18.38, 18.7, 18.96, 19.12, 19.53, 19.64, 19.9, 20.42, 21.17, 21.44, 21.59, 21.95, 22.54, 22.81, 23.27, 23.88, 24.38, 24.64, 24.78, 25.27, 25.91, 25.97]; // real word start times from the narration, or null (then estimated from WPS)
+const LEAD = 0.4;
+const NORM = WORDS.map((w) => w.toLowerCase().replace(/[^a-z0-9']+/g, ""));
+function at(phrase, nth) {
+  const q = phrase.toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z0-9']+/g, "")).filter(Boolean);
+  let hit = 0;
+  for (let i = 0; i + q.length <= NORM.length; i++) {
+    let ok = true;
+    for (let j = 0; j < q.length; j++) if (NORM[i + j] !== q[j]) { ok = false; break; }
+    if (ok) { if (hit === (nth || 0)) return WT ? WT[i] : LEAD + i / WPS; hit++; }
+  }
+  throw new Error("cue not found in narration: " + phrase);
+}
+const tl = gsap.timeline({ paused: true });
+function show(sel, t, o) {
+  o = o || {};
+  return tl.fromTo(sel, { opacity: 0, y: o.y === undefined ? 18 : o.y, x: o.x || 0 },
+    { opacity: 1, y: 0, x: 0, duration: o.d || 0.5, ease: "power3.out" }, t);
+}
+function hide(sel, t, d) {
+  return tl.to(sel, { opacity: 0, duration: d || 0.4, ease: "power2.in" }, t);
+}
+// yt-camera-move (HyperFrames registry): punch-in / camera move on a wrapper, reset, and an edge-defocus pulse
+function ytCameraMove(tl, target, at, opts) {
+  opts = opts || {};
+  var dur = opts.dur === undefined ? 1.2 : opts.dur;
+  gsap.set(target, { transformPerspective: 1200, transformOrigin: opts.origin || "50% 50%" });
+  tl.to(target, { scale: 1 + (opts.zoom === undefined ? 0.11 : opts.zoom), x: opts.slideX || 0, y: opts.slideY || 0,
+    rotationX: opts.tilt || 0, rotationY: opts.pan || 0, rotation: opts.roll || 0, duration: dur, ease: opts.ease || "power2.inOut" }, at);
+}
+function ytCameraReset(tl, target, at, opts) {
+  opts = opts || {};
+  tl.to(target, { scale: 1, x: 0, y: 0, rotationX: 0, rotationY: 0, rotation: 0, duration: opts.dur === undefined ? 1.2 : opts.dur,
+    ease: opts.ease || "power2.inOut" }, at);
+}
+function ytDefocusPulse(tl, target, at, dur) {
+  dur = dur === undefined ? 1.2 : dur;
+  tl.to(target, { opacity: 1, duration: dur * 0.45, ease: "power2.out" }, at);
+  tl.to(target, { opacity: 0, duration: dur * 0.55, ease: "power2.in" }, at + dur * 0.45);
+}
+
+function decodeText(sel, finalText, t, dur) {
+  const el = document.querySelector(sel); const G = "0123456789abcdef"; const n = finalText.length; const p = { v: 0 };
+  tl.fromTo(p, { v: 0 }, { v: 1, duration: dur, ease: "none", onUpdate: () => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const f = 0.25 + 0.75 * i / Math.max(1, n - 1); const ch = finalText[i];
+      s += (p.v >= f || ch === " ") ? ch : G[(i * 7 + Math.floor(p.v * 48) + ch.charCodeAt(0)) % 16];
+    }
+    el.textContent = s; } }, t);
+}
+
+const DUR = 27.63;
+tl.fromTo("#s20-glow", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 1.6, ease: "sine.out" }, 0);
+tl.to("#s20-glow", { scale: 1.06, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 9 }, 1.6);
+tl.fromTo("#s20-cam", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0);
+tl.fromTo("#s20-drift", { scale: 1, x: 0 }, { scale: 1.035, x: -18, duration: DUR, ease: "sine.inOut" }, 0);
+tl.to("#s20-cam", { opacity: 0, scale: 1.2, filter: "blur(12px)", duration: 0.45, ease: "power2.in" }, DUR - 0.45);
+
+tl.fromTo("#s20-e1-main", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.3);
+tl.fromTo("#s20-e1-st2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, (0.3) + 0.41);
+tl.fromTo("#s20-e1-st2-l", { opacity: 0 }, { opacity: 1, duration: 0.3 }, (0.3) + 0.46);
+tl.fromTo("#s20-e1-st3", { opacity: 0 }, { opacity: 1, duration: 0.3 }, (0.3) + 0.49);
+tl.fromTo("#s20-e1-st3-l", { opacity: 0 }, { opacity: 1, duration: 0.3 }, (0.3) + 0.54);
+tl.fromTo("#s20-e1-st4-l", { opacity: 0 }, { opacity: 1, duration: 0.3 }, (0.3) + 0.62);
+tl.fromTo("#s20-e1-st5", { opacity: 0 }, { opacity: 0.5, duration: 0.3 }, (0.3) + 0.65);
+tl.fromTo("#s20-e1-st5-l", { opacity: 0 }, { opacity: 1, duration: 0.3 }, (0.3) + 0.70);
+tl.fromTo("#s20-e1-out", { strokeDashoffset: 700 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 0.3);
+tl.fromTo("#s20-e1-ghost", { opacity: 0 }, { opacity: 0.55, duration: 0.6 }, (0.3) + 0.6);
+tl.fromTo("#s20-e1-c0-g", { opacity: 0 }, { opacity: 0.55, duration: 0.25 }, (0.3) + 0.70);
+tl.fromTo("#s20-e1-c0", { opacity: 0, attr: { r: 2 } }, { opacity: 1, attr: { r: 13 }, duration: 0.3, ease: "back.out(2.5)" }, (at("So, refs are just names", 0)) + 0.00);
+tl.fromTo("#s20-e1-c1-g", { opacity: 0 }, { opacity: 0.55, duration: 0.25 }, (0.3) + 0.73);
+tl.fromTo("#s20-e1-c1", { opacity: 0, attr: { r: 2 } }, { opacity: 1, attr: { r: 13 }, duration: 0.3, ease: "back.out(2.5)" }, (at("So, refs are just names", 0)) + 0.55);
+tl.fromTo("#s20-e1-c2-g", { opacity: 0 }, { opacity: 0.55, duration: 0.25 }, (0.3) + 0.76);
+tl.fromTo("#s20-e1-c2", { opacity: 0, attr: { r: 2 } }, { opacity: 1, attr: { r: 13 }, duration: 0.3, ease: "back.out(2.5)" }, (at("So, refs are just names", 0)) + 1.10);
+tl.fromTo("#s20-e1-c3-g", { opacity: 0 }, { opacity: 0.55, duration: 0.25 }, (0.3) + 0.79);
+tl.fromTo("#s20-e1-c3", { opacity: 0, attr: { r: 2 } }, { opacity: 1, attr: { r: 13 }, duration: 0.3, ease: "back.out(2.5)" }, (at("So, refs are just names", 0)) + 1.65);
+tl.fromTo("#s20-e1-c4-g", { opacity: 0 }, { opacity: 0.55, duration: 0.25 }, (0.3) + 0.82);
+tl.fromTo("#s20-e1-c4", { opacity: 0, attr: { r: 2 } }, { opacity: 1, attr: { r: 13 }, duration: 0.3, ease: "back.out(2.5)" }, (at("So, refs are just names", 0)) + 2.20);
+tl.fromTo("#s20-e1-c5-g", { opacity: 0 }, { opacity: 0.55, duration: 0.25 }, (0.3) + 0.85);
+tl.fromTo("#s20-e1-c5", { opacity: 0, attr: { r: 2 } }, { opacity: 1, attr: { r: 13 }, duration: 0.3, ease: "back.out(2.5)" }, (at("So, refs are just names", 0)) + 2.75);
+tl.fromTo("#s20-e1-c6-g", { opacity: 0 }, { opacity: 0.55, duration: 0.25 }, (0.3) + 0.88);
+tl.fromTo("#s20-e1-c6", { opacity: 0, attr: { r: 2 } }, { opacity: 1, attr: { r: 13 }, duration: 0.3, ease: "back.out(2.5)" }, (at("So, refs are just names", 0)) + 3.30);
+tl.fromTo("#s20-e1-c7-g", { opacity: 0 }, { opacity: 0.55, duration: 0.25 }, (0.3) + 0.91);
+tl.fromTo("#s20-e1-c7", { opacity: 0, attr: { r: 2 } }, { opacity: 1, attr: { r: 13 }, duration: 0.3, ease: "back.out(2.5)" }, (at("So, refs are just names", 0)) + 3.85);
+tl.fromTo("#s20-e1-c8-g", { opacity: 0 }, { opacity: 0.55, duration: 0.25 }, (0.3) + 0.94);
+tl.fromTo("#s20-e1-c8", { opacity: 0, attr: { r: 2 } }, { opacity: 1, attr: { r: 13 }, duration: 0.3, ease: "back.out(2.5)" }, (at("So, refs are just names", 0)) + 4.40);
+tl.fromTo("#s20-e1-c9-g", { opacity: 0 }, { opacity: 0.55, duration: 0.25 }, (0.3) + 0.97);
+tl.fromTo("#s20-e1-c9", { opacity: 0, attr: { r: 2 } }, { opacity: 1, attr: { r: 13 }, duration: 0.3, ease: "back.out(2.5)" }, (at("So, refs are just names", 0)) + 4.95);
+tl.fromTo("#s20-e1-c10-g", { opacity: 0 }, { opacity: 0.55, duration: 0.25 }, (0.3) + 1.00);
+tl.fromTo("#s20-e1-c10", { opacity: 0, attr: { r: 2 } }, { opacity: 1, attr: { r: 13 }, duration: 0.3, ease: "back.out(2.5)" }, (at("So, refs are just names", 0)) + 5.50);
+tl.fromTo("#s20-e1-c11-g", { opacity: 0 }, { opacity: 0.55, duration: 0.25 }, (0.3) + 1.03);
+tl.fromTo("#s20-e1-c11", { opacity: 0, attr: { r: 2 } }, { opacity: 1, attr: { r: 13 }, duration: 0.3, ease: "back.out(2.5)" }, (at("So, refs are just names", 0)) + 6.05);
+tl.fromTo("#s20-e1-c12-g", { opacity: 0 }, { opacity: 0.55, duration: 0.25 }, (0.3) + 1.06);
+tl.fromTo("#s20-e1-c12", { opacity: 0, attr: { r: 2 } }, { opacity: 1, attr: { r: 13 }, duration: 0.3, ease: "back.out(2.5)" }, (at("So, refs are just names", 0)) + 6.60);
+tl.fromTo("#s20-e1-c13-g", { opacity: 0 }, { opacity: 0.55, duration: 0.25 }, (0.3) + 1.09);
+tl.fromTo("#s20-e1-c13", { opacity: 0, attr: { r: 2 } }, { opacity: 1, attr: { r: 13 }, duration: 0.3, ease: "back.out(2.5)" }, (at("So, refs are just names", 0)) + 7.15);
+tl.fromTo("#s20-e1-c14-g", { opacity: 0 }, { opacity: 0.55, duration: 0.25 }, (0.3) + 1.12);
+tl.fromTo("#s20-e1-c14", { opacity: 0, attr: { r: 2 } }, { opacity: 1, attr: { r: 13 }, duration: 0.3, ease: "back.out(2.5)" }, (at("So, refs are just names", 0)) + 7.70);
+tl.fromTo("#s20-e1-c15-g", { opacity: 0 }, { opacity: 0.55, duration: 0.25 }, (0.3) + 1.15);
+tl.fromTo("#s20-e1-c15", { opacity: 0, attr: { r: 2 } }, { opacity: 1, attr: { r: 13 }, duration: 0.3, ease: "back.out(2.5)" }, (at("So, refs are just names", 0)) + 8.25);
+tl.fromTo("#s20-e1-c16-g", { opacity: 0 }, { opacity: 0.55, duration: 0.25 }, (0.3) + 1.18);
+tl.fromTo("#s20-e1-c16", { opacity: 0, attr: { r: 2 } }, { opacity: 1, attr: { r: 13 }, duration: 0.3, ease: "back.out(2.5)" }, (at("So, refs are just names", 0)) + 8.80);
+tl.fromTo("#s20-e1-c17-g", { opacity: 0 }, { opacity: 0.55, duration: 0.25 }, (0.3) + 1.21);
+tl.fromTo("#s20-e1-c17", { opacity: 0, attr: { r: 2 } }, { opacity: 1, attr: { r: 13 }, duration: 0.3, ease: "back.out(2.5)" }, (at("So, refs are just names", 0)) + 9.35);
+tl.fromTo("#s20-e1-c18-g", { opacity: 0 }, { opacity: 0.55, duration: 0.25 }, (0.3) + 1.24);
+tl.fromTo("#s20-e1-c18", { opacity: 0, attr: { r: 2 } }, { opacity: 1, attr: { r: 13 }, duration: 0.3, ease: "back.out(2.5)" }, (at("So, refs are just names", 0)) + 9.90);
+tl.fromTo("#s20-e1-track", { strokeDashoffset: 880 }, { strokeDashoffset: 0.0, duration: 9.90, ease: "none" }, at("So, refs are just names", 0));
+tl.to("#s20-e1-t0", { opacity: 1, duration: 0.3 }, (0.3) + 0.80);
+tl.to("#s20-e1-t3", { opacity: 1, duration: 0.3 }, (0.3) + 0.95);
+tl.to("#s20-e1-t7", { opacity: 1, duration: 0.3 }, (0.3) + 1.15);
+tl.to("#s20-e1-t11", { opacity: 1, duration: 0.3 }, (0.3) + 1.35);
+tl.to("#s20-e1-t15", { opacity: 1, duration: 0.3 }, (0.3) + 1.55);
+tl.to("#s20-e1-t18", { opacity: 1, duration: 0.3 }, (0.3) + 1.70);
+tl.fromTo(["#s20-e1-bp", "#s20-e1-hp"], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.8)", stagger: 0.12 }, (0.3) + 0.9);
+tl.to(["#s20-e1-bp", "#s20-e1-hp"], { x: 680, duration: 9.90, ease: "none" }, at("So, refs are just names", 0));
+tl.fromTo("#s20-e1-co", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.35 }, ((at("So, refs are just names", 0)) + 9.90) + 0.35);
+tl.to("#s20-e1-co", { opacity: 0, duration: 0.25 }, (at("Next time, episode five", 0)) - 0.1);
+tl.to("#s20-e1-ghost", { opacity: 0, duration: 0.3 }, at("Next time, episode five", 0));
+tl.fromTo("#s20-e1-merge", { strokeDashoffset: 600 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, at("Next time, episode five", 0));
+tl.fromTo("#s20-e1-st4", { opacity: 0, attr: { r: 3 } }, { opacity: 1, attr: { r: 18 }, duration: 0.4, ease: "back.out(2.5)" }, (at("Next time, episode five", 0)) + 0.75);
+tl.fromTo("#s20-e1-ml", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4 }, (at("Next time, episode five", 0)) + 0.9);
+tl.fromTo("#s20-e1-mp0", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)" }, (at("Next time, episode five", 0)) + 1.00);
+tl.fromTo("#s20-e1-mp1", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)" }, (at("Next time, episode five", 0)) + 1.12);
+tl.to("#s20-e1-hp", { opacity: 0, duration: 0.3 }, (at("Next time, episode five", 0)) + 0.9);
+tl.fromTo("#s20-e1-nx", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4 }, at("how git actually calculates", 0));
+tl.fromTo("#s20-e1-st5", { attr: { r: 16 } }, { attr: { r: 22 }, duration: 0.3, yoyo: true, repeat: 1 }, at("how git actually calculates", 0));
+
+
+tl.set({}, {}, DUR);
+window.__timelines["s20"] = tl;
+</script>
+</template>

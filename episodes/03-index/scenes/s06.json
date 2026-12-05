@@ -1,0 +1,61 @@
+{
+ "els": [
+  {
+   "type": "split",
+   "y": 190,
+   "h": 330,
+   "at": "That explains git's two diffs",
+   "left": {
+    "title": "git diff",
+    "lines": [
+     "index → working tree",
+     "",
+     "-    return 'Hello, ' + name",
+     "+    return f'Hello, {name}!'"
+    ],
+    "tone": "blob",
+    "at": "Plain git diff compares"
+   },
+   "right": {
+    "title": "git diff --cached",
+    "lines": [
+     "HEAD → index",
+     "",
+     "-    return 'hello ' + name",
+     "+    return 'Hello, ' + name"
+    ],
+    "tone": "tree",
+    "at": "Git diff dash dash cached"
+   }
+  },
+  {
+   "type": "strip",
+   "x": 160,
+   "y": 640,
+   "w": 500,
+   "h": 90,
+   "gap": 50,
+   "size": 30,
+   "tokens": [
+    "not staged yet",
+    "in the next commit"
+   ],
+   "tones": [
+    "blob",
+    "tree"
+   ],
+   "at": "what you have changed but",
+   "stagger": 1.5
+  },
+  {
+   "type": "statement",
+   "x": 1260,
+   "y": 650,
+   "w": 500,
+   "align": "left",
+   "size": 34,
+   "text": "Same file,\n*two questions*.",
+   "at": "Same file, two different"
+  }
+ ]
+}

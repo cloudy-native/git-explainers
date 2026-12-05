@@ -1,0 +1,97 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 170,
+   "w": 960,
+   "size": 28,
+   "skin": "crt",
+   "prompt": "% ",
+   "title": "PWB/UNIX · SCCS",
+   "at": "Marc Rochkind builds",
+   "lines": [
+    {
+     "cmd": "admin -iprog.c s.prog.c",
+     "at": "It tracks one file"
+    },
+    {
+     "cmd": "get -e s.prog.c",
+     "at": "To change a file you check"
+    },
+    {
+     "print": "1.1\nnew delta 1.2\n42 lines",
+     "at": "To change a file you check",
+     "delay": 0.6
+    },
+    {
+     "cmd": "delta s.prog.c",
+     "at": "and nobody else can"
+    },
+    {
+     "print": "comments? fix overflow in parser",
+     "at": "and nobody else can",
+     "delay": 0.6
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 160,
+   "y": 560,
+   "w": 960,
+   "size": 22,
+   "font": "mono",
+   "color": "muted",
+   "text": "RECONSTRUCTION · NOT A SCREENSHOT · SCCS COMMAND STYLE",
+   "at": "It tracks one file"
+  },
+  {
+   "type": "cards",
+   "x": 1180,
+   "w": 580,
+   "y": 170,
+   "h": 150,
+   "cols": 1,
+   "gap": 22,
+   "title_size": 30,
+   "sub_size": 24,
+   "items": [
+    {
+     "title": "IBM 370 · SNOBOL4",
+     "lines": [
+      "the first prototype, 1972"
+     ],
+     "tone": "muted",
+     "at": "first on an IBM System"
+    },
+    {
+     "title": "one file at a time",
+     "lines": [
+      "s.prog.c holds every version"
+     ],
+     "tone": "ref",
+     "at": "It tracks one file at a time"
+    },
+    {
+     "title": "the weave",
+     "lines": [
+      "all versions interleaved"
+     ],
+     "tone": "tree",
+     "at": "Every version is woven"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "x": 160,
+   "y": 660,
+   "w": 1600,
+   "align": "left",
+   "size": 48,
+   "text": "The past, *remembered by a computer*.",
+   "at": "For the first time, the past"
+  }
+ ]
+}

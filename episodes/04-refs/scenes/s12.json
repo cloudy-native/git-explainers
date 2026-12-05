@@ -1,0 +1,71 @@
+{
+ "els": [
+  {
+   "type": "split",
+   "y": 200,
+   "h": 300,
+   "at": "Files and one big text",
+   "left": {
+    "title": "files (classic)",
+    "lines": [
+     "refs/heads/main",
+     "refs/tags/v1.0",
+     "packed-refs"
+    ],
+    "tone": "ref",
+    "at": "Files and one big text"
+   },
+   "right": {
+    "title": "reftable",
+    "lines": [
+     "reftable/tables.list",
+     "reftable/0x…01-0x…02-….ref",
+     "sorted · binary · atomic"
+    ],
+    "tone": "tree",
+    "at": "called reftable"
+   }
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 560,
+   "w": 1600,
+   "size": 25,
+   "title": "~/new",
+   "at": "Create a repository with ref",
+   "lines": [
+    {
+     "cmd": "git init --ref-format=reftable && ls .git/reftable",
+     "at": "Create a repository with ref"
+    },
+    {
+     "print": "0x000000000001-0x000000000002-f6581f86.ref  tables.list",
+     "tone": "tree",
+     "at": "a reftable folder"
+    },
+    {
+     "cmd": "git rev-parse --show-ref-format",
+     "at": "The commands you type"
+    },
+    {
+     "print": "reftable",
+     "tone": "tree",
+     "at": "The commands you type",
+     "delay": 0.5
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 1500,
+   "y": 130,
+   "w": 260,
+   "h": 54,
+   "size": 22,
+   "text": "git 2.45+",
+   "tone": "ref",
+   "at": "Since version two point"
+  }
+ ]
+}

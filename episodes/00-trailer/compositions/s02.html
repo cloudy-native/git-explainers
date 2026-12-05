@@ -1,0 +1,333 @@
+<template>
+<style>
+/* How Git Works: the "Plumbing" look.
+   Light and airy but low-glare: dim paper (never white), soft ink (never black), muted accents, no bright flashes.
+   Every git object type owns one colour: blob amber, tree teal, commit vermilion, tag violet, ref blue.
+   Inter for words, JetBrains Mono for hashes/paths/terminal, Playfair Display italic for the emphasised word.
+   Inlined into every scene by tools/build.py; rules on root.L or root.V (with the hash) apply to one format only. */
+#root {
+  --ground: #e5dfd2;
+  --paper: #ece6da;
+  --panel: #f1ece2;
+  --line: #d3cab8;
+  --ink: #2e323c;
+  --ink2: #4a4e58;
+  --muted: #625b4f;
+  --blob: #8a5a08;
+  --tree: #11655f;
+  --commit: #a83a22;
+  --tag: #6a52b0;
+  --ref: #2a5e88;
+  --sans: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --serif: "Playfair Display", serif;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+#root * {
+  box-sizing: border-box;
+}
+.abs {
+  position: absolute;
+}
+em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--commit);
+  letter-spacing: 0;
+}
+
+/* running header: a small branch glyph + series name; episode pill + scene title */
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 600 22px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tag b {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 19px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 19px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mark i {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+  margin-right: 6px;
+  background:
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 0 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 12px 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--tree) 4px, transparent 4.6px) 24px 0 / 10px 10px no-repeat;
+}
+#root .tag { left: 96px; top: 52px; }
+#root .mark { right: 96px; top: 62px; }
+/* labels, chips, panels, notes */
+.lbl {
+  position: absolute;
+  font: 600 22px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.panel {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(60, 50, 30, 0.08);
+}
+.note {
+  position: absolute;
+  font: 400 30px/1.35 var(--sans);
+  color: var(--ink);
+}
+
+/* git objects: a card with a coloured type tab */
+.obj {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #f3eee5;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(60, 50, 30, 0.09);
+}
+.objtype {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  font: 700 18px/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: #f3eee5;
+}
+.ficon {
+  display: inline-block;
+  height: 22px;
+  border: 2px solid;
+}
+.fguide {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  background: var(--line);
+}
+.term { background: #f4efe6; }
+.dagdot {
+  position: absolute;
+  border-radius: 50%;
+  border: 5px solid;
+}
+.refpill {
+  height: 44px;
+  border: 2px solid;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 22px/1 var(--mono);
+}
+.refstem {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+}
+
+/* bar chart rows */
+.bar-track {
+  position: absolute;
+  border-radius: 10px;
+  background: rgba(125, 118, 104, 0.12);
+}
+.bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px;
+  transform-origin: left center;
+}
+
+/* subtitles (drafts only until narration): soft paper pill, ink text */
+.sub {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0;
+}
+.sub span {
+  padding: 8px 20px;
+  border-radius: 10px;
+  background: rgba(241, 236, 226, 0.92);
+  box-shadow: 0 6px 18px rgba(60, 50, 30, 0.1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#root .sub {
+  left: 192px;
+  width: 1536px;
+  top: 880px;
+  height: 92px;
+  font: 500 34px/1.45 var(--sans);
+}
+/* ambient: a warm wash blooms behind each scene and breathes a little */
+.lvglow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(201, 138, 30, 0.09), rgba(201, 138, 30, 0) 62%); opacity: 0; pointer-events: none; }
+
+/* camera rig (build.py): three nested full-frame wrappers so entry/exit, drift and punch-ins never fight */
+.cam { position: absolute; inset: 0; }
+.yt-cm-defocus { position: absolute; inset: 0; pointer-events: none; opacity: 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%); }
+
+.d{opacity:0}
+</style>
+<div id="root" data-composition-id="s02" data-start="0" data-duration="30.83" data-width="1920" data-height="1080">
+<div class="mark" data-layout-ignore><i></i>How Git Works</div>
+<div class="tag">A key-value store</div>
+<div class="lvglow" id="s02-glow" style="left:260px;top:-160px;width:1400px;height:1400px"></div>
+<div class="cam" id="s02-cam"><div class="cam" id="s02-drift"><div class="cam" id="s02-punch">
+<div id="s02-e1" class="abs" data-layout-ignore style="left:80px;top:560px;white-space:nowrap;font:700 360px/1 var(--sans);letter-spacing:-0.04em;color:rgba(46,50,60,0.032);opacity:0">key → value</div>
+<div id="s02-e2" class="note d" style="left:160px;top:170px;width:1600px;text-align:center;font:700 72px/1.15 var(--sans);letter-spacing:-0.02em;color:#2e323c"><span class="w" style="display:inline-block">Git</span> <span class="w" style="display:inline-block">is</span> <span class="w" style="display:inline-block">a</span> <span class="w" style="display:inline-block"><em>key-value</em></span> <span class="w" style="display:inline-block">store.</span></div>
+<div id="s02-e3" class="panel d" style="left:160px;top:380px;width:420px;height:170px;border-color:#8a5a08;background:rgba(201,138,30,0.13)"><div class="abs" style="left:26px;top:22px;width:368px;font:700 32px/1.1 var(--mono);color:#8a5a08">content</div><div class="abs" style="left:26px;top:72px;width:368px;font:400 26px/1.35 var(--sans);color:#4a4e58">the bytes you hand it</div></div>
+<div id="s02-e4" class="abs d" style="left:0;top:0;width:1920px;height:1080px"><svg width="1920" height="1080" viewBox="0 0 1920 1080"><path id="s02-e4-p" d="M600 465 L780 465 M763.8 472.8 L780 465 L763.8 457.2" stroke="#625b4f" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="240" stroke-dashoffset="240"/></svg><div class="lbl" style="left:530px;top:425px;width:320px;text-align:center;font-size:22px;color:#625b4f">SHA-1</div></div>
+<div id="s02-e5" class="abs d" style="left:800px;top:420px;width:960px;text-align:left"><div class="lbl" style="position:relative;margin-bottom:12px;color:#8a5a08">KEY · 40 HEX CHARACTERS</div><div style="font:500 34px/1.2 var(--mono);letter-spacing:0.02em;white-space:nowrap"><span id="s02-e5-a" style="font-weight:700;color:#8a5a08">ce01362</span><span id="s02-e5-b" style="color:#625b4f;font-weight:500">5030ba8dba906f756967f9e9ca394464a</span></div></div>
+<div id="s02-e6" class="panel d term" style="left:260px;top:220px;width:1400px;height:274px;overflow:hidden;"><div class="abs" style="left:0;top:0;width:1400px;height:50px;background:#e9e2d5;border-bottom:2px solid #d3cab8"></div><div class="abs" style="left:20px;top:19px;width:12px;height:12px;border-radius:50%;background:#d9826f"></div><div class="abs" style="left:40px;top:19px;width:12px;height:12px;border-radius:50%;background:#d8b25c"></div><div class="abs" style="left:60px;top:19px;width:12px;height:12px;border-radius:50%;background:#8fb487"></div><div class="abs" style="left:96px;top:0;height:50px;display:flex;align-items:center;font:500 20px/1 var(--mono);color:#625b4f">any machine, any day</div><div id="s02-e6-r0" class="abs" style="left:24px;top:72px;white-space:pre;font:500 30px/45px var(--mono);color:#2e323c"><span style="color:#11655f;font-weight:700">$ </span><span style="color:#a83a22">echo</span> hello | <span style="color:#a83a22">git</span> hash-object --stdin</div><div id="s02-e6-r1" class="abs" style="left:24px;top:117px;width:1352px;white-space:pre;overflow:hidden;font:400 30px/45px var(--mono);color:#8a5a08;">ce013625030ba8dba906f756967f9e9ca394464a</div><div id="s02-e6-r2" class="abs" style="left:24px;top:162px;white-space:pre;font:500 30px/45px var(--mono);color:#2e323c"><span style="color:#11655f;font-weight:700">$ </span><span style="color:#a83a22">echo</span> hello! | <span style="color:#a83a22">git</span> hash-object --stdin</div><div id="s02-e6-r3" class="abs" style="left:24px;top:207px;width:1352px;white-space:pre;overflow:hidden;font:400 30px/45px var(--mono);color:#a83a22;">4effa19f4f75f846c3229b9dbdbad14eff362f32</div></div>
+<div id="s02-e7" class="abs" data-layout-ignore style="left:280px;top:350px;width:740px;height:46px;opacity:0"><svg width="740" height="46" viewBox="0 0 740 46" style="overflow:visible"><path id="s02-e7-p" d="M4 40 C222 34 518 46 736 38" stroke="#8a5a08" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="814" stroke-dashoffset="814"/></svg></div>
+<div id="s02-e8" class="note d" style="left:160px;top:650px;width:1600px;text-align:center;font:700 56px/1.15 var(--sans);letter-spacing:-0.02em;color:#2e323c"><span class="w" style="display:inline-block">Same</span> <span class="w" style="display:inline-block">content,</span> <span class="w" style="display:inline-block"><em>same key</em></span><span class="w" style="display:inline-block">.</span></div>
+</div></div></div><div class="yt-cm-defocus" id="s02-defocus"></div>
+
+</div>
+<script>
+
+const WORDS = ["Here", "is", "the", "secret.", "Underneath,", "git", "is", "a", "simple", "key-value", "store.", "You", "hand", "it", "some", "content,", "and", "it", "hands", "back", "a", "key:", "a", "forty", "character", "fingerprint", "called", "a", "hash,", "computed", "from", "the", "content", "itself.", "Feed", "it", "the", "word", "hello", "and", "you", "get", "c", "e", "zero", "one", "three", "six,", "every", "time,", "on", "every", "machine", "on", "earth.", "Change", "one", "character", "and", "the", "hash", "changes", "completely.", "Same", "content,", "same", "key.", "That", "one", "idea", "is", "the", "foundation", "of", "everything", "else."];
+const WPS = 2.6;
+const WT = null; // real word start times from the narration, or null (then estimated from WPS)
+const LEAD = 0.4;
+const NORM = WORDS.map((w) => w.toLowerCase().replace(/[^a-z0-9']+/g, ""));
+function at(phrase, nth) {
+  const q = phrase.toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z0-9']+/g, "")).filter(Boolean);
+  let hit = 0;
+  for (let i = 0; i + q.length <= NORM.length; i++) {
+    let ok = true;
+    for (let j = 0; j < q.length; j++) if (NORM[i + j] !== q[j]) { ok = false; break; }
+    if (ok) { if (hit === (nth || 0)) return WT ? WT[i] : LEAD + i / WPS; hit++; }
+  }
+  throw new Error("cue not found in narration: " + phrase);
+}
+const tl = gsap.timeline({ paused: true });
+function show(sel, t, o) {
+  o = o || {};
+  return tl.fromTo(sel, { opacity: 0, y: o.y === undefined ? 18 : o.y, x: o.x || 0 },
+    { opacity: 1, y: 0, x: 0, duration: o.d || 0.5, ease: "power3.out" }, t);
+}
+function hide(sel, t, d) {
+  return tl.to(sel, { opacity: 0, duration: d || 0.4, ease: "power2.in" }, t);
+}
+// yt-camera-move (HyperFrames registry): punch-in / camera move on a wrapper, reset, and an edge-defocus pulse
+function ytCameraMove(tl, target, at, opts) {
+  opts = opts || {};
+  var dur = opts.dur === undefined ? 1.2 : opts.dur;
+  gsap.set(target, { transformPerspective: 1200, transformOrigin: opts.origin || "50% 50%" });
+  tl.to(target, { scale: 1 + (opts.zoom === undefined ? 0.11 : opts.zoom), x: opts.slideX || 0, y: opts.slideY || 0,
+    rotationX: opts.tilt || 0, rotationY: opts.pan || 0, rotation: opts.roll || 0, duration: dur, ease: opts.ease || "power2.inOut" }, at);
+}
+function ytCameraReset(tl, target, at, opts) {
+  opts = opts || {};
+  tl.to(target, { scale: 1, x: 0, y: 0, rotationX: 0, rotationY: 0, rotation: 0, duration: opts.dur === undefined ? 1.2 : opts.dur,
+    ease: opts.ease || "power2.inOut" }, at);
+}
+function ytDefocusPulse(tl, target, at, dur) {
+  dur = dur === undefined ? 1.2 : dur;
+  tl.to(target, { opacity: 1, duration: dur * 0.45, ease: "power2.out" }, at);
+  tl.to(target, { opacity: 0, duration: dur * 0.55, ease: "power2.in" }, at + dur * 0.45);
+}
+
+function decodeText(sel, finalText, t, dur) {
+  const el = document.querySelector(sel); const G = "0123456789abcdef"; const n = finalText.length; const p = { v: 0 };
+  tl.fromTo(p, { v: 0 }, { v: 1, duration: dur, ease: "none", onUpdate: () => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const f = 0.25 + 0.75 * i / Math.max(1, n - 1); const ch = finalText[i];
+      s += (p.v >= f || ch === " ") ? ch : G[(i * 7 + Math.floor(p.v * 48) + ch.charCodeAt(0)) % 16];
+    }
+    el.textContent = s; } }, t);
+}
+
+const DUR = 30.83;
+tl.fromTo("#s02-glow", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 1.6, ease: "sine.out" }, 0);
+tl.to("#s02-glow", { scale: 1.06, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 11 }, 1.6);
+tl.fromTo("#s02-cam", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0);
+tl.fromTo("#s02-drift", { scale: 1, x: 0 }, { scale: 1.035, x: -18, duration: DUR, ease: "sine.inOut" }, 0);
+tl.to("#s02-cam", { opacity: 0, scale: 1.2, filter: "blur(12px)", duration: 0.45, ease: "power2.in" }, DUR - 0.45);
+
+tl.fromTo("#s02-e1", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 1.2, ease: "power2.out" }, 0.2);
+tl.to("#s02-e1", { x: -160, duration: DUR, ease: "none" }, 0.2);
+tl.set("#s02-e2", { opacity: 1 }, at("git is a simple key-value", 0));
+tl.fromTo("#s02-e2 .w", { opacity: 0, x: 70, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out", stagger: 0.07 }, at("git is a simple key-value", 0));
+tl.fromTo("#s02-e3", { opacity: 0, rotationX: -70, y: 40, transformPerspective: 1200, transformOrigin: "50% 0%" }, { opacity: 1, rotationX: 0, y: 0, duration: 0.6, ease: "back.out(1.4)" }, at("You hand it some content", 0));
+tl.fromTo("#s02-e4", { opacity: 0 }, { opacity: 1, duration: 0.2 }, at("it hands back a key", 0));
+tl.fromTo("#s02-e4-p", { strokeDashoffset: 240 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, at("it hands back a key", 0));
+tl.fromTo("#s02-e5", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, at("it hands back a key", 0));
+decodeText("#s02-e5-a", 'ce01362', at("it hands back a key", 0), 0.54);
+decodeText("#s02-e5-b", '5030ba8dba906f756967f9e9ca394464a', at("it hands back a key", 0), 0.90);
+tl.to("#s02-e2,#s02-e3,#s02-e4,#s02-e5", { opacity: 0, scale: 0.94, filter: "blur(8px)", duration: 0.45, ease: "power2.in" }, at("Feed it the word hello", 0));
+tl.fromTo("#s02-e6", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, at("Feed it the word hello", 0));
+tl.fromTo("#s02-e6-r0", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.84, ease: "steps(38)" }, at("Feed it the word hello", 0));
+tl.fromTo("#s02-e6-r1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("c e zero one", 0));
+tl.fromTo("#s02-e6-r2", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.87, ease: "steps(39)" }, at("Change one character", 0));
+tl.fromTo("#s02-e6-r3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("changes completely", 0));
+tl.set("#s02-e7", { opacity: 1 }, at("every time, on every", 0));
+tl.fromTo("#s02-e7-p", { strokeDashoffset: 814 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, at("every time, on every", 0));
+tl.set("#s02-e8", { opacity: 1 }, at("Same content, same key", 0));
+tl.fromTo("#s02-e8 .w", { opacity: 0, x: 70, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out", stagger: 0.07 }, at("Same content, same key", 0));
+ytCameraMove(tl, "#s02-punch", at("That one idea", 0), {"zoom": 0.07, "slideY": -20});
+ytDefocusPulse(tl, "#s02-defocus", at("That one idea", 0), 1.2);
+
+
+tl.set({}, {}, DUR);
+window.__timelines["s02"] = tl;
+</script>
+</template>

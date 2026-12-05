@@ -1,0 +1,268 @@
+{
+ "title": "How Git Works \u00b7 Special: How did we get here?",
+ "format": "landscape",
+ "draft": true,
+ "wps": 2.6,
+ "lead": 0.4,
+ "tail": 1.2,
+ "mark": "How Git Works \u00b7 Special",
+ "notes": "DRAFT 1 (2026-11-27): captions only, timing estimated. Era boards: split-flap-board registry block.",
+ "scenes": [
+  {
+   "id": "s01",
+   "yt_chapter": "Before version control"
+  },
+  {
+   "id": "s02",
+   "yt_chapter": "Fifty years in one episode"
+  },
+  {
+   "id": "s03",
+   "bare": true,
+   "min_dur": 5.5,
+   "blocks": [
+    {
+     "id": "flap-s03",
+     "src": "compositions/flaps/flap-s03.html",
+     "at": 0,
+     "dur": "scene",
+     "vars": {
+      "boardText": "1972  SCCS",
+      "cellCount": 14,
+      "flipDuration": 0.05,
+      "cellStagger": 0.04,
+      "flapAlphabet": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,'-"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "yt_chapter": "SCCS: the first one"
+  },
+  {
+   "id": "s05",
+   "bare": true,
+   "min_dur": 5.5,
+   "blocks": [
+    {
+     "id": "flap-s05",
+     "src": "compositions/flaps/flap-s05.html",
+     "at": 0,
+     "dur": "scene",
+     "vars": {
+      "boardText": "1982  RCS",
+      "cellCount": 14,
+      "flipDuration": 0.05,
+      "cellStagger": 0.04,
+      "flapAlphabet": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,'-"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "yt_chapter": "RCS: reverse deltas and locks"
+  },
+  {
+   "id": "s07",
+   "bare": true,
+   "min_dur": 5.5,
+   "blocks": [
+    {
+     "id": "flap-s07",
+     "src": "compositions/flaps/flap-s07.html",
+     "at": 0,
+     "dur": "scene",
+     "vars": {
+      "boardText": "1986  CVS",
+      "cellCount": 14,
+      "flipDuration": 0.05,
+      "cellStagger": 0.04,
+      "flapAlphabet": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,'-"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "yt_chapter": "CVS: no more locks"
+  },
+  {
+   "id": "s09",
+   "yt_chapter": "Living with CVS"
+  },
+  {
+   "id": "s10",
+   "bare": true,
+   "min_dur": 5.5,
+   "blocks": [
+    {
+     "id": "flap-s10",
+     "src": "compositions/flaps/flap-s10.html",
+     "at": 0,
+     "dur": "scene",
+     "vars": {
+      "boardText": "1992-1995",
+      "cellCount": 14,
+      "flipDuration": 0.05,
+      "cellStagger": 0.04,
+      "flapAlphabet": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,'-"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "yt_chapter": "The commercial era"
+  },
+  {
+   "id": "s12",
+   "bare": true,
+   "min_dur": 5.5,
+   "blocks": [
+    {
+     "id": "flap-s12",
+     "src": "compositions/flaps/flap-s12.html",
+     "at": 0,
+     "dur": "scene",
+     "vars": {
+      "boardText": "1999  THE WEB",
+      "cellCount": 14,
+      "flipDuration": 0.05,
+      "cellStagger": 0.04,
+      "flapAlphabet": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,'-"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "yt_chapter": "Free hosting for everyone"
+  },
+  {
+   "id": "s14",
+   "bare": true,
+   "min_dur": 5.5,
+   "blocks": [
+    {
+     "id": "flap-s14",
+     "src": "compositions/flaps/flap-s14.html",
+     "at": 0,
+     "dur": "scene",
+     "vars": {
+      "boardText": "2000  SVN",
+      "cellCount": 14,
+      "flipDuration": 0.05,
+      "cellStagger": 0.04,
+      "flapAlphabet": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,'-"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "yt_chapter": "Subversion: CVS done right"
+  },
+  {
+   "id": "s16",
+   "yt_chapter": "The distributed rebels"
+  },
+  {
+   "id": "s17",
+   "bare": true,
+   "min_dur": 5.5,
+   "blocks": [
+    {
+     "id": "flap-s17",
+     "src": "compositions/flaps/flap-s17.html",
+     "at": 0,
+     "dur": "scene",
+     "vars": {
+      "boardText": "2002  LINUX",
+      "cellCount": 14,
+      "flipDuration": 0.05,
+      "cellStagger": 0.04,
+      "flapAlphabet": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,'-"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "yt_chapter": "Linux on BitKeeper"
+  },
+  {
+   "id": "s19",
+   "yt_chapter": "The break"
+  },
+  {
+   "id": "s20",
+   "bare": true,
+   "min_dur": 5.5,
+   "blocks": [
+    {
+     "id": "flap-s20",
+     "src": "compositions/flaps/flap-s20.html",
+     "at": 0,
+     "dur": "scene",
+     "vars": {
+      "boardText": "APRIL 2005",
+      "cellCount": 14,
+      "flipDuration": 0.05,
+      "cellStagger": 0.04,
+      "flapAlphabet": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,'-"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "yt_chapter": "Git is born"
+  },
+  {
+   "id": "s22",
+   "yt_chapter": "Why it looked like that"
+  },
+  {
+   "id": "s23",
+   "yt_chapter": "The distributed wars"
+  },
+  {
+   "id": "s24",
+   "bare": true,
+   "min_dur": 5.5,
+   "blocks": [
+    {
+     "id": "flap-s24",
+     "src": "compositions/flaps/flap-s24.html",
+     "at": 0,
+     "dur": "scene",
+     "vars": {
+      "boardText": "2008  GITHUB",
+      "cellCount": 14,
+      "flipDuration": 0.05,
+      "cellStagger": 0.04,
+      "flapAlphabet": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,'-"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s25",
+   "yt_chapter": "Pull requests change everything"
+  },
+  {
+   "id": "s26",
+   "yt_chapter": "Git everywhere"
+  },
+  {
+   "id": "s27",
+   "yt_chapter": "The twist"
+  },
+  {
+   "id": "s28",
+   "yt_chapter": "How we got here"
+  }
+ ]
+}

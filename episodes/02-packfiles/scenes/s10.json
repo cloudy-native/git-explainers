@@ -1,0 +1,127 @@
+{
+ "els": [
+  {
+   "type": "dag",
+   "r": 30,
+   "nodes": [
+    {
+     "id": "v0",
+     "x": 300,
+     "y": 420,
+     "label": "v36",
+     "sub": "delta",
+     "tone": "tree",
+     "at": "Notice the direction",
+     "delay": 0.0,
+     "parents": [
+      "v1"
+     ],
+     "edge": "tree"
+    },
+    {
+     "id": "v1",
+     "x": 630,
+     "y": 420,
+     "label": "v37",
+     "sub": "delta",
+     "tone": "tree",
+     "at": "Notice the direction",
+     "delay": 0.12,
+     "parents": [
+      "v2"
+     ],
+     "edge": "tree"
+    },
+    {
+     "id": "v2",
+     "x": 960,
+     "y": 420,
+     "label": "v38",
+     "sub": "delta",
+     "tone": "tree",
+     "at": "Notice the direction",
+     "delay": 0.24,
+     "parents": [
+      "v3"
+     ],
+     "edge": "tree"
+    },
+    {
+     "id": "v3",
+     "x": 1290,
+     "y": 420,
+     "label": "v39",
+     "sub": "delta",
+     "tone": "tree",
+     "at": "Notice the direction",
+     "delay": 0.36,
+     "parents": [
+      "v4"
+     ],
+     "edge": "tree"
+    },
+    {
+     "id": "v4",
+     "x": 1620,
+     "y": 420,
+     "label": "v40",
+     "sub": "stored whole",
+     "tone": "blob",
+     "at": "Notice the direction",
+     "delay": 0.48
+    }
+   ],
+   "refs": [
+    {
+     "name": "newest",
+     "node": "v4",
+     "tone": "blob",
+     "at": "The newest version is stored"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 300,
+   "y": 300,
+   "w": 1320,
+   "align": "center",
+   "size": 26,
+   "font": "mono",
+   "color": "tree",
+   "text": "older versions point forward to newer bases →",
+   "at": "older versions are deltas"
+  },
+  {
+   "type": "split",
+   "y": 590,
+   "h": 220,
+   "at": "You might expect",
+   "left": {
+    "title": "you'd expect",
+    "lines": [
+     "oldest whole,",
+     "newer = deltas"
+    ],
+    "tone": "muted",
+    "at": "You might expect"
+   },
+   "right": {
+    "title": "git does",
+    "lines": [
+     "newest whole,",
+     "older = deltas"
+    ],
+    "tone": "tree",
+    "at": "Git usually does the opposite"
+   }
+  },
+  {
+   "type": "statement",
+   "y": 180,
+   "size": 40,
+   "text": "The version you need most is the *fastest* to get.",
+   "at": "Because you read recent"
+  }
+ ]
+}

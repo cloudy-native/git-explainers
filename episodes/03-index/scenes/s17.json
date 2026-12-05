@@ -1,0 +1,147 @@
+{
+ "els": [
+  {
+   "type": "dag",
+   "r": 26,
+   "nodes": [
+    {
+     "id": "a",
+     "x": 360,
+     "y": 250,
+     "label": "3156463",
+     "sub": "v1",
+     "at": 0.3
+    },
+    {
+     "id": "b",
+     "x": 700,
+     "y": 250,
+     "label": "37ed8e2",
+     "sub": "v2",
+     "parents": [
+      "a"
+     ],
+     "at": 0.3,
+     "dim": "The branch moves back"
+    }
+   ],
+   "refs": [
+    {
+     "name": "main",
+     "node": "b",
+     "at": 0.4,
+     "moves": [
+      {
+       "node": "a",
+       "at": "The branch moves back"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "matrix",
+   "x": 880,
+   "y": 160,
+   "label_w": 150,
+   "rh": 96,
+   "size": 28,
+   "at": 0.3,
+   "cols": [
+    {
+     "title": "HEAD",
+     "tone": "commit",
+     "w": 250
+    },
+    {
+     "title": "index",
+     "tone": "tree",
+     "w": 250
+    },
+    {
+     "title": "work",
+     "tone": "blob",
+     "w": 250
+    }
+   ],
+   "rows": [
+    "app.py"
+   ],
+   "cells": [
+    [
+     [
+      {
+       "text": "v2"
+      },
+      {
+       "text": "v1",
+       "tone": "commit",
+       "at": "The branch moves back"
+      }
+     ],
+     [
+      {
+       "text": "v2"
+      },
+      {
+       "text": "v1",
+       "tone": "tree",
+       "at": "The branch moves back"
+      }
+     ],
+     [
+      {
+       "text": "v2"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 450,
+   "w": 1600,
+   "size": 28,
+   "title": "~/reset-mixed",
+   "at": "The branch moves back",
+   "lines": [
+    {
+     "cmd": "git reset --mixed HEAD~1",
+     "at": "The branch moves back"
+    },
+    {
+     "cmd": "git log --oneline",
+     "at": "The branch moves back",
+     "delay": 0.9
+    },
+    {
+     "print": "3156463 v1",
+     "at": "The branch moves back",
+     "delay": 1.4
+    },
+    {
+     "cmd": "git status --short",
+     "at": "status shows it as modified"
+    },
+    {
+     "print": " M app.py",
+     "tone": "blob",
+     "at": "status shows it as modified",
+     "delay": 0.4
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 770,
+   "w": 1600,
+   "h": 70,
+   "size": 26,
+   "text": "your work is safe, just unstaged",
+   "tone": "blob",
+   "at": "Your work is safe"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+0:00 Welcome
+0:25 Forty versions of one file
+0:51 The loose-object bill
+1:21 Enter git gc
+1:48 The numbers
+2:10 Inside the pack folder
+2:38 The pack header
+3:04 Deltas
+3:35 Forty-four bytes
+4:00 Backwards on purpose
+4:24 Delta chains
+4:47 Choosing a base
+5:14 The index file
+5:44 Binary search
+6:10 At scale
+6:26 The reverse index
+6:50 The commit graph
+7:16 When gc runs
+7:40 Packs on the wire
+7:59 Partial clone
+8:22 Recap

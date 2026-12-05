@@ -1,0 +1,61 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 170,
+   "w": 1600,
+   "size": 26,
+   "title": "~/elsewhere",
+   "at": "Clone our demo",
+   "lines": [
+    {
+     "cmd": "git clone --filter=blob:none file://…/ep02",
+     "at": "Clone our demo"
+    },
+    {
+     "print": "in-pack: 80   size-pack: 12 KiB   promisor: yes",
+     "tone": "tree",
+     "at": "That is eighty objects"
+    }
+   ]
+  },
+  {
+   "type": "bars",
+   "x": 160,
+   "y": 400,
+   "w": 1600,
+   "max": 169.39999999999998,
+   "label_w": 380,
+   "rh": 70,
+   "gap": 30,
+   "rows": [
+    {
+     "label": "full clone",
+     "value": 121,
+     "text": "121 objects · 76 KiB",
+     "tone": "muted",
+     "at": "instead of one hundred"
+    },
+    {
+     "label": "blob:none",
+     "value": 80,
+     "text": "80 objects · 12 KiB",
+     "tone": "tree",
+     "at": "That is eighty objects"
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 660,
+   "w": 1600,
+   "h": 90,
+   "size": 30,
+   "text": "missing blobs: fetched the first time you need them",
+   "tone": "ref",
+   "at": "fetches each one the first"
+  }
+ ]
+}

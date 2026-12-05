@@ -1,0 +1,340 @@
+<template>
+<style>
+/* How Git Works: the "Plumbing" look.
+   Light and airy but low-glare: dim paper (never white), soft ink (never black), muted accents, no bright flashes.
+   Every git object type owns one colour: blob amber, tree teal, commit vermilion, tag violet, ref blue.
+   Inter for words, JetBrains Mono for hashes/paths/terminal, Playfair Display italic for the emphasised word.
+   Inlined into every scene by tools/build.py; rules on root.L or root.V (with the hash) apply to one format only. */
+#root {
+  --ground: #e5dfd2;
+  --paper: #ece6da;
+  --panel: #f1ece2;
+  --line: #d3cab8;
+  --ink: #2e323c;
+  --ink2: #4a4e58;
+  --muted: #625b4f;
+  --blob: #8a5a08;
+  --tree: #11655f;
+  --commit: #a83a22;
+  --tag: #6a52b0;
+  --ref: #2a5e88;
+  --sans: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --serif: "Playfair Display", serif;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+#root * {
+  box-sizing: border-box;
+}
+.abs {
+  position: absolute;
+}
+em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--commit);
+  letter-spacing: 0;
+}
+
+/* running header: a small branch glyph + series name; episode pill + scene title */
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 600 22px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tag b {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 19px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 19px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mark i {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+  margin-right: 6px;
+  background:
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 0 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 12px 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--tree) 4px, transparent 4.6px) 24px 0 / 10px 10px no-repeat;
+}
+#root .tag { left: 96px; top: 52px; }
+#root .mark { right: 96px; top: 62px; }
+/* labels, chips, panels, notes */
+.lbl {
+  position: absolute;
+  font: 600 22px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.panel {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(60, 50, 30, 0.08);
+}
+.note {
+  position: absolute;
+  font: 400 30px/1.35 var(--sans);
+  color: var(--ink);
+}
+
+/* git objects: a card with a coloured type tab */
+.obj {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #f3eee5;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(60, 50, 30, 0.09);
+}
+.objtype {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  font: 700 18px/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: #f3eee5;
+}
+.ficon {
+  display: inline-block;
+  height: 22px;
+  border: 2px solid;
+}
+.fguide {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  background: var(--line);
+}
+.term { background: #f4efe6; }
+.dagdot {
+  position: absolute;
+  border-radius: 50%;
+  border: 5px solid;
+}
+.refpill {
+  height: 44px;
+  border: 2px solid;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 22px/1 var(--mono);
+}
+.refstem {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+}
+
+/* bar chart rows */
+.bar-track {
+  position: absolute;
+  border-radius: 10px;
+  background: rgba(125, 118, 104, 0.12);
+}
+.bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px;
+  transform-origin: left center;
+}
+
+/* subtitles (drafts only until narration): soft paper pill, ink text */
+.sub {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0;
+}
+.sub span {
+  padding: 8px 20px;
+  border-radius: 10px;
+  background: rgba(241, 236, 226, 0.92);
+  box-shadow: 0 6px 18px rgba(60, 50, 30, 0.1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#root .sub {
+  left: 192px;
+  width: 1536px;
+  top: 880px;
+  height: 92px;
+  font: 500 34px/1.45 var(--sans);
+}
+/* ambient: a warm wash blooms behind each scene and breathes a little */
+.lvglow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(201, 138, 30, 0.09), rgba(201, 138, 30, 0) 62%); opacity: 0; pointer-events: none; }
+
+/* camera rig (build.py): three nested full-frame wrappers so entry/exit, drift and punch-ins never fight */
+.cam { position: absolute; inset: 0; }
+.yt-cm-defocus { position: absolute; inset: 0; pointer-events: none; opacity: 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%); }
+
+.d{opacity:0}
+</style>
+<div id="root" data-composition-id="s12" data-start="0" data-duration="24.46" data-width="1920" data-height="1080">
+<div class="mark" data-layout-ignore><i></i>How Git Works</div>
+<div class="tag"><b>Ep 01</b>A blob has no name</div>
+<div class="lvglow" id="s12-glow" style="left:260px;top:-160px;width:1400px;height:1400px"></div>
+<div class="cam" id="s12-cam"><div class="cam" id="s12-drift"><div class="cam" id="s12-punch">
+<div id="s12-e1" class="obj d" style="left:560px;top:190px;width:800px;height:195px;border-color:#8a5a08"><div class="abs" style="left:0;top:0;width:800px;height:58px;background:rgba(201,138,30,0.13);border-bottom:2px solid #8a5a08"></div><div class="abs objtype" style="left:20px;top:13px;background:#8a5a08">BLOB</div><div class="abs" style="left:130px;top:0;height:58px;display:flex;align-items:center;font:600 26px/1 var(--mono);color:#2e323c;white-space:nowrap">b376c99</div><div class="abs" style="left:22px;top:72px;font:500 26px/1.2 var(--mono);white-space:nowrap"><span id="s12-e1-h-a" style="font-weight:700;color:#8a5a08">b376c99</span><span id="s12-e1-h-b" style="color:#625b4f;font-weight:500">41fda362c8d2c5c8ddb35db3e0b003402</span></div><div id="s12-e1-l0" class="abs" style="left:22px;top:124px;width:756px;white-space:pre;overflow:hidden;font:400 34px/49px var(--mono);color:#2e323c"><span style="color:#a83a22">print</span>(<span style="color:#11655f">&#x27;hello&#x27;</span>)</div></div>
+<div id="s12-e2" class="chip d " style="left:160px;top:470px;width:360px;height:84px;font:600 32px/1.15 var(--mono);border-color:#a83a22;background:rgba(196,73,46,0.11);color:#a83a22;text-decoration:line-through;"><span>name</span></div>
+<div id="s12-e3" class="chip d " style="left:560px;top:470px;width:360px;height:84px;font:600 32px/1.15 var(--mono);border-color:#a83a22;background:rgba(196,73,46,0.11);color:#a83a22;text-decoration:line-through;"><span>folder</span></div>
+<div id="s12-e4" class="chip d " style="left:960px;top:470px;width:360px;height:84px;font:600 32px/1.15 var(--mono);border-color:#a83a22;background:rgba(196,73,46,0.11);color:#a83a22;text-decoration:line-through;"><span>permissions</span></div>
+<div id="s12-e5" class="chip d " style="left:1360px;top:470px;width:400px;height:84px;font:600 32px/1.15 var(--mono);border-color:#a83a22;background:rgba(196,73,46,0.11);color:#a83a22;text-decoration:line-through;"><span>modified date</span></div>
+<div id="s12-e6" class="note d" style="left:160px;top:620px;width:1600px;text-align:center;font:700 64px/1.15 var(--sans);letter-spacing:-0.02em;color:#2e323c">Just <em>bytes</em>.</div>
+<div id="s12-e7" class="note d" style="left:160px;top:620px;width:1600px;text-align:center;font:700 56px/1.15 var(--sans);letter-spacing:-0.02em;color:#2e323c"><span class="w" style="display:inline-block">So</span> <span class="w" style="display:inline-block">a</span> <span class="w" style="display:inline-block">rename</span> <span class="w" style="display:inline-block">doesn&#x27;t</span> <span class="w" style="display:inline-block">touch</span> <span class="w" style="display:inline-block">the</span> <span class="w" style="display:inline-block">blob.</span></div>
+</div></div></div><div class="yt-cm-defocus" id="s12-defocus"></div>
+<div class="sub" id="s12-sub0"><span>Here is the first surprise.</span></div>
+<div class="sub" id="s12-sub1"><span>A blob stores the contents of a file,</span></div>
+<div class="sub" id="s12-sub2"><span>and nothing else.</span></div>
+<div class="sub" id="s12-sub3"><span>Not its name, not its folder,</span></div>
+<div class="sub" id="s12-sub4"><span>not its permissions, not when it was changed. Just bytes.</span></div>
+<div class="sub" id="s12-sub5"><span>So where do file names live?</span></div>
+<div class="sub" id="s12-sub6"><span>Not in the blob, and that is exactly why a rename is free.</span></div>
+<div class="sub" id="s12-sub7"><span>The blob does not change when the name does.</span></div>
+<div class="sub" id="s12-sub8"><span>We need a second kind of object to hold the names.</span></div>
+</div>
+<script>
+
+const WORDS = ["Here", "is", "the", "first", "surprise.", "A", "blob", "stores", "the", "contents", "of", "a", "file,", "and", "nothing", "else.", "Not", "its", "name,", "not", "its", "folder,", "not", "its", "permissions,", "not", "when", "it", "was", "changed.", "Just", "bytes.", "So", "where", "do", "file", "names", "live?", "Not", "in", "the", "blob,", "and", "that", "is", "exactly", "why", "a", "rename", "is", "free.", "The", "blob", "does", "not", "change", "when", "the", "name", "does.", "We", "need", "a", "second", "kind", "of", "object", "to", "hold", "the", "names."];
+const WPS = 2.6;
+const WT = [0.46, 0.72, 1.0, 1.13, 1.54, 2.54, 2.56, 2.88, 3.39, 3.64, 4.3, 4.47, 4.62, 4.92, 5.2, 5.73, 6.14, 6.33, 6.68, 7.09, 7.31, 7.54, 8.21, 8.43, 8.58, 9.46, 9.62, 10.0, 10.07, 10.29, 10.86, 11.54, 12.42, 12.5, 12.96, 12.99, 13.27, 13.62, 14.18, 14.34, 14.52, 14.72, 15.16, 15.34, 15.58, 15.7, 16.25, 16.47, 16.54, 17.13, 17.37, 18.1, 18.23, 18.49, 18.75, 18.94, 19.33, 19.5, 19.79, 20.17, 20.62, 20.69, 20.96, 21.01, 21.39, 21.66, 21.79, 22.18, 22.31, 22.69, 22.77]; // real word start times from the narration, or null (then estimated from WPS)
+const LEAD = 0.4;
+const NORM = WORDS.map((w) => w.toLowerCase().replace(/[^a-z0-9']+/g, ""));
+function at(phrase, nth) {
+  const q = phrase.toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z0-9']+/g, "")).filter(Boolean);
+  let hit = 0;
+  for (let i = 0; i + q.length <= NORM.length; i++) {
+    let ok = true;
+    for (let j = 0; j < q.length; j++) if (NORM[i + j] !== q[j]) { ok = false; break; }
+    if (ok) { if (hit === (nth || 0)) return WT ? WT[i] : LEAD + i / WPS; hit++; }
+  }
+  throw new Error("cue not found in narration: " + phrase);
+}
+const tl = gsap.timeline({ paused: true });
+function show(sel, t, o) {
+  o = o || {};
+  return tl.fromTo(sel, { opacity: 0, y: o.y === undefined ? 18 : o.y, x: o.x || 0 },
+    { opacity: 1, y: 0, x: 0, duration: o.d || 0.5, ease: "power3.out" }, t);
+}
+function hide(sel, t, d) {
+  return tl.to(sel, { opacity: 0, duration: d || 0.4, ease: "power2.in" }, t);
+}
+// yt-camera-move (HyperFrames registry): punch-in / camera move on a wrapper, reset, and an edge-defocus pulse
+function ytCameraMove(tl, target, at, opts) {
+  opts = opts || {};
+  var dur = opts.dur === undefined ? 1.2 : opts.dur;
+  gsap.set(target, { transformPerspective: 1200, transformOrigin: opts.origin || "50% 50%" });
+  tl.to(target, { scale: 1 + (opts.zoom === undefined ? 0.11 : opts.zoom), x: opts.slideX || 0, y: opts.slideY || 0,
+    rotationX: opts.tilt || 0, rotationY: opts.pan || 0, rotation: opts.roll || 0, duration: dur, ease: opts.ease || "power2.inOut" }, at);
+}
+function ytCameraReset(tl, target, at, opts) {
+  opts = opts || {};
+  tl.to(target, { scale: 1, x: 0, y: 0, rotationX: 0, rotationY: 0, rotation: 0, duration: opts.dur === undefined ? 1.2 : opts.dur,
+    ease: opts.ease || "power2.inOut" }, at);
+}
+function ytDefocusPulse(tl, target, at, dur) {
+  dur = dur === undefined ? 1.2 : dur;
+  tl.to(target, { opacity: 1, duration: dur * 0.45, ease: "power2.out" }, at);
+  tl.to(target, { opacity: 0, duration: dur * 0.55, ease: "power2.in" }, at + dur * 0.45);
+}
+
+function decodeText(sel, finalText, t, dur) {
+  const el = document.querySelector(sel); const G = "0123456789abcdef"; const n = finalText.length; const p = { v: 0 };
+  tl.fromTo(p, { v: 0 }, { v: 1, duration: dur, ease: "none", onUpdate: () => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const f = 0.25 + 0.75 * i / Math.max(1, n - 1); const ch = finalText[i];
+      s += (p.v >= f || ch === " ") ? ch : G[(i * 7 + Math.floor(p.v * 48) + ch.charCodeAt(0)) % 16];
+    }
+    el.textContent = s; } }, t);
+}
+
+const DUR = 24.46;
+tl.fromTo("#s12-glow", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 1.6, ease: "sine.out" }, 0);
+tl.to("#s12-glow", { scale: 1.06, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 8 }, 1.6);
+tl.fromTo("#s12-cam", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0);
+tl.fromTo("#s12-drift", { scale: 1, x: 0 }, { scale: 1.035, x: -18, duration: DUR, ease: "sine.inOut" }, 0);
+tl.to("#s12-cam", { opacity: 0, scale: 1.2, filter: "blur(12px)", duration: 0.45, ease: "power2.in" }, DUR - 0.45);
+
+tl.fromTo("#s12-e1", { opacity: 0, x: 220 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, at("A blob stores the contents", 0));
+decodeText("#s12-e1-h-a", 'b376c99', (at("A blob stores the contents", 0)) + 0.2, 0.48);
+decodeText("#s12-e1-h-b", '41fda362c8d2c5c8ddb35db3e0b003402', (at("A blob stores the contents", 0)) + 0.2, 0.80);
+tl.fromTo("#s12-e1 [id^=s12-e1-l]", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out", stagger: 0.07 }, (at("A blob stores the contents", 0)) + 0.35);
+tl.fromTo("#s12-e2", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("Not its name", 0));
+tl.fromTo("#s12-e3", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("not its folder", 0));
+tl.fromTo("#s12-e4", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("not its permissions", 0));
+tl.fromTo("#s12-e5", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("not when it was changed", 0));
+tl.fromTo("#s12-e6", { opacity: 0, scale: 1.35, rotation: -2 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.2)" }, at("Just bytes", 0));
+tl.to("#s12-e6", { opacity: 0, scale: 0.96, filter: "blur(6px)", duration: 0.4, ease: "power2.in" }, at("Not in the blob", 0));
+tl.set("#s12-e7", { opacity: 1 }, at("Not in the blob", 0));
+tl.fromTo("#s12-e7 .w", { opacity: 0, x: 70, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out", stagger: 0.07 }, at("Not in the blob", 0));
+ytCameraMove(tl, "#s12-punch", at("exactly why a rename", 0), {"zoom": 0.07});
+ytDefocusPulse(tl, "#s12-defocus", at("exactly why a rename", 0), 1.2);
+
+tl.fromTo("#s12-sub0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 0.460);tl.to("#s12-sub0", { opacity: 0, duration: 0.12, ease: "none" }, 2.310);
+tl.fromTo("#s12-sub1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 2.540);tl.to("#s12-sub1", { opacity: 0, duration: 0.12, ease: "none" }, 4.750);
+tl.fromTo("#s12-sub2", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 4.920);tl.to("#s12-sub2", { opacity: 0, duration: 0.12, ease: "none" }, 5.910);
+tl.fromTo("#s12-sub3", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 6.140);tl.to("#s12-sub3", { opacity: 0, duration: 0.12, ease: "none" }, 7.990);
+tl.fromTo("#s12-sub4", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 8.210);tl.to("#s12-sub4", { opacity: 0, duration: 0.12, ease: "none" }, 12.190);
+tl.fromTo("#s12-sub5", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 12.420);tl.to("#s12-sub5", { opacity: 0, duration: 0.12, ease: "none" }, 13.950);
+tl.fromTo("#s12-sub6", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 14.180);tl.to("#s12-sub6", { opacity: 0, duration: 0.12, ease: "none" }, 17.870);
+tl.fromTo("#s12-sub7", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 18.100);tl.to("#s12-sub7", { opacity: 0, duration: 0.12, ease: "none" }, 20.390);
+tl.fromTo("#s12-sub8", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 20.620);tl.to("#s12-sub8", { opacity: 0, duration: 0.12, ease: "none" }, 23.010);
+tl.set({}, {}, DUR);
+window.__timelines["s12"] = tl;
+</script>
+</template>

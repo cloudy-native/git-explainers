@@ -1,0 +1,50 @@
+{
+ "els": [
+  {
+   "type": "cards",
+   "y": 180,
+   "h": 300,
+   "cols": 3,
+   "title_size": 40,
+   "sub_size": 26,
+   "items": [
+    {
+     "title": "git",
+     "lines": [
+      "fast",
+      "notoriously unfriendly",
+      "the kernel"
+     ],
+     "tone": "commit",
+     "at": "Git was fast"
+    },
+    {
+     "title": "Mercurial",
+     "lines": [
+      "friendlier",
+      "Python chose it (2009)",
+      "Mozilla"
+     ],
+     "tone": "tag",
+     "at": "Mercurial was friendlier"
+    },
+    {
+     "title": "Bazaar",
+     "lines": [
+      "backed by Canonical",
+      "Ubuntu's Launchpad"
+     ],
+     "tone": "blob",
+     "at": "Bazaar, backed by Canonical"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "y": 600,
+   "size": 52,
+   "text": "Blog posts. Flame wars. *Conference talks*.",
+   "at": "Developers argued about it"
+  }
+ ]
+}

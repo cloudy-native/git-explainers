@@ -1,0 +1,77 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 160,
+   "w": 1600,
+   "size": 25,
+   "title": "~/colors",
+   "at": "During a merge conflict",
+   "lines": [
+    {
+     "cmd": "git merge theirs",
+     "at": "During a merge conflict"
+    },
+    {
+     "print": "Auto-merging color.txt\nCONFLICT (content): Merge conflict in color.txt\nAutomatic merge failed; fix conflicts and then commit the result.",
+     "tone": "commit",
+     "at": "During a merge conflict",
+     "delay": 0.6
+    },
+    {
+     "cmd": "git ls-files --stage",
+     "at": "the index holds three versions"
+    },
+    {
+     "print": "100644 24560d9b8c9e940ee4b193aa7268f9164080def4 1\tcolor.txt\n100644 a9d1386a1d99728de010ad4044fb984886b57f33 2\tcolor.txt\n100644 a5b73ed2e94dafd12d02ab7b3ba3506cf8e642a2 3\tcolor.txt",
+     "at": "the index holds three versions",
+     "delay": 0.5
+    }
+   ]
+  },
+  {
+   "type": "strip",
+   "x": 160,
+   "y": 560,
+   "w": 500,
+   "h": 90,
+   "gap": 50,
+   "size": 28,
+   "tokens": [
+    "1 · common ancestor",
+    "2 · ours",
+    "3 · theirs"
+   ],
+   "tones": [
+    "muted",
+    "ref",
+    "commit"
+   ],
+   "at": "stage one is the common",
+   "stagger": 1.2
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 700,
+   "w": 760,
+   "h": 80,
+   "size": 28,
+   "text": "git status --short → UU color.txt",
+   "tone": "commit",
+   "at": "Status shows U U"
+  },
+  {
+   "type": "chip",
+   "x": 1000,
+   "y": 700,
+   "w": 760,
+   "h": 80,
+   "size": 28,
+   "text": "resolve + git add → one entry, stage 0",
+   "tone": "tree",
+   "at": "When you resolve the conflict"
+  }
+ ]
+}

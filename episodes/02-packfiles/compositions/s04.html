@@ -1,0 +1,815 @@
+<template>
+<style>
+/* How Git Works: the "Plumbing" look.
+   Light and airy but low-glare: dim paper (never white), soft ink (never black), muted accents, no bright flashes.
+   Every git object type owns one colour: blob amber, tree teal, commit vermilion, tag violet, ref blue.
+   Inter for words, JetBrains Mono for hashes/paths/terminal, Playfair Display italic for the emphasised word.
+   Inlined into every scene by tools/build.py; rules on root.L or root.V (with the hash) apply to one format only. */
+#root {
+  --ground: #e5dfd2;
+  --paper: #ece6da;
+  --panel: #f1ece2;
+  --line: #d3cab8;
+  --ink: #2e323c;
+  --ink2: #4a4e58;
+  --muted: #625b4f;
+  --blob: #8a5a08;
+  --tree: #11655f;
+  --commit: #a83a22;
+  --tag: #6a52b0;
+  --ref: #2a5e88;
+  --sans: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --serif: "Playfair Display", serif;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+#root * {
+  box-sizing: border-box;
+}
+.abs {
+  position: absolute;
+}
+em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--commit);
+  letter-spacing: 0;
+}
+
+/* running header: a small branch glyph + series name; episode pill + scene title */
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 600 22px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tag b {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 19px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 19px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mark i {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+  margin-right: 6px;
+  background:
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 0 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 12px 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--tree) 4px, transparent 4.6px) 24px 0 / 10px 10px no-repeat;
+}
+#root .tag { left: 96px; top: 52px; }
+#root .mark { right: 96px; top: 62px; }
+/* labels, chips, panels, notes */
+.lbl {
+  position: absolute;
+  font: 600 22px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.panel {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(60, 50, 30, 0.08);
+}
+.note {
+  position: absolute;
+  font: 400 30px/1.35 var(--sans);
+  color: var(--ink);
+}
+
+/* git objects: a card with a coloured type tab */
+.obj {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #f3eee5;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(60, 50, 30, 0.09);
+}
+.objtype {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  font: 700 18px/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: #f3eee5;
+}
+.ficon {
+  display: inline-block;
+  height: 22px;
+  border: 2px solid;
+}
+.fguide {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  background: var(--line);
+}
+.term { background: #f4efe6; }
+.dagdot {
+  position: absolute;
+  border-radius: 50%;
+  border: 5px solid;
+}
+.refpill {
+  height: 44px;
+  border: 2px solid;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 22px/1 var(--mono);
+}
+.refstem {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+}
+
+/* bar chart rows */
+.bar-track {
+  position: absolute;
+  border-radius: 10px;
+  background: rgba(125, 118, 104, 0.12);
+}
+.bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px;
+  transform-origin: left center;
+}
+
+/* subtitles (drafts only until narration): soft paper pill, ink text */
+.sub {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0;
+}
+.sub span {
+  padding: 8px 20px;
+  border-radius: 10px;
+  background: rgba(241, 236, 226, 0.92);
+  box-shadow: 0 6px 18px rgba(60, 50, 30, 0.1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#root .sub {
+  left: 192px;
+  width: 1536px;
+  top: 880px;
+  height: 92px;
+  font: 500 34px/1.45 var(--sans);
+}
+/* ambient: a warm wash blooms behind each scene and breathes a little */
+.lvglow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(201, 138, 30, 0.09), rgba(201, 138, 30, 0) 62%); opacity: 0; pointer-events: none; }
+
+/* camera rig (build.py): three nested full-frame wrappers so entry/exit, drift and punch-ins never fight */
+.cam { position: absolute; inset: 0; }
+.yt-cm-defocus { position: absolute; inset: 0; pointer-events: none; opacity: 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%); }
+
+.d{opacity:0}
+</style>
+<div data-hf-id="hf-q7ec" id="root" data-composition-id="s04" data-start="0" data-duration="26.51" data-width="1920" data-height="1080">
+<div data-hf-id="hf-np7y" class="mark" data-layout-ignore><i data-hf-id="hf-wt6k"></i>How Git Works</div>
+<div data-hf-id="hf-rl8o" class="tag"><b data-hf-id="hf-nx9y">Ep 02</b>Enter git gc</div>
+<div data-hf-id="hf-8kq6" class="lvglow" id="s04-glow" style="left:260px;top:-160px;width:1400px;height:1400px"></div>
+<div data-hf-id="hf-2kuo" class="cam" id="s04-cam"><div data-hf-id="hf-qnc8" class="cam" id="s04-drift"><div data-hf-id="hf-et2l" class="cam" id="s04-punch">
+<div data-hf-id="hf-kut3" id="s04-e1" class="note d" style="left:160px;top:160px;width:1600px;text-align:center;font:700 60px/1.15 var(--sans);letter-spacing:-0.02em;color:#2e323c"><span data-hf-id="hf-qy4p" class="w" style="display:inline-block">git</span> <span data-hf-id="hf-cev1" class="w" style="display:inline-block">gc:</span> <span data-hf-id="hf-migr" class="w" style="display:inline-block"><em data-hf-id="hf-tui0">garbage collect</em></span> <span data-hf-id="hf-q9ct" class="w" style="display:inline-block">(mostly</span> <span data-hf-id="hf-spdg" class="w" style="display:inline-block">tidying)</span></div>
+<div data-hf-id="hf-m4d3" id="s04-e2-pk" class="abs" style="left:344px;top:404px;width:1232px;height:68px;border-radius:16px;border:4px solid #2e323c;background:rgba(46,50,60,.06);opacity:0"></div>
+<div data-hf-id="hf-r634" id="s04-e2-c0" class="abs" style="left:160px;top:170px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-rhqo" id="s04-e2-c1" class="abs" style="left:1329px;top:277px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-guog" id="s04-e2-c2" class="abs" style="left:507px;top:238px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-t49j" id="s04-e2-c3" class="abs" style="left:1676px;top:346px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-pwgk" id="s04-e2-c4" class="abs" style="left:854px;top:306px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-u4vw" id="s04-e2-c5" class="abs" style="left:1569px;top:267px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-oozz" id="s04-e2-c6" class="abs" style="left:1201px;top:374px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-kg31" id="s04-e2-c7" class="abs" style="left:380px;top:335px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-xut6" id="s04-e2-c8" class="abs" style="left:1549px;top:442px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-mqvl" id="s04-e2-c9" class="abs" style="left:727px;top:403px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-p98o" id="s04-e2-c10" class="abs" style="left:1441px;top:364px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-v2zr" id="s04-e2-c11" class="abs" style="left:1074px;top:471px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-xuo2" id="s04-e2-c12" class="abs" style="left:252px;top:432px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-ti95" id="s04-e2-c13" class="abs" style="left:966px;top:392px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-m7tq" id="s04-e2-c14" class="abs" style="left:599px;top:500px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-7n3y" id="s04-e2-c15" class="abs" style="left:1314px;top:460px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-nq55" id="s04-e2-c16" class="abs" style="left:946px;top:568px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-zqxb" id="s04-e2-c17" class="abs" style="left:1661px;top:529px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-7ps5" id="s04-e2-c18" class="abs" style="left:839px;top:489px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-b9zs" id="s04-e2-c19" class="abs" style="left:472px;top:597px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-0hqa" id="s04-e2-c20" class="abs" style="left:1186px;top:557px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-700y" id="s04-e2-c21" class="abs" style="left:819px;top:181px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-ke0z" id="s04-e2-c22" class="abs" style="left:1533px;top:625px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-wnbc" id="s04-e2-c23" class="abs" style="left:711px;top:586px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-v0t1" id="s04-e2-c24" class="abs" style="left:344px;top:210px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-42ii" id="s04-e2-c25" class="abs" style="left:1059px;top:170px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-6how" id="s04-e2-c26" class="abs" style="left:237px;top:614px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-bbu2" id="s04-e2-c27" class="abs" style="left:1406px;top:238px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-ycmg" id="s04-e2-c28" class="abs" style="left:584px;top:199px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-fbc1" id="s04-e2-c29" class="abs" style="left:217px;top:306px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-nvjc" id="s04-e2-c30" class="abs" style="left:931px;top:267px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-n9wk" id="s04-e2-c31" class="abs" style="left:1645px;top:228px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-vozz" id="s04-e2-c32" class="abs" style="left:1278px;top:335px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-xx6a" id="s04-e2-c33" class="abs" style="left:456px;top:295px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-73ig" id="s04-e2-c34" class="abs" style="left:1171px;top:256px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-1fqw" id="s04-e2-c35" class="abs" style="left:804px;top:364px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-3a86" id="s04-e2-c36" class="abs" style="left:1518px;top:324px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-5jsr" id="s04-e2-c37" class="abs" style="left:1151px;top:432px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-1dbr" id="s04-e2-c38" class="abs" style="left:329px;top:393px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-ijgq" id="s04-e2-c39" class="abs" style="left:1043px;top:353px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-y7yd" id="s04-e2-c40" class="abs" style="left:676px;top:460px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-8b1c" id="s04-e2-c41" class="abs" style="left:1390px;top:421px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-0hrr" id="s04-e2-c42" class="abs" style="left:1023px;top:529px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-rzat" id="s04-e2-c43" class="abs" style="left:201px;top:489px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-1ura" id="s04-e2-c44" class="abs" style="left:916px;top:450px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-5p9s" id="s04-e2-c45" class="abs" style="left:549px;top:558px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-3ok0" id="s04-e2-c46" class="abs" style="left:1263px;top:518px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-h8y8" id="s04-e2-c47" class="abs" style="left:441px;top:478px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-jac8" id="s04-e2-c48" class="abs" style="left:1610px;top:586px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-0cui" id="s04-e2-c49" class="abs" style="left:788px;top:547px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-kz5t" id="s04-e2-c50" class="abs" style="left:421px;top:170px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-kvah" id="s04-e2-c51" class="abs" style="left:1135px;top:615px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-2yge" id="s04-e2-c52" class="abs" style="left:314px;top:575px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-qt39" id="s04-e2-c53" class="abs" style="left:1482px;top:199px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-o3jg" id="s04-e2-c54" class="abs" style="left:661px;top:643px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-l68c" id="s04-e2-c55" class="abs" style="left:294px;top:267px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-pbt1" id="s04-e2-c56" class="abs" style="left:1008px;top:228px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-tc8j" id="s04-e2-c57" class="abs" style="left:186px;top:188px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-sbgu" id="s04-e2-c58" class="abs" style="left:1355px;top:296px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-banp" id="s04-e2-c59" class="abs" style="left:533px;top:256px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-fgjb" id="s04-e2-c60" class="abs" style="left:1247px;top:217px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-3ow0" id="s04-e2-c61" class="abs" style="left:880px;top:324px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-nndq" id="s04-e2-c62" class="abs" style="left:1595px;top:285px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-xt0w" id="s04-e2-c63" class="abs" style="left:1228px;top:393px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-kafd" id="s04-e2-c64" class="abs" style="left:406px;top:353px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-h2f2" id="s04-e2-c65" class="abs" style="left:1120px;top:314px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-ah51" id="s04-e2-c66" class="abs" style="left:753px;top:421px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-nxmm" id="s04-e2-c67" class="abs" style="left:1467px;top:382px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-r0cz" id="s04-e2-c68" class="abs" style="left:645px;top:342px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-40rs" id="s04-e2-c69" class="abs" style="left:278px;top:450px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-u834" id="s04-e2-c70" class="abs" style="left:993px;top:411px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-sgqi" id="s04-e2-c71" class="abs" style="left:625px;top:518px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-4zcy" id="s04-e2-c72" class="abs" style="left:1340px;top:479px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-smq0" id="s04-e2-c73" class="abs" style="left:518px;top:439px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-gqd0" id="s04-e2-c74" class="abs" style="left:1687px;top:547px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-a0mo" id="s04-e2-c75" class="abs" style="left:865px;top:507px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-sb32" id="s04-e2-c76" class="abs" style="left:498px;top:615px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-x0ub" id="s04-e2-c77" class="abs" style="left:1212px;top:576px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-q8go" id="s04-e2-c78" class="abs" style="left:390px;top:536px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-h1hy" id="s04-e2-c79" class="abs" style="left:1559px;top:644px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-ervb" id="s04-e2-c80" class="abs" style="left:738px;top:604px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-p8qg" id="s04-e2-c81" class="abs" style="left:1452px;top:565px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-zbyv" id="s04-e2-c82" class="abs" style="left:1085px;top:188px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-qx3t" id="s04-e2-c83" class="abs" style="left:263px;top:633px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-31n3" id="s04-e2-c84" class="abs" style="left:1432px;top:257px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-uu04" id="s04-e2-c85" class="abs" style="left:610px;top:217px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-altj" id="s04-e2-c86" class="abs" style="left:1324px;top:178px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-fdwy" id="s04-e2-c87" class="abs" style="left:957px;top:285px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-gxub" id="s04-e2-c88" class="abs" style="left:1671px;top:246px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-t9hz" id="s04-e2-c89" class="abs" style="left:850px;top:206px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-wgt7" id="s04-e2-c90" class="abs" style="left:483px;top:314px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-za6u" id="s04-e2-c91" class="abs" style="left:1197px;top:275px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-85b2" id="s04-e2-c92" class="abs" style="left:830px;top:382px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-4fyr" id="s04-e2-c93" class="abs" style="left:1544px;top:343px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-52aq" id="s04-e2-c94" class="abs" style="left:722px;top:303px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-spmk" id="s04-e2-c95" class="abs" style="left:355px;top:411px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-jgj7" id="s04-e2-c96" class="abs" style="left:1069px;top:371px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-79ov" id="s04-e2-c97" class="abs" style="left:702px;top:479px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-2d34" id="s04-e2-c98" class="abs" style="left:1416px;top:440px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-i3a0" id="s04-e2-c99" class="abs" style="left:595px;top:400px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-6n80" id="s04-e2-c100" class="abs" style="left:228px;top:508px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-wulq" id="s04-e2-c101" class="abs" style="left:942px;top:468px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-6eur" id="s04-e2-c102" class="abs" style="left:1656px;top:429px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-38r6" id="s04-e2-c103" class="abs" style="left:1289px;top:536px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-fq57" id="s04-e2-c104" class="abs" style="left:467px;top:497px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-7w32" id="s04-e2-c105" class="abs" style="left:1636px;top:605px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-4yc2" id="s04-e2-c106" class="abs" style="left:814px;top:565px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-rwhf" id="s04-e2-c107" class="abs" style="left:1529px;top:526px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-jyyv" id="s04-e2-c108" class="abs" style="left:1161px;top:633px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-cgkt" id="s04-e2-c109" class="abs" style="left:340px;top:594px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-0lu8" id="s04-e2-c110" class="abs" style="left:1509px;top:217px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-s23b" id="s04-e2-c111" class="abs" style="left:687px;top:178px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-gx11" id="s04-e2-c112" class="abs" style="left:1401px;top:623px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-jc0s" id="s04-e2-c113" class="abs" style="left:1034px;top:246px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-l3h7" id="s04-e2-c114" class="abs" style="left:212px;top:207px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-lnhi" id="s04-e2-c115" class="abs" style="left:926px;top:651px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-lkhi" id="s04-e2-c116" class="abs" style="left:559px;top:275px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-sjfk" id="s04-e2-c117" class="abs" style="left:1274px;top:235px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-y5ox" id="s04-e2-c118" class="abs" style="left:906px;top:343px;width:64px;height:36px;border-radius:7px;background:rgba(31,127,121,0.11);border:2px solid #11655f;opacity:0"></div>
+<div data-hf-id="hf-qcgr" id="s04-e2-c119" class="abs" style="left:1621px;top:304px;width:64px;height:36px;border-radius:7px;background:rgba(201,138,30,0.13);border:2px solid #8a5a08;opacity:0"></div>
+<div data-hf-id="hf-xgnj" id="s04-e2-c120" class="abs" style="left:799px;top:264px;width:64px;height:36px;border-radius:7px;background:rgba(196,73,46,0.11);border:2px solid #a83a22;opacity:0"></div>
+<div data-hf-id="hf-geo0" id="s04-e3" class="note d" style="left:360px;top:500px;width:1200px;text-align:center;font-family:var(--mono);font-weight:400;font-size:30px;color:#2e323c">pack-….pack</div>
+<div data-hf-id="hf-8dd4" id="s04-e4" class="panel d term" style="left:160px;top:200px;width:760px;height:445px;overflow:hidden;"><div data-hf-id="hf-443i" class="abs" style="left:0;top:0;width:760px;height:50px;background:#e9e2d5;border-bottom:2px solid #d3cab8"></div><div data-hf-id="hf-phbb" class="abs" style="left:20px;top:19px;width:12px;height:12px;border-radius:50%;background:#d9826f"></div><div data-hf-id="hf-ldq6" class="abs" style="left:40px;top:19px;width:12px;height:12px;border-radius:50%;background:#d8b25c"></div><div data-hf-id="hf-tk4v" class="abs" style="left:60px;top:19px;width:12px;height:12px;border-radius:50%;background:#8fb487"></div><div data-hf-id="hf-wp19" class="abs" style="left:96px;top:0;height:50px;display:flex;align-items:center;font:500 20px/1 var(--mono);color:#625b4f">after gc</div><div data-hf-id="hf-0e19" id="s04-e4-r0" class="abs" style="left:24px;top:72px;white-space:pre;font:500 26px/39px var(--mono);color:#2e323c"><span data-hf-id="hf-4zms" style="color:#11655f;font-weight:700">$ </span><span data-hf-id="hf-oy0l" style="color:#a83a22">git</span> gc &amp;&amp; <span data-hf-id="hf-s9yh" style="color:#a83a22">git</span> count-objects -vH</div><div data-hf-id="hf-vn1j" id="s04-e4-r1" class="abs" style="left:24px;top:111px;width:712px;white-space:pre;overflow:hidden;font:400 26px/39px var(--mono);color:#4a4e58;">count: 0</div><div data-hf-id="hf-x67w" id="s04-e4-r2" class="abs" style="left:24px;top:150px;width:712px;white-space:pre;overflow:hidden;font:400 26px/39px var(--mono);color:#4a4e58;">size: 0 bytes</div><div data-hf-id="hf-rjw0" id="s04-e4-r3" class="abs" style="left:24px;top:189px;width:712px;white-space:pre;overflow:hidden;font:400 26px/39px var(--mono);color:#4a4e58;">in-pack: 121</div><div data-hf-id="hf-ah91" id="s04-e4-r4" class="abs" style="left:24px;top:228px;width:712px;white-space:pre;overflow:hidden;font:400 26px/39px var(--mono);color:#4a4e58;">packs: 1</div><div data-hf-id="hf-gx0b" id="s04-e4-r5" class="abs" style="left:24px;top:267px;width:712px;white-space:pre;overflow:hidden;font:400 26px/39px var(--mono);color:#4a4e58;">size-pack: 76.21 KiB</div><div data-hf-id="hf-1jt3" id="s04-e4-r6" class="abs" style="left:24px;top:306px;width:712px;white-space:pre;overflow:hidden;font:400 26px/39px var(--mono);color:#4a4e58;">prune-packable: 0</div><div data-hf-id="hf-66cg" id="s04-e4-r7" class="abs" style="left:24px;top:345px;width:712px;white-space:pre;overflow:hidden;font:400 26px/39px var(--mono);color:#4a4e58;">garbage: 0</div><div data-hf-id="hf-f7on" id="s04-e4-r8" class="abs" style="left:24px;top:384px;width:712px;white-space:pre;overflow:hidden;font:400 26px/39px var(--mono);color:#4a4e58;">size-garbage: 0 bytes</div></div>
+<div data-hf-id="hf-ez7x" id="s04-e5" class="abs d" style="left:1000px;top:240px;width:760px;text-align:center"><div data-hf-id="hf-75x0" style="font:700 150px/1 var(--sans);letter-spacing:-0.03em;color:#11655f;white-space:nowrap"><span data-hf-id="hf-374o" id="s04-e5-n">76</span> KiB</div><div data-hf-id="hf-gjyd" style="margin-top:18px;font:500 28px/1.3 var(--mono);letter-spacing:0.06em;color:#625b4f">ONE PACK, 121 OBJECTS</div></div>
+<div data-hf-id="hf-immw" id="s04-e6" class="note d" style="left:1000px;top:560px;width:760px;text-align:center;font:700 44px/1.15 var(--sans);letter-spacing:-0.02em;color:#2e323c"><span data-hf-id="hf-pu0f" class="w" style="display:inline-block">~1.9</span> <span data-hf-id="hf-e8y1" class="w" style="display:inline-block">MiB</span> <span data-hf-id="hf-mlhn" class="w" style="display:inline-block">→</span> <span data-hf-id="hf-ognq" class="w" style="display:inline-block">76</span> <span data-hf-id="hf-0fjp" class="w" style="display:inline-block">KiB,</span><br data-hf-id="hf-x5px"><span data-hf-id="hf-qchn" class="w" style="display:inline-block"><em data-hf-id="hf-plku">nothing lost</em></span><span data-hf-id="hf-c85r" class="w" style="display:inline-block">.</span></div>
+</div></div></div><div data-hf-id="hf-cl99" class="yt-cm-defocus" id="s04-defocus"></div>
+
+</div>
+<script>
+
+const WORDS = ["Now", "run", "git", "gc,", "short", "for", "garbage", "collect,", "though", "most", "of", "its", "work", "is", "tidying,", "not", "throwing", "away.", "All", "one", "hundred", "twenty", "one", "loose", "objects", "are", "gathered", "up", "and", "written", "into", "a", "single", "file", "called", "a", "packfile.", "Count", "again:", "zero", "loose", "objects,", "one", "hundred", "twenty", "one", "in", "one", "pack,", "and", "the", "pack", "is", "seventy", "six", "kilobytes.", "From", "almost", "two", "megabytes", "down", "to", "seventy", "six", "kilobytes,", "with", "nothing", "lost."];
+const WPS = 2.6;
+const WT = [0.41, 0.7, 1.0, 1.4, 1.5, 2.01, 2.31, 3.05, 3.86, 4.07, 4.23, 4.39, 4.61, 5.02, 5.06, 5.86, 5.93, 6.4, 7.41, 7.63, 7.764, 8.032, 8.266, 8.4, 8.72, 9.25, 9.49, 10.16, 10.26, 10.85, 11.03, 11.34, 11.44, 11.87, 12.4, 12.94, 12.99, 14.41, 14.81, 15.4, 15.71, 16.12, 16.86, 16.968, 17.183, 17.372, 17.48, 17.86, 18.01, 18.6, 18.98, 19.22, 19.57, 19.86, 20.253, 20.45, 21.41, 21.66, 22.01, 22.4, 22.84, 23.1, 23.21, 23.503, 23.65, 24.39, 24.85, 25.61]; // real word start times from the narration, or null (then estimated from WPS)
+const LEAD = 0.4;
+const NORM = WORDS.map((w) => w.toLowerCase().replace(/[^a-z0-9']+/g, ""));
+function at(phrase, nth) {
+  const q = phrase.toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z0-9']+/g, "")).filter(Boolean);
+  let hit = 0;
+  for (let i = 0; i + q.length <= NORM.length; i++) {
+    let ok = true;
+    for (let j = 0; j < q.length; j++) if (NORM[i + j] !== q[j]) { ok = false; break; }
+    if (ok) { if (hit === (nth || 0)) return WT ? WT[i] : LEAD + i / WPS; hit++; }
+  }
+  throw new Error("cue not found in narration: " + phrase);
+}
+const tl = gsap.timeline({ paused: true });
+function show(sel, t, o) {
+  o = o || {};
+  return tl.fromTo(sel, { opacity: 0, y: o.y === undefined ? 18 : o.y, x: o.x || 0 },
+    { opacity: 1, y: 0, x: 0, duration: o.d || 0.5, ease: "power3.out" }, t);
+}
+function hide(sel, t, d) {
+  return tl.to(sel, { opacity: 0, duration: d || 0.4, ease: "power2.in" }, t);
+}
+// yt-camera-move (HyperFrames registry): punch-in / camera move on a wrapper, reset, and an edge-defocus pulse
+function ytCameraMove(tl, target, at, opts) {
+  opts = opts || {};
+  var dur = opts.dur === undefined ? 1.2 : opts.dur;
+  gsap.set(target, { transformPerspective: 1200, transformOrigin: opts.origin || "50% 50%" });
+  tl.to(target, { scale: 1 + (opts.zoom === undefined ? 0.11 : opts.zoom), x: opts.slideX || 0, y: opts.slideY || 0,
+    rotationX: opts.tilt || 0, rotationY: opts.pan || 0, rotation: opts.roll || 0, duration: dur, ease: opts.ease || "power2.inOut" }, at);
+}
+function ytCameraReset(tl, target, at, opts) {
+  opts = opts || {};
+  tl.to(target, { scale: 1, x: 0, y: 0, rotationX: 0, rotationY: 0, rotation: 0, duration: opts.dur === undefined ? 1.2 : opts.dur,
+    ease: opts.ease || "power2.inOut" }, at);
+}
+function ytDefocusPulse(tl, target, at, dur) {
+  dur = dur === undefined ? 1.2 : dur;
+  tl.to(target, { opacity: 1, duration: dur * 0.45, ease: "power2.out" }, at);
+  tl.to(target, { opacity: 0, duration: dur * 0.55, ease: "power2.in" }, at + dur * 0.45);
+}
+
+function decodeText(sel, finalText, t, dur) {
+  const el = document.querySelector(sel); const G = "0123456789abcdef"; const n = finalText.length; const p = { v: 0 };
+  tl.fromTo(p, { v: 0 }, { v: 1, duration: dur, ease: "none", onUpdate: () => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const f = 0.25 + 0.75 * i / Math.max(1, n - 1); const ch = finalText[i];
+      s += (p.v >= f || ch === " ") ? ch : G[(i * 7 + Math.floor(p.v * 48) + ch.charCodeAt(0)) % 16];
+    }
+    el.textContent = s; } }, t);
+}
+
+const DUR = 26.51;
+tl.fromTo("#s04-glow", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 1.6, ease: "sine.out" }, 0);
+tl.to("#s04-glow", { scale: 1.06, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 9 }, 1.6);
+tl.fromTo("#s04-cam", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0);
+tl.fromTo("#s04-drift", { scale: 1, x: 0 }, { scale: 1.035, x: -18, duration: DUR, ease: "sine.inOut" }, 0);
+tl.to("#s04-cam", { opacity: 0, scale: 1.2, filter: "blur(12px)", duration: 0.45, ease: "power2.in" }, DUR - 0.45);
+
+tl.set("#s04-e1", { opacity: 1 }, at("Now run git gc", 0));
+tl.fromTo("#s04-e1 .w", { opacity: 0, x: 70, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out", stagger: 0.07 }, at("Now run git gc", 0));
+tl.to("#s04-e1", { opacity: 0, scale: 0.96, filter: "blur(6px)", duration: 0.4, ease: "power2.in" }, at("All one hundred twenty one", 0));
+tl.fromTo("#s04-e2-c0", { opacity: 0, scale: 0.96, rotation: -30, z: 0 }, { opacity: 0.59, scale: 0.60, rotation: -30, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.00);
+tl.to("#s04-e2-c0", { y: "+=-15", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c0", { x: 200, y: 250, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.000);
+tl.fromTo("#s04-e2-c1", { opacity: 0, scale: 1.18, rotation: -19, z: 0 }, { opacity: 0.64, scale: 0.74, rotation: -19, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.01);
+tl.to("#s04-e2-c1", { y: "+=-15", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c1", { x: -936, y: 143, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.006);
+tl.fromTo("#s04-e2-c2", { opacity: 0, scale: 1.05, rotation: -24, z: 0 }, { opacity: 0.61, scale: 0.66, rotation: -24, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.02);
+tl.to("#s04-e2-c2", { y: "+=13", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c2", { x: -82, y: 182, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.012);
+tl.fromTo("#s04-e2-c3", { opacity: 0, scale: 1.27, rotation: -12, z: 0 }, { opacity: 0.67, scale: 0.79, rotation: -12, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.03);
+tl.to("#s04-e2-c3", { y: "+=13", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c3", { x: -1219, y: 74, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.018);
+tl.fromTo("#s04-e2-c4", { opacity: 0, scale: 1.14, rotation: -17, z: 0 }, { opacity: 0.63, scale: 0.71, rotation: -17, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.04);
+tl.to("#s04-e2-c4", { y: "+=11", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c4", { x: -364, y: 114, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.024);
+tl.fromTo("#s04-e2-c5", { opacity: 0, scale: 1.00, rotation: -21, z: 0 }, { opacity: 0.60, scale: 0.62, rotation: -21, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.05);
+tl.to("#s04-e2-c5", { y: "+=9", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c5", { x: -1046, y: 153, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.030);
+tl.fromTo("#s04-e2-c6", { opacity: 0, scale: 1.23, rotation: -10, z: 0 }, { opacity: 0.66, scale: 0.77, rotation: -10, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.06);
+tl.to("#s04-e2-c6", { y: "+=9", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c6", { x: -647, y: 46, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.036);
+tl.fromTo("#s04-e2-c7", { opacity: 0, scale: 1.09, rotation: -14, z: 0 }, { opacity: 0.62, scale: 0.68, rotation: -14, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.07);
+tl.to("#s04-e2-c7", { y: "+=7", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c7", { x: 207, y: 85, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.042);
+tl.fromTo("#s04-e2-c8", { opacity: 0, scale: 1.32, rotation: -3, z: 0 }, { opacity: 0.68, scale: 0.82, rotation: -3, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.08);
+tl.to("#s04-e2-c8", { y: "+=8", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c8", { x: -929, y: -22, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.048);
+tl.fromTo("#s04-e2-c9", { opacity: 0, scale: 1.18, rotation: -7, z: 0 }, { opacity: 0.64, scale: 0.74, rotation: -7, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.09);
+tl.to("#s04-e2-c9", { y: "+=6", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c9", { x: -75, y: 17, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.054);
+tl.fromTo("#s04-e2-c10", { opacity: 0, scale: 1.05, rotation: -12, z: 0 }, { opacity: 0.61, scale: 0.66, rotation: -12, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.10);
+tl.to("#s04-e2-c10", { y: "+=4", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c10", { x: -757, y: 56, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.060);
+tl.fromTo("#s04-e2-c11", { opacity: 0, scale: 1.27, rotation: 0, z: 0 }, { opacity: 0.67, scale: 0.79, rotation: 0, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.11);
+tl.to("#s04-e2-c11", { y: "+=4", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c11", { x: -357, y: -51, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.066);
+tl.fromTo("#s04-e2-c12", { opacity: 0, scale: 1.14, rotation: -5, z: 0 }, { opacity: 0.63, scale: 0.71, rotation: -5, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.12);
+tl.to("#s04-e2-c12", { y: "+=2", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c12", { x: 497, y: -12, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.072);
+tl.fromTo("#s04-e2-c13", { opacity: 0, scale: 1.00, rotation: -9, z: 0 }, { opacity: 0.60, scale: 0.62, rotation: -9, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.13);
+tl.to("#s04-e2-c13", { y: "+=0", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c13", { x: -185, y: 28, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.078);
+tl.fromTo("#s04-e2-c14", { opacity: 0, scale: 1.23, rotation: 2, z: 0 }, { opacity: 0.66, scale: 0.77, rotation: 2, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.14);
+tl.to("#s04-e2-c14", { y: "+=0", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c14", { x: 215, y: -80, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.084);
+tl.fromTo("#s04-e2-c15", { opacity: 0, scale: 1.09, rotation: -2, z: 0 }, { opacity: 0.62, scale: 0.68, rotation: -2, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.15);
+tl.to("#s04-e2-c15", { y: "+=-2", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c15", { x: -467, y: -40, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.090);
+tl.fromTo("#s04-e2-c16", { opacity: 0, scale: 1.32, rotation: 9, z: 0 }, { opacity: 0.68, scale: 0.82, rotation: 9, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.16);
+tl.to("#s04-e2-c16", { y: "+=-1", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c16", { x: -67, y: -148, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.096);
+tl.fromTo("#s04-e2-c17", { opacity: 0, scale: 1.19, rotation: 4, z: 0 }, { opacity: 0.65, scale: 0.74, rotation: 4, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.17);
+tl.to("#s04-e2-c17", { y: "+=-3", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c17", { x: -749, y: -109, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.102);
+tl.fromTo("#s04-e2-c18", { opacity: 0, scale: 1.05, rotation: 0, z: 0 }, { opacity: 0.61, scale: 0.66, rotation: 0, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.18);
+tl.to("#s04-e2-c18", { y: "+=-5", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c18", { x: 105, y: -69, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.108);
+tl.fromTo("#s04-e2-c19", { opacity: 0, scale: 1.28, rotation: 11, z: 0 }, { opacity: 0.67, scale: 0.80, rotation: 11, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.19);
+tl.to("#s04-e2-c19", { y: "+=-5", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c19", { x: 505, y: -177, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.114);
+tl.fromTo("#s04-e2-c20", { opacity: 0, scale: 1.14, rotation: 7, z: 0 }, { opacity: 0.63, scale: 0.71, rotation: 7, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.20);
+tl.to("#s04-e2-c20", { y: "+=-7", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c20", { x: -177, y: -137, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.120);
+tl.fromTo("#s04-e2-c21", { opacity: 0, scale: 1.37, rotation: 18, z: 0 }, { opacity: 0.69, scale: 0.86, rotation: 18, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.21);
+tl.to("#s04-e2-c21", { y: "+=-7", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c21", { x: 222, y: 239, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.126);
+tl.fromTo("#s04-e2-c22", { opacity: 0, scale: 1.23, rotation: 14, z: 0 }, { opacity: 0.66, scale: 0.77, rotation: 14, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.22);
+tl.to("#s04-e2-c22", { y: "+=-9", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c22", { x: -459, y: -205, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.132);
+tl.fromTo("#s04-e2-c23", { opacity: 0, scale: 1.10, rotation: 9, z: 0 }, { opacity: 0.63, scale: 0.69, rotation: 9, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.23);
+tl.to("#s04-e2-c23", { y: "+=-11", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c23", { x: 395, y: -166, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.138);
+tl.fromTo("#s04-e2-c24", { opacity: 0, scale: 1.32, rotation: 21, z: 0 }, { opacity: 0.68, scale: 0.82, rotation: 21, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.24);
+tl.to("#s04-e2-c24", { y: "+=-10", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c24", { x: 794, y: 210, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.144);
+tl.fromTo("#s04-e2-c25", { opacity: 0, scale: 1.19, rotation: 16, z: 0 }, { opacity: 0.65, scale: 0.74, rotation: 16, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.25);
+tl.to("#s04-e2-c25", { y: "+=-12", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c25", { x: 113, y: 250, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.150);
+tl.fromTo("#s04-e2-c26", { opacity: 0, scale: 1.05, rotation: 12, z: 0 }, { opacity: 0.61, scale: 0.66, rotation: 12, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.26);
+tl.to("#s04-e2-c26", { y: "+=-14", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c26", { x: 967, y: -194, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.156);
+tl.fromTo("#s04-e2-c27", { opacity: 0, scale: 1.28, rotation: 23, z: 0 }, { opacity: 0.67, scale: 0.80, rotation: 23, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.27);
+tl.to("#s04-e2-c27", { y: "+=-14", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c27", { x: -170, y: 182, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.162);
+tl.fromTo("#s04-e2-c28", { opacity: 0, scale: 1.14, rotation: 19, z: 0 }, { opacity: 0.63, scale: 0.71, rotation: 19, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.28);
+tl.to("#s04-e2-c28", { y: "+=14", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c28", { x: 685, y: 221, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.168);
+tl.fromTo("#s04-e2-c29", { opacity: 0, scale: 1.37, rotation: -30, z: 0 }, { opacity: 0.69, scale: 0.86, rotation: -30, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.29);
+tl.to("#s04-e2-c29", { y: "+=14", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c29", { x: 1084, y: 114, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.174);
+tl.fromTo("#s04-e2-c30", { opacity: 0, scale: 1.23, rotation: 26, z: 0 }, { opacity: 0.66, scale: 0.77, rotation: 26, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.30);
+tl.to("#s04-e2-c30", { y: "+=12", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c30", { x: 402, y: 153, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.180);
+tl.fromTo("#s04-e2-c31", { opacity: 0, scale: 1.10, rotation: 21, z: 0 }, { opacity: 0.63, scale: 0.69, rotation: 21, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.31);
+tl.to("#s04-e2-c31", { y: "+=10", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c31", { x: -280, y: 192, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.186);
+tl.fromTo("#s04-e2-c32", { opacity: 0, scale: 1.33, rotation: -28, z: 0 }, { opacity: 0.68, scale: 0.83, rotation: -28, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.32);
+tl.to("#s04-e2-c32", { y: "+=11", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c32", { x: 120, y: 85, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.192);
+tl.fromTo("#s04-e2-c33", { opacity: 0, scale: 1.19, rotation: 28, z: 0 }, { opacity: 0.65, scale: 0.74, rotation: 28, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.33);
+tl.to("#s04-e2-c33", { y: "+=9", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c33", { x: 974, y: 125, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.198);
+tl.fromTo("#s04-e2-c34", { opacity: 0, scale: 1.06, rotation: 23, z: 0 }, { opacity: 0.62, scale: 0.66, rotation: 23, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.34);
+tl.to("#s04-e2-c34", { y: "+=7", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c34", { x: 292, y: 164, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.204);
+tl.fromTo("#s04-e2-c35", { opacity: 0, scale: 1.28, rotation: -25, z: 0 }, { opacity: 0.67, scale: 0.80, rotation: -25, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.35);
+tl.to("#s04-e2-c35", { y: "+=7", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c35", { x: 692, y: 56, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.210);
+tl.fromTo("#s04-e2-c36", { opacity: 0, scale: 1.15, rotation: -30, z: 0 }, { opacity: 0.64, scale: 0.72, rotation: -30, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.36);
+tl.to("#s04-e2-c36", { y: "+=5", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c36", { x: 10, y: 96, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.216);
+tl.fromTo("#s04-e2-c37", { opacity: 0, scale: 1.37, rotation: -18, z: 0 }, { opacity: 0.69, scale: 0.86, rotation: -18, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.37);
+tl.to("#s04-e2-c37", { y: "+=5", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c37", { x: -791, y: -12, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.222);
+tl.fromTo("#s04-e2-c38", { opacity: 0, scale: 1.24, rotation: -23, z: 0 }, { opacity: 0.66, scale: 0.78, rotation: -23, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.38);
+tl.to("#s04-e2-c38", { y: "+=3", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c38", { x: 63, y: 27, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.228);
+tl.fromTo("#s04-e2-c39", { opacity: 0, scale: 1.10, rotation: -27, z: 0 }, { opacity: 0.63, scale: 0.69, rotation: -27, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.39);
+tl.to("#s04-e2-c39", { y: "+=1", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c39", { x: -618, y: 67, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.234);
+tl.fromTo("#s04-e2-c40", { opacity: 0, scale: 1.33, rotation: -16, z: 0 }, { opacity: 0.68, scale: 0.83, rotation: -16, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.40);
+tl.to("#s04-e2-c40", { y: "+=2", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c40", { x: -219, y: -40, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.240);
+tl.fromTo("#s04-e2-c41", { opacity: 0, scale: 1.19, rotation: -20, z: 0 }, { opacity: 0.65, scale: 0.74, rotation: -20, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.41);
+tl.to("#s04-e2-c41", { y: "+=0", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c41", { x: -901, y: -1, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.246);
+tl.fromTo("#s04-e2-c42", { opacity: 0, scale: 1.42, rotation: -9, z: 0 }, { opacity: 0.71, scale: 0.89, rotation: -9, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.42);
+tl.to("#s04-e2-c42", { y: "+=0", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c42", { x: -501, y: -109, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.252);
+tl.fromTo("#s04-e2-c43", { opacity: 0, scale: 1.28, rotation: -13, z: 0 }, { opacity: 0.67, scale: 0.80, rotation: -13, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.43);
+tl.to("#s04-e2-c43", { y: "+=-2", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c43", { x: 353, y: -69, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.258);
+tl.fromTo("#s04-e2-c44", { opacity: 0, scale: 1.15, rotation: -18, z: 0 }, { opacity: 0.64, scale: 0.72, rotation: -18, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.44);
+tl.to("#s04-e2-c44", { y: "+=-4", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c44", { x: -329, y: -30, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.264);
+tl.fromTo("#s04-e2-c45", { opacity: 0, scale: 1.37, rotation: -6, z: 0 }, { opacity: 0.69, scale: 0.86, rotation: -6, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.45);
+tl.to("#s04-e2-c45", { y: "+=-4", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c45", { x: 71, y: -138, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.270);
+tl.fromTo("#s04-e2-c46", { opacity: 0, scale: 1.24, rotation: -11, z: 0 }, { opacity: 0.66, scale: 0.78, rotation: -11, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.46);
+tl.to("#s04-e2-c46", { y: "+=-6", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c46", { x: -611, y: -98, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.276);
+tl.fromTo("#s04-e2-c47", { opacity: 0, scale: 1.10, rotation: -16, z: 0 }, { opacity: 0.63, scale: 0.69, rotation: -16, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.47);
+tl.to("#s04-e2-c47", { y: "+=-8", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c47", { x: 243, y: -58, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.282);
+tl.fromTo("#s04-e2-c48", { opacity: 0, scale: 1.33, rotation: -4, z: 0 }, { opacity: 0.68, scale: 0.83, rotation: -4, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.48);
+tl.to("#s04-e2-c48", { y: "+=-7", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c48", { x: -893, y: -166, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.288);
+tl.fromTo("#s04-e2-c49", { opacity: 0, scale: 1.20, rotation: -9, z: 0 }, { opacity: 0.65, scale: 0.75, rotation: -9, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.49);
+tl.to("#s04-e2-c49", { y: "+=-9", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c49", { x: -39, y: -127, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.294);
+tl.fromTo("#s04-e2-c50", { opacity: 0, scale: 1.42, rotation: 3, z: 0 }, { opacity: 0.71, scale: 0.89, rotation: 3, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.50);
+tl.to("#s04-e2-c50", { y: "+=-9", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c50", { x: 361, y: 250, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.300);
+tl.fromTo("#s04-e2-c51", { opacity: 0, scale: 1.29, rotation: -2, z: 0 }, { opacity: 0.67, scale: 0.81, rotation: -2, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.51);
+tl.to("#s04-e2-c51", { y: "+=-11", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c51", { x: -321, y: -195, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.306);
+tl.fromTo("#s04-e2-c52", { opacity: 0, scale: 1.15, rotation: -6, z: 0 }, { opacity: 0.64, scale: 0.72, rotation: -6, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.52);
+tl.to("#s04-e2-c52", { y: "+=-13", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c52", { x: 533, y: -155, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.312);
+tl.fromTo("#s04-e2-c53", { opacity: 0, scale: 1.38, rotation: 5, z: 0 }, { opacity: 0.70, scale: 0.86, rotation: 5, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.53);
+tl.to("#s04-e2-c53", { y: "+=-13", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c53", { x: -603, y: 221, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.318);
+tl.fromTo("#s04-e2-c54", { opacity: 0, scale: 1.24, rotation: 1, z: 0 }, { opacity: 0.66, scale: 0.78, rotation: 1, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.54);
+tl.to("#s04-e2-c54", { y: "+=-15", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c54", { x: 251, y: -223, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.324);
+tl.fromTo("#s04-e2-c55", { opacity: 0, scale: 1.47, rotation: 12, z: 0 }, { opacity: 0.72, scale: 0.92, rotation: 12, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.55);
+tl.to("#s04-e2-c55", { y: "+=-15", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c55", { x: 650, y: 153, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.330);
+tl.fromTo("#s04-e2-c56", { opacity: 0, scale: 1.33, rotation: 8, z: 0 }, { opacity: 0.68, scale: 0.83, rotation: 8, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.56);
+tl.to("#s04-e2-c56", { y: "+=14", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c56", { x: -31, y: 192, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.336);
+tl.fromTo("#s04-e2-c57", { opacity: 0, scale: 1.20, rotation: 3, z: 0 }, { opacity: 0.65, scale: 0.75, rotation: 3, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.57);
+tl.to("#s04-e2-c57", { y: "+=12", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c57", { x: 823, y: 232, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.342);
+tl.fromTo("#s04-e2-c58", { opacity: 0, scale: 1.42, rotation: 15, z: 0 }, { opacity: 0.71, scale: 0.89, rotation: 15, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.58);
+tl.to("#s04-e2-c58", { y: "+=12", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c58", { x: -314, y: 124, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.348);
+tl.fromTo("#s04-e2-c59", { opacity: 0, scale: 1.29, rotation: 10, z: 0 }, { opacity: 0.67, scale: 0.81, rotation: 10, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.59);
+tl.to("#s04-e2-c59", { y: "+=10", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c59", { x: 541, y: 164, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.354);
+tl.fromTo("#s04-e2-c60", { opacity: 0, scale: 1.15, rotation: 6, z: 0 }, { opacity: 0.64, scale: 0.72, rotation: 6, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.60);
+tl.to("#s04-e2-c60", { y: "+=8", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c60", { x: -141, y: 203, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.360);
+tl.fromTo("#s04-e2-c61", { opacity: 0, scale: 1.38, rotation: 17, z: 0 }, { opacity: 0.70, scale: 0.86, rotation: 17, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.61);
+tl.to("#s04-e2-c61", { y: "+=8", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c61", { x: 258, y: 96, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.366);
+tl.fromTo("#s04-e2-c62", { opacity: 0, scale: 1.24, rotation: 12, z: 0 }, { opacity: 0.66, scale: 0.78, rotation: 12, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.62);
+tl.to("#s04-e2-c62", { y: "+=6", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c62", { x: -424, y: 135, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.372);
+tl.fromTo("#s04-e2-c63", { opacity: 0, scale: 1.47, rotation: 24, z: 0 }, { opacity: 0.72, scale: 0.92, rotation: 24, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.63);
+tl.to("#s04-e2-c63", { y: "+=6", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c63", { x: -24, y: 27, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.378);
+tl.fromTo("#s04-e2-c64", { opacity: 0, scale: 1.34, rotation: 19, z: 0 }, { opacity: 0.69, scale: 0.84, rotation: 19, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.64);
+tl.to("#s04-e2-c64", { y: "+=5", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c64", { x: 830, y: 67, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.384);
+tl.fromTo("#s04-e2-c65", { opacity: 0, scale: 1.20, rotation: 15, z: 0 }, { opacity: 0.65, scale: 0.75, rotation: 15, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.65);
+tl.to("#s04-e2-c65", { y: "+=3", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c65", { x: 148, y: 106, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.390);
+tl.fromTo("#s04-e2-c66", { opacity: 0, scale: 1.43, rotation: 26, z: 0 }, { opacity: 0.71, scale: 0.90, rotation: 26, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.66);
+tl.to("#s04-e2-c66", { y: "+=3", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c66", { x: 548, y: -1, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.396);
+tl.fromTo("#s04-e2-c67", { opacity: 0, scale: 1.29, rotation: 22, z: 0 }, { opacity: 0.67, scale: 0.81, rotation: 22, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.67);
+tl.to("#s04-e2-c67", { y: "+=1", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c67", { x: -134, y: 38, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.402);
+tl.fromTo("#s04-e2-c68", { opacity: 0, scale: 1.16, rotation: 17, z: 0 }, { opacity: 0.64, scale: 0.73, rotation: 17, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.68);
+tl.to("#s04-e2-c68", { y: "+=-1", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c68", { x: 720, y: 78, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.408);
+tl.fromTo("#s04-e2-c69", { opacity: 0, scale: 1.38, rotation: 29, z: 0 }, { opacity: 0.70, scale: 0.86, rotation: 29, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.69);
+tl.to("#s04-e2-c69", { y: "+=-1", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c69", { x: 1120, y: -30, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.414);
+tl.fromTo("#s04-e2-c70", { opacity: 0, scale: 1.25, rotation: 24, z: 0 }, { opacity: 0.66, scale: 0.78, rotation: 24, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.70);
+tl.to("#s04-e2-c70", { y: "+=-3", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c70", { x: 438, y: 9, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.420);
+tl.fromTo("#s04-e2-c71", { opacity: 0, scale: 1.47, rotation: -24, z: 0 }, { opacity: 0.72, scale: 0.92, rotation: -24, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.71);
+tl.to("#s04-e2-c71", { y: "+=-3", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c71", { x: 838, y: -98, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.426);
+tl.fromTo("#s04-e2-c72", { opacity: 0, scale: 1.34, rotation: -29, z: 0 }, { opacity: 0.69, scale: 0.84, rotation: -29, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.72);
+tl.to("#s04-e2-c72", { y: "+=-4", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c72", { x: 156, y: -59, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.432);
+tl.fromTo("#s04-e2-c73", { opacity: 0, scale: 1.20, rotation: 27, z: 0 }, { opacity: 0.65, scale: 0.75, rotation: 27, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.73);
+tl.to("#s04-e2-c73", { y: "+=-6", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c73", { x: 1010, y: -19, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.438);
+tl.fromTo("#s04-e2-c74", { opacity: 0, scale: 1.43, rotation: -22, z: 0 }, { opacity: 0.71, scale: 0.90, rotation: -22, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.74);
+tl.to("#s04-e2-c74", { y: "+=-6", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c74", { x: -1327, y: -127, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.444);
+tl.fromTo("#s04-e2-c75", { opacity: 0, scale: 1.29, rotation: -26, z: 0 }, { opacity: 0.67, scale: 0.81, rotation: -26, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.75);
+tl.to("#s04-e2-c75", { y: "+=-8", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c75", { x: -473, y: -87, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.450);
+tl.fromTo("#s04-e2-c76", { opacity: 0, scale: 1.52, rotation: -15, z: 0 }, { opacity: 0.73, scale: 0.95, rotation: -15, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.76);
+tl.to("#s04-e2-c76", { y: "+=-8", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c76", { x: -73, y: -195, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.456);
+tl.fromTo("#s04-e2-c77", { opacity: 0, scale: 1.38, rotation: -20, z: 0 }, { opacity: 0.70, scale: 0.86, rotation: -20, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.77);
+tl.to("#s04-e2-c77", { y: "+=-10", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c77", { x: -755, y: -156, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.462);
+tl.fromTo("#s04-e2-c78", { opacity: 0, scale: 1.25, rotation: -24, z: 0 }, { opacity: 0.66, scale: 0.78, rotation: -24, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.78);
+tl.to("#s04-e2-c78", { y: "+=-12", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c78", { x: 99, y: -116, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.468);
+tl.fromTo("#s04-e2-c79", { opacity: 0, scale: 1.47, rotation: -13, z: 0 }, { opacity: 0.72, scale: 0.92, rotation: -13, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.79);
+tl.to("#s04-e2-c79", { y: "+=-12", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c79", { x: -1037, y: -224, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.474);
+tl.fromTo("#s04-e2-c80", { opacity: 0, scale: 1.34, rotation: -17, z: 0 }, { opacity: 0.69, scale: 0.84, rotation: -17, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.80);
+tl.to("#s04-e2-c80", { y: "+=-13", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c80", { x: -183, y: -184, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.480);
+tl.fromTo("#s04-e2-c81", { opacity: 0, scale: 1.22, rotation: -22, z: 0 }, { opacity: 0.65, scale: 0.76, rotation: -22, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.81);
+tl.to("#s04-e2-c81", { y: "+=-15", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c81", { x: -865, y: -145, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.486);
+tl.fromTo("#s04-e2-c82", { opacity: 0, scale: 1.43, rotation: -10, z: 0 }, { opacity: 0.71, scale: 0.90, rotation: -10, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.82);
+tl.to("#s04-e2-c82", { y: "+=-15", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c82", { x: -465, y: 232, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.492);
+tl.fromTo("#s04-e2-c83", { opacity: 0, scale: 1.31, rotation: -15, z: 0 }, { opacity: 0.68, scale: 0.82, rotation: -15, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.83);
+tl.to("#s04-e2-c83", { y: "+=13", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c83", { x: 389, y: -213, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.498);
+tl.fromTo("#s04-e2-c84", { opacity: 0, scale: 1.52, rotation: -3, z: 0 }, { opacity: 0.73, scale: 0.95, rotation: -3, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.84);
+tl.to("#s04-e2-c84", { y: "+=13", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c84", { x: -747, y: 163, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.504);
+tl.fromTo("#s04-e2-c85", { opacity: 0, scale: 1.40, rotation: -8, z: 0 }, { opacity: 0.70, scale: 0.87, rotation: -8, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.85);
+tl.to("#s04-e2-c85", { y: "+=11", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c85", { x: 107, y: 203, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.510);
+tl.fromTo("#s04-e2-c86", { opacity: 0, scale: 1.25, rotation: -12, z: 0 }, { opacity: 0.66, scale: 0.78, rotation: -12, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.86);
+tl.to("#s04-e2-c86", { y: "+=9", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c86", { x: -575, y: 242, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.516);
+tl.fromTo("#s04-e2-c87", { opacity: 0, scale: 1.48, rotation: -1, z: 0 }, { opacity: 0.72, scale: 0.93, rotation: -1, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.87);
+tl.to("#s04-e2-c87", { y: "+=9", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c87", { x: -175, y: 135, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.522);
+tl.fromTo("#s04-e2-c88", { opacity: 0, scale: 1.34, rotation: -5, z: 0 }, { opacity: 0.69, scale: 0.84, rotation: -5, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.88);
+tl.to("#s04-e2-c88", { y: "+=8", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c88", { x: -857, y: 174, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.528);
+tl.fromTo("#s04-e2-c89", { opacity: 0, scale: 1.22, rotation: -10, z: 0 }, { opacity: 0.65, scale: 0.76, rotation: -10, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.89);
+tl.to("#s04-e2-c89", { y: "+=6", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c89", { x: -3, y: 214, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.534);
+tl.fromTo("#s04-e2-c90", { opacity: 0, scale: 1.43, rotation: 2, z: 0 }, { opacity: 0.71, scale: 0.90, rotation: 2, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.90);
+tl.to("#s04-e2-c90", { y: "+=6", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c90", { x: 397, y: 106, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.540);
+tl.fromTo("#s04-e2-c91", { opacity: 0, scale: 1.31, rotation: -3, z: 0 }, { opacity: 0.68, scale: 0.82, rotation: -3, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.91);
+tl.to("#s04-e2-c91", { y: "+=4", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c91", { x: -285, y: 145, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.546);
+tl.fromTo("#s04-e2-c92", { opacity: 0, scale: 1.52, rotation: 8, z: 0 }, { opacity: 0.73, scale: 0.95, rotation: 8, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.92);
+tl.to("#s04-e2-c92", { y: "+=4", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c92", { x: 114, y: 38, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.552);
+tl.fromTo("#s04-e2-c93", { opacity: 0, scale: 1.40, rotation: 4, z: 0 }, { opacity: 0.70, scale: 0.87, rotation: 4, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.93);
+tl.to("#s04-e2-c93", { y: "+=2", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c93", { x: -567, y: 77, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.558);
+tl.fromTo("#s04-e2-c94", { opacity: 0, scale: 1.25, rotation: -1, z: 0 }, { opacity: 0.66, scale: 0.78, rotation: -1, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.94);
+tl.to("#s04-e2-c94", { y: "+=0", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c94", { x: 287, y: 117, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.564);
+tl.fromTo("#s04-e2-c95", { opacity: 0, scale: 1.48, rotation: 11, z: 0 }, { opacity: 0.72, scale: 0.93, rotation: 11, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.95);
+tl.to("#s04-e2-c95", { y: "+=0", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c95", { x: 686, y: 9, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.570);
+tl.fromTo("#s04-e2-c96", { opacity: 0, scale: 1.36, rotation: 6, z: 0 }, { opacity: 0.69, scale: 0.85, rotation: 6, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.96);
+tl.to("#s04-e2-c96", { y: "+=-1", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c96", { x: 4, y: 49, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.576);
+tl.fromTo("#s04-e2-c97", { opacity: 0, scale: 1.57, rotation: 18, z: 0 }, { opacity: 0.74, scale: 0.98, rotation: 18, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.97);
+tl.to("#s04-e2-c97", { y: "+=-1", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c97", { x: 404, y: -59, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.582);
+tl.fromTo("#s04-e2-c98", { opacity: 0, scale: 1.45, rotation: 13, z: 0 }, { opacity: 0.71, scale: 0.90, rotation: 13, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.98);
+tl.to("#s04-e2-c98", { y: "+=-3", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c98", { x: -278, y: -20, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.588);
+tl.fromTo("#s04-e2-c99", { opacity: 0, scale: 1.31, rotation: 9, z: 0 }, { opacity: 0.68, scale: 0.82, rotation: 9, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 0.99);
+tl.to("#s04-e2-c99", { y: "+=-5", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c99", { x: 576, y: 20, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.594);
+tl.fromTo("#s04-e2-c100", { opacity: 0, scale: 1.54, rotation: 20, z: 0 }, { opacity: 0.73, scale: 0.96, rotation: 20, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.00);
+tl.to("#s04-e2-c100", { y: "+=-5", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c100", { x: 976, y: -88, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.600);
+tl.fromTo("#s04-e2-c101", { opacity: 0, scale: 1.40, rotation: 16, z: 0 }, { opacity: 0.70, scale: 0.87, rotation: 16, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.01);
+tl.to("#s04-e2-c101", { y: "+=-7", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c101", { x: 294, y: -48, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.606);
+tl.fromTo("#s04-e2-c102", { opacity: 0, scale: 1.27, rotation: 11, z: 0 }, { opacity: 0.67, scale: 0.79, rotation: 11, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.02);
+tl.to("#s04-e2-c102", { y: "+=-9", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c102", { x: -388, y: -9, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.612);
+tl.fromTo("#s04-e2-c103", { opacity: 0, scale: 1.48, rotation: 23, z: 0 }, { opacity: 0.72, scale: 0.93, rotation: 23, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.03);
+tl.to("#s04-e2-c103", { y: "+=-9", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c103", { x: 12, y: -116, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.618);
+tl.fromTo("#s04-e2-c104", { opacity: 0, scale: 1.36, rotation: 18, z: 0 }, { opacity: 0.69, scale: 0.85, rotation: 18, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.04);
+tl.to("#s04-e2-c104", { y: "+=-10", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c104", { x: 866, y: -77, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.624);
+tl.fromTo("#s04-e2-c105", { opacity: 0, scale: 1.57, rotation: -30, z: 0 }, { opacity: 0.74, scale: 0.98, rotation: -30, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.05);
+tl.to("#s04-e2-c105", { y: "+=-10", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c105", { x: -270, y: -185, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.630);
+tl.fromTo("#s04-e2-c106", { opacity: 0, scale: 1.45, rotation: 25, z: 0 }, { opacity: 0.71, scale: 0.90, rotation: 25, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.06);
+tl.to("#s04-e2-c106", { y: "+=-12", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c106", { x: 584, y: -145, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.636);
+tl.fromTo("#s04-e2-c107", { opacity: 0, scale: 1.31, rotation: 20, z: 0 }, { opacity: 0.68, scale: 0.82, rotation: 20, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.07);
+tl.to("#s04-e2-c107", { y: "+=-14", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c107", { x: -98, y: -106, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.642);
+tl.fromTo("#s04-e2-c108", { opacity: 0, scale: 1.54, rotation: -28, z: 0 }, { opacity: 0.73, scale: 0.96, rotation: -28, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.08);
+tl.to("#s04-e2-c108", { y: "+=-14", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c108", { x: 302, y: -213, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.648);
+tl.fromTo("#s04-e2-c109", { opacity: 0, scale: 1.40, rotation: 27, z: 0 }, { opacity: 0.70, scale: 0.87, rotation: 27, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.09);
+tl.to("#s04-e2-c109", { y: "+=14", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c109", { x: 1156, y: -174, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.654);
+tl.fromTo("#s04-e2-c110", { opacity: 0, scale: 1.63, rotation: -21, z: 0 }, { opacity: 0.76, scale: 1.02, rotation: -21, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.10);
+tl.to("#s04-e2-c110", { y: "+=14", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c110", { x: 19, y: 203, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.660);
+tl.fromTo("#s04-e2-c111", { opacity: 0, scale: 1.48, rotation: -26, z: 0 }, { opacity: 0.72, scale: 0.93, rotation: -26, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.11);
+tl.to("#s04-e2-c111", { y: "+=12", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c111", { x: -327, y: 242, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.666);
+tl.fromTo("#s04-e2-c112", { opacity: 0, scale: 1.36, rotation: -30, z: 0 }, { opacity: 0.69, scale: 0.85, rotation: -30, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.12);
+tl.to("#s04-e2-c112", { y: "+=11", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c112", { x: -1009, y: -203, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.672);
+tl.fromTo("#s04-e2-c113", { opacity: 0, scale: 1.59, rotation: -19, z: 0 }, { opacity: 0.75, scale: 0.99, rotation: -19, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.13);
+tl.to("#s04-e2-c113", { y: "+=11", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c113", { x: -609, y: 174, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.678);
+tl.fromTo("#s04-e2-c114", { opacity: 0, scale: 1.45, rotation: -23, z: 0 }, { opacity: 0.71, scale: 0.90, rotation: -23, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.14);
+tl.to("#s04-e2-c114", { y: "+=9", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c114", { x: 245, y: 213, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.684);
+tl.fromTo("#s04-e2-c115", { opacity: 0, scale: 1.32, rotation: -28, z: 0 }, { opacity: 0.68, scale: 0.82, rotation: -28, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.15);
+tl.to("#s04-e2-c115", { y: "+=7", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c115", { x: -437, y: -231, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.690);
+tl.fromTo("#s04-e2-c116", { opacity: 0, scale: 1.54, rotation: -16, z: 0 }, { opacity: 0.73, scale: 0.96, rotation: -16, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.16);
+tl.to("#s04-e2-c116", { y: "+=7", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c116", { x: -37, y: 145, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.696);
+tl.fromTo("#s04-e2-c117", { opacity: 0, scale: 1.41, rotation: -21, z: 0 }, { opacity: 0.70, scale: 0.88, rotation: -21, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.17);
+tl.to("#s04-e2-c117", { y: "+=5", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c117", { x: -719, y: 185, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.702);
+tl.fromTo("#s04-e2-c118", { opacity: 0, scale: 1.63, rotation: -9, z: 0 }, { opacity: 0.76, scale: 1.02, rotation: -9, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.18);
+tl.to("#s04-e2-c118", { y: "+=5", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c118", { x: -319, y: 77, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.708);
+tl.fromTo("#s04-e2-c119", { opacity: 0, scale: 1.50, rotation: -14, z: 0 }, { opacity: 0.72, scale: 0.94, rotation: -14, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.19);
+tl.to("#s04-e2-c119", { y: "+=3", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c119", { x: -1001, y: 116, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.714);
+tl.fromTo("#s04-e2-c120", { opacity: 0, scale: 1.36, rotation: -18, z: 0 }, { opacity: 0.69, scale: 0.85, rotation: -18, duration: 0.6, ease: "power3.out" }, (at("All one hundred twenty one", 0)) + 1.20);
+tl.to("#s04-e2-c120", { y: "+=2", duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("All one hundred twenty one", 0)) + 0.7);
+tl.to("#s04-e2-c120", { x: -147, y: 156, rotation: 0, scale: 0.55, opacity: 0.9, duration: 0.8, ease: "power3.inOut" }, (at("written into a single file", 0)) + 0.720);
+tl.to("#s04-e2-pk", { opacity: 1, duration: 0.4 }, (at("written into a single file", 0)) + 0.7);
+tl.to("#s04-e2-c0,#s04-e2-c1,#s04-e2-c2,#s04-e2-c3,#s04-e2-c4,#s04-e2-c5,#s04-e2-c6,#s04-e2-c7,#s04-e2-c8,#s04-e2-c9,#s04-e2-c10,#s04-e2-c11,#s04-e2-c12,#s04-e2-c13,#s04-e2-c14,#s04-e2-c15,#s04-e2-c16,#s04-e2-c17,#s04-e2-c18,#s04-e2-c19,#s04-e2-c20,#s04-e2-c21,#s04-e2-c22,#s04-e2-c23,#s04-e2-c24,#s04-e2-c25,#s04-e2-c26,#s04-e2-c27,#s04-e2-c28,#s04-e2-c29,#s04-e2-c30,#s04-e2-c31,#s04-e2-c32,#s04-e2-c33,#s04-e2-c34,#s04-e2-c35,#s04-e2-c36,#s04-e2-c37,#s04-e2-c38,#s04-e2-c39,#s04-e2-c40,#s04-e2-c41,#s04-e2-c42,#s04-e2-c43,#s04-e2-c44,#s04-e2-c45,#s04-e2-c46,#s04-e2-c47,#s04-e2-c48,#s04-e2-c49,#s04-e2-c50,#s04-e2-c51,#s04-e2-c52,#s04-e2-c53,#s04-e2-c54,#s04-e2-c55,#s04-e2-c56,#s04-e2-c57,#s04-e2-c58,#s04-e2-c59,#s04-e2-c60,#s04-e2-c61,#s04-e2-c62,#s04-e2-c63,#s04-e2-c64,#s04-e2-c65,#s04-e2-c66,#s04-e2-c67,#s04-e2-c68,#s04-e2-c69,#s04-e2-c70,#s04-e2-c71,#s04-e2-c72,#s04-e2-c73,#s04-e2-c74,#s04-e2-c75,#s04-e2-c76,#s04-e2-c77,#s04-e2-c78,#s04-e2-c79,#s04-e2-c80,#s04-e2-c81,#s04-e2-c82,#s04-e2-c83,#s04-e2-c84,#s04-e2-c85,#s04-e2-c86,#s04-e2-c87,#s04-e2-c88,#s04-e2-c89,#s04-e2-c90,#s04-e2-c91,#s04-e2-c92,#s04-e2-c93,#s04-e2-c94,#s04-e2-c95,#s04-e2-c96,#s04-e2-c97,#s04-e2-c98,#s04-e2-c99,#s04-e2-c100,#s04-e2-c101,#s04-e2-c102,#s04-e2-c103,#s04-e2-c104,#s04-e2-c105,#s04-e2-c106,#s04-e2-c107,#s04-e2-c108,#s04-e2-c109,#s04-e2-c110,#s04-e2-c111,#s04-e2-c112,#s04-e2-c113,#s04-e2-c114,#s04-e2-c115,#s04-e2-c116,#s04-e2-c117,#s04-e2-c118,#s04-e2-c119,#s04-e2-c120,#s04-e2-pk", { opacity: 0, duration: 0.4 }, at("Count again", 0));
+tl.fromTo("#s04-e3", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, at("called a packfile", 0));
+tl.to("#s04-e3", { opacity: 0, scale: 0.96, filter: "blur(6px)", duration: 0.4, ease: "power2.in" }, at("Count again", 0));
+tl.fromTo("#s04-e4", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, at("Count again", 0));
+tl.fromTo("#s04-e4-r0", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.73, ease: "steps(33)" }, at("Count again", 0));
+tl.fromTo("#s04-e4-r1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("zero loose objects", 0));
+tl.fromTo("#s04-e4-r2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("zero loose objects", 0) + 0.04);
+tl.fromTo("#s04-e4-r3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("zero loose objects", 0) + 0.08);
+tl.fromTo("#s04-e4-r4", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("zero loose objects", 0) + 0.12);
+tl.fromTo("#s04-e4-r5", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("zero loose objects", 0) + 0.16);
+tl.fromTo("#s04-e4-r6", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("zero loose objects", 0) + 0.2);
+tl.fromTo("#s04-e4-r7", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("zero loose objects", 0) + 0.24);
+tl.fromTo("#s04-e4-r8", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("zero loose objects", 0) + 0.28);
+tl.fromTo("#s04-e5", { opacity: 0, x: 0, y: 18 }, { opacity: 1, x: 0, y: 0, duration: 0.5, ease: "power3.out" }, at("the pack is seventy six", 0));
+tl.fromTo("#s04-e5 > div:first-child", { scale: 0.5, transformOrigin: "50% 50%" }, { scale: 1, duration: 1.1, ease: "power3.out" }, at("the pack is seventy six", 0));
+tl.fromTo("#s04-e5-n", { innerText: 0 }, { innerText: 76.0, duration: 1.2, ease: "power2.out", snap: { innerText: 1 }, modifiers: { innerText: (v) => Number(v).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 }) } }, at("the pack is seventy six", 0));
+tl.set("#s04-e6", { opacity: 1 }, at("From almost two megabytes", 0));
+tl.fromTo("#s04-e6 .w", { opacity: 0, x: 70, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out", stagger: 0.07 }, at("From almost two megabytes", 0));
+
+
+tl.set({}, {}, DUR);
+window.__timelines["s04"] = tl;
+</script>
+</template>

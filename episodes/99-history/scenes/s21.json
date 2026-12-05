@@ -1,0 +1,128 @@
+{
+ "els": [
+  {
+   "type": "dag",
+   "r": 26,
+   "nodes": [
+    {
+     "id": "a",
+     "x": 230,
+     "y": 330,
+     "label": "3 Apr",
+     "sub": "work starts",
+     "tone": "muted",
+     "at": "Work starts around"
+    },
+    {
+     "id": "b",
+     "x": 520,
+     "y": 330,
+     "label": "7 Apr",
+     "sub": "first commit",
+     "tone": "commit",
+     "parents": [
+      "a"
+     ],
+     "at": "On the seventh"
+    },
+    {
+     "id": "c",
+     "x": 810,
+     "y": 330,
+     "label": "18 Apr",
+     "sub": "first merge",
+     "tone": "commit",
+     "parents": [
+      "b"
+     ],
+     "at": "On the eighteenth"
+    },
+    {
+     "id": "d",
+     "x": 1100,
+     "y": 330,
+     "label": "19 Apr",
+     "sub": "Mercurial!",
+     "tone": "tag",
+     "parents": [
+      "c"
+     ],
+     "at": "Matt Mackall announces"
+    },
+    {
+     "id": "e",
+     "x": 1390,
+     "y": 330,
+     "label": "Jul",
+     "sub": "Junio Hamano",
+     "tone": "ref",
+     "parents": [
+      "d"
+     ],
+     "at": "Linus hands git to Junio"
+    },
+    {
+     "id": "f",
+     "x": 1680,
+     "y": 330,
+     "label": "21 Dec",
+     "sub": "git 1.0",
+     "tone": "tree",
+     "parents": [
+      "e"
+     ],
+     "at": "Version one point oh"
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 520,
+   "w": 1600,
+   "size": 26,
+   "title": "git.git",
+   "at": "he makes the very first commit",
+   "lines": [
+    {
+     "cmd": "git log --reverse --format='%h %ad %s' --date=short | head -1",
+     "at": "he makes the very first commit"
+    },
+    {
+     "print": "e83c516 2005-04-07 Initial revision of \"git\", the information manager from hell",
+     "tone": "commit",
+     "at": "initial revision of git"
+    }
+   ]
+  },
+  {
+   "type": "marker",
+   "x": 330,
+   "y": 630,
+   "w": 1040,
+   "h": 56,
+   "style": "underline",
+   "tone": "commit",
+   "at": "the information manager from hell"
+  },
+  {
+   "type": "camera",
+   "at": "initial revision of git",
+   "zoom": 0.1,
+   "slideY": -110,
+   "origin": "50% 70%",
+   "reset": "On the eighteenth"
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 760,
+   "w": 760,
+   "h": 70,
+   "size": 26,
+   "text": "git is already tracking itself",
+   "tone": "tree",
+   "at": "Git is already tracking itself"
+  }
+ ]
+}

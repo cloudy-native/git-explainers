@@ -1,0 +1,80 @@
+{
+ "els": [
+  {
+   "type": "bgword",
+   "text": "inventory.csv",
+   "y": 620,
+   "size": 240
+  },
+  {
+   "type": "object",
+   "x": 160,
+   "y": 170,
+   "w": 700,
+   "kind": "blob",
+   "title": "inventory.csv",
+   "lines": [
+    "id,item,count,price",
+    "0001,item-356a19,7,3.70",
+    "0002,item-da4b92,14,7.40",
+    "…",
+    "3,000 rows + header · 78 KiB"
+   ],
+   "size": 26,
+   "at": "One file, inventory"
+  },
+  {
+   "type": "stat",
+   "x": 960,
+   "y": 180,
+   "w": 800,
+   "align": "left",
+   "value": 40,
+   "size": 150,
+   "tone": "commit",
+   "label": "COMMITS OF THE SAME FILE",
+   "at": "We commit it forty times"
+  },
+  {
+   "type": "chip",
+   "x": 960,
+   "y": 420,
+   "w": 800,
+   "h": 80,
+   "size": 30,
+   "text": "3 rows changed per commit",
+   "tone": "tree",
+   "at": "each commit changes just three rows"
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 590,
+   "w": 1600,
+   "size": 28,
+   "title": "~/inventory",
+   "at": "Ask git what changed",
+   "lines": [
+    {
+     "cmd": "git diff --shortstat HEAD~1 HEAD",
+     "at": "Ask git what changed"
+    },
+    {
+     "print": "1 file changed, 3 insertions(+), 3 deletions(-)",
+     "tone": "tree",
+     "at": "one file, three insertions"
+    }
+   ]
+  },
+  {
+   "type": "marker",
+   "x": 960,
+   "y": 410,
+   "w": 800,
+   "h": 100,
+   "style": "circle",
+   "tone": "commit",
+   "at": "each version is a brand new blob"
+  }
+ ]
+}

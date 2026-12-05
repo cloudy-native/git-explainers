@@ -1,0 +1,13 @@
+{"els": [
+ {"type": "statement", "y": 160, "size": 60, "text": "Git hashes a *header* + your content.", "at": "It is. Before hashing"},
+ {"type": "strip", "x": 230, "y": 340, "w": 230, "h": 110, "gap": 16, "size": 44, "tokens": ["blob", "␠", "6", "\\0", "hello", "\\n"], "tones": ["blob", "muted", "ref", "commit", "ink", "muted"], "label": "THE BYTES GIT ACTUALLY HASHES", "at": "the object type", "stagger": 0.35},
+ {"type": "text", "x": 230, "y": 470, "w": 230, "align": "center", "font": "mono", "size": 24, "color": "blob", "text": "type", "at": "which here is blob"},
+ {"type": "text", "x": 722, "y": 470, "w": 230, "align": "center", "font": "mono", "size": 24, "color": "ref", "text": "length", "at": "the length of the content"},
+ {"type": "text", "x": 968, "y": 470, "w": 230, "align": "center", "font": "mono", "size": 24, "color": "commit", "text": "zero byte", "at": "a single zero byte"},
+ {"type": "term", "x": 230, "y": 560, "w": 1460, "size": 28, "title": "~/hello", "at": "Hash blob, space",
+  "lines": [{"cmd": "printf 'blob 6\\0hello\\n' | sha1sum", "at": "Hash blob, space"},
+            {"print": "{{hello_header_sha1}}  -", "tone": "blob", "at": "you get exactly"}]},
+ {"type": "camera", "at": "you get exactly", "zoom": 0.06, "slideY": -40, "reset": "The header means"},
+ {"type": "chip", "x": 230, "y": 790, "w": 700, "h": 64, "size": 26, "text": "a blob and a tree never collide by accident", "tone": "tree", "at": "The header means"},
+ {"type": "chip", "x": 990, "y": 790, "w": 700, "h": 64, "size": 26, "text": "length = a completeness check", "tone": "ref", "at": "check that an object"}
+]}

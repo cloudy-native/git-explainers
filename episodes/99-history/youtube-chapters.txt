@@ -1,0 +1,19 @@
+0:00 Before version control
+0:26 Fifty years in one episode
+0:59 SCCS: the first one
+1:35 RCS: reverse deltas and locks
+2:12 CVS: no more locks
+2:43 Living with CVS
+3:16 The commercial era
+3:54 Free hosting for everyone
+4:21 Subversion: CVS done right
+4:57 The distributed rebels
+5:30 Linux on BitKeeper
+6:02 The break
+6:38 Git is born
+7:12 Why it looked like that
+7:44 The distributed wars
+8:11 Pull requests change everything
+8:38 Git everywhere
+9:14 The twist
+9:38 How we got here

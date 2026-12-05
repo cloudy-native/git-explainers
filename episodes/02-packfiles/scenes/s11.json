@@ -1,0 +1,243 @@
+{
+ "els": [
+  {
+   "type": "dag",
+   "r": 26,
+   "nodes": [
+    {
+     "id": "w",
+     "x": 260,
+     "y": 260,
+     "label": "whole",
+     "tone": "blob",
+     "at": "A delta's base can itself"
+    },
+    {
+     "id": "d1",
+     "x": 520,
+     "y": 260,
+     "label": "Δ",
+     "tone": "tree",
+     "parents": [
+      "w"
+     ],
+     "at": "forming a chain"
+    },
+    {
+     "id": "d2",
+     "x": 780,
+     "y": 260,
+     "label": "Δ",
+     "tone": "tree",
+     "parents": [
+      "d1"
+     ],
+     "at": "forming a chain",
+     "delay": 0.2
+    },
+    {
+     "id": "d3",
+     "x": 1040,
+     "y": 260,
+     "label": "Δ",
+     "tone": "tree",
+     "parents": [
+      "d2"
+     ],
+     "at": "forming a chain",
+     "delay": 0.4
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 1120,
+   "y": 240,
+   "w": 640,
+   "size": 26,
+   "font": "mono",
+   "color": "ink",
+   "text": "read = whole + Δ + Δ + Δ",
+   "at": "applies each recipe in turn"
+  },
+  {
+   "type": "bars",
+   "x": 160,
+   "y": 420,
+   "w": 1100,
+   "max": 3,
+   "label_w": 230,
+   "rh": 16,
+   "gap": 3,
+   "size": 16,
+   "rows": [
+    {
+     "label": "chain 1",
+     "value": 2,
+     "text": "2",
+     "tone": "tree",
+     "at": "Our pack has thirty eight",
+     "delay": 0.0
+    },
+    {
+     "label": "chain 2",
+     "value": 3,
+     "text": "3",
+     "tone": "tree",
+     "at": "Our pack has thirty eight",
+     "delay": 0.04
+    },
+    {
+     "label": "chain 3",
+     "value": 2,
+     "text": "2",
+     "tone": "tree",
+     "at": "Our pack has thirty eight",
+     "delay": 0.08
+    },
+    {
+     "label": "chain 4",
+     "value": 2,
+     "text": "2",
+     "tone": "tree",
+     "at": "Our pack has thirty eight",
+     "delay": 0.12
+    },
+    {
+     "label": "chain 5",
+     "value": 3,
+     "text": "3",
+     "tone": "tree",
+     "at": "Our pack has thirty eight",
+     "delay": 0.16
+    },
+    {
+     "label": "chain 6",
+     "value": 2,
+     "text": "2",
+     "tone": "tree",
+     "at": "Our pack has thirty eight",
+     "delay": 0.2
+    },
+    {
+     "label": "chain 7",
+     "value": 4,
+     "text": "4",
+     "tone": "tree",
+     "at": "Our pack has thirty eight",
+     "delay": 0.24
+    },
+    {
+     "label": "chain 8",
+     "value": 2,
+     "text": "2",
+     "tone": "tree",
+     "at": "Our pack has thirty eight",
+     "delay": 0.28
+    },
+    {
+     "label": "chain 9",
+     "value": 2,
+     "text": "2",
+     "tone": "tree",
+     "at": "Our pack has thirty eight",
+     "delay": 0.32
+    },
+    {
+     "label": "chain 10",
+     "value": 2,
+     "text": "2",
+     "tone": "tree",
+     "at": "Our pack has thirty eight",
+     "delay": 0.36
+    },
+    {
+     "label": "chain 11",
+     "value": 2,
+     "text": "2",
+     "tone": "tree",
+     "at": "Our pack has thirty eight",
+     "delay": 0.4
+    },
+    {
+     "label": "chain 12",
+     "value": 2,
+     "text": "2",
+     "tone": "tree",
+     "at": "Our pack has thirty eight",
+     "delay": 0.44
+    },
+    {
+     "label": "chain 13",
+     "value": 3,
+     "text": "3",
+     "tone": "tree",
+     "at": "Our pack has thirty eight",
+     "delay": 0.48
+    },
+    {
+     "label": "chain 14",
+     "value": 3,
+     "text": "3",
+     "tone": "tree",
+     "at": "Our pack has thirty eight",
+     "delay": 0.52
+    },
+    {
+     "label": "chain 15",
+     "value": 1,
+     "text": "1",
+     "tone": "tree",
+     "at": "Our pack has thirty eight",
+     "delay": 0.56
+    },
+    {
+     "label": "chain 16",
+     "value": 1,
+     "text": "1",
+     "tone": "tree",
+     "at": "Our pack has thirty eight",
+     "delay": 0.6
+    },
+    {
+     "label": "chain 17",
+     "value": 1,
+     "text": "1",
+     "tone": "tree",
+     "at": "Our pack has thirty eight",
+     "delay": 0.64
+    },
+    {
+     "label": "chain 18",
+     "value": 1,
+     "text": "1",
+     "tone": "tree",
+     "at": "Our pack has thirty eight",
+     "delay": 0.68
+    }
+   ]
+  },
+  {
+   "type": "stat",
+   "x": 1300,
+   "y": 430,
+   "w": 460,
+   "value": 38,
+   "size": 110,
+   "tone": "tree",
+   "label": "DELTAS IN OUR PACK",
+   "at": "Our pack has thirty eight"
+  },
+  {
+   "type": "stat",
+   "x": 1300,
+   "y": 650,
+   "w": 460,
+   "value": 50,
+   "size": 90,
+   "tone": "commit",
+   "label": "DEFAULT MAX DEPTH",
+   "at": "The default limit is fifty"
+  }
+ ]
+}

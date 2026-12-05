@@ -1,0 +1,350 @@
+<template>
+<style>
+/* How Git Works: the "Plumbing" look.
+   Light and airy but low-glare: dim paper (never white), soft ink (never black), muted accents, no bright flashes.
+   Every git object type owns one colour: blob amber, tree teal, commit vermilion, tag violet, ref blue.
+   Inter for words, JetBrains Mono for hashes/paths/terminal, Playfair Display italic for the emphasised word.
+   Inlined into every scene by tools/build.py; rules on root.L or root.V (with the hash) apply to one format only. */
+#root {
+  --ground: #e5dfd2;
+  --paper: #ece6da;
+  --panel: #f1ece2;
+  --line: #d3cab8;
+  --ink: #2e323c;
+  --ink2: #4a4e58;
+  --muted: #625b4f;
+  --blob: #8a5a08;
+  --tree: #11655f;
+  --commit: #a83a22;
+  --tag: #6a52b0;
+  --ref: #2a5e88;
+  --sans: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --serif: "Playfair Display", serif;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+#root * {
+  box-sizing: border-box;
+}
+.abs {
+  position: absolute;
+}
+em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--commit);
+  letter-spacing: 0;
+}
+
+/* running header: a small branch glyph + series name; episode pill + scene title */
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 600 22px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tag b {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 19px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 19px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mark i {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+  margin-right: 6px;
+  background:
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 0 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 12px 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--tree) 4px, transparent 4.6px) 24px 0 / 10px 10px no-repeat;
+}
+#root .tag { left: 96px; top: 52px; }
+#root .mark { right: 96px; top: 62px; }
+/* labels, chips, panels, notes */
+.lbl {
+  position: absolute;
+  font: 600 22px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.panel {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(60, 50, 30, 0.08);
+}
+.note {
+  position: absolute;
+  font: 400 30px/1.35 var(--sans);
+  color: var(--ink);
+}
+
+/* git objects: a card with a coloured type tab */
+.obj {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #f3eee5;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(60, 50, 30, 0.09);
+}
+.objtype {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  font: 700 18px/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: #f3eee5;
+}
+.ficon {
+  display: inline-block;
+  height: 22px;
+  border: 2px solid;
+}
+.fguide {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  background: var(--line);
+}
+.term { background: #f4efe6; }
+.dagdot {
+  position: absolute;
+  border-radius: 50%;
+  border: 5px solid;
+}
+.refpill {
+  height: 44px;
+  border: 2px solid;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 22px/1 var(--mono);
+}
+.refstem {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+}
+
+/* bar chart rows */
+.bar-track {
+  position: absolute;
+  border-radius: 10px;
+  background: rgba(125, 118, 104, 0.12);
+}
+.bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px;
+  transform-origin: left center;
+}
+
+/* subtitles (drafts only until narration): soft paper pill, ink text */
+.sub {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0;
+}
+.sub span {
+  padding: 8px 20px;
+  border-radius: 10px;
+  background: rgba(241, 236, 226, 0.92);
+  box-shadow: 0 6px 18px rgba(60, 50, 30, 0.1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#root .sub {
+  left: 192px;
+  width: 1536px;
+  top: 880px;
+  height: 92px;
+  font: 500 34px/1.45 var(--sans);
+}
+/* ambient: a warm wash blooms behind each scene and breathes a little */
+.lvglow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(201, 138, 30, 0.09), rgba(201, 138, 30, 0) 62%); opacity: 0; pointer-events: none; }
+
+/* camera rig (build.py): three nested full-frame wrappers so entry/exit, drift and punch-ins never fight */
+.cam { position: absolute; inset: 0; }
+.yt-cm-defocus { position: absolute; inset: 0; pointer-events: none; opacity: 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%); }
+
+.d{opacity:0}
+</style>
+<div id="root" data-composition-id="s02" data-start="0" data-duration="32.54" data-width="1920" data-height="1080">
+<div class="mark" data-layout-ignore><i></i>How Git Works</div>
+<div class="tag"><b>Ep 01</b>Fingerprints for data</div>
+<div class="lvglow" id="s02-glow" style="left:260px;top:-160px;width:1400px;height:1400px"></div>
+<div class="cam" id="s02-cam"><div class="cam" id="s02-drift"><div class="cam" id="s02-punch">
+<div id="s02-e1" class="abs" data-layout-ignore style="left:80px;top:600px;white-space:nowrap;font:700 360px/1 var(--sans);letter-spacing:-0.04em;color:rgba(46,50,60,0.032);opacity:0">fingerprint</div>
+<div id="s02-e2-0" class="chip d s02-e2-t" style="left:160px;top:260px;width:300px;height:90px;font:600 30px/1.15 var(--mono);border-color:#8a5a08;background:rgba(201,138,30,0.13);color:#8a5a08;"><span>a word</span></div>
+<div id="s02-e2-1" class="chip d s02-e2-t" style="left:486px;top:260px;width:300px;height:90px;font:600 30px/1.15 var(--mono);border-color:#8a5a08;background:rgba(201,138,30,0.13);color:#8a5a08;"><span>a photo</span></div>
+<div id="s02-e2-2" class="chip d s02-e2-t" style="left:812px;top:260px;width:300px;height:90px;font:600 30px/1.15 var(--mono);border-color:#8a5a08;background:rgba(201,138,30,0.13);color:#8a5a08;"><span>a film</span></div>
+<div id="s02-e3" class="lbl d" style="left:160px;top:220px">ANY AMOUNT OF DATA</div>
+<div id="s02-e4" class="abs d" style="left:0;top:0;width:1920px;height:1080px"><svg width="1920" height="1080" viewBox="0 0 1920 1080"><path id="s02-e4-p" d="M1180 305 L1300 305 M1283.8 312.8 L1300 305 L1283.8 297.2" stroke="#625b4f" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="180" stroke-dashoffset="180"/></svg><div class="lbl" style="left:1080px;top:265px;width:320px;text-align:center;font-size:22px;color:#625b4f">hash</div></div>
+<div id="s02-e5" class="chip d " style="left:1320px;top:260px;width:440px;height:90px;font:600 30px/1.15 var(--mono);border-color:#a83a22;background:rgba(196,73,46,0.11);color:#a83a22;"><span>fixed-size digest</span></div>
+<div id="s02-e6" class="panel d" style="left:160px;top:470px;width:513px;height:170px;border-color:#11655f;background:rgba(31,127,121,0.11)"><div class="abs" style="left:26px;top:22px;width:461px;font:700 32px/1.1 var(--mono);color:#11655f">deterministic</div><div class="abs" style="left:26px;top:72px;width:461px;font:400 26px/1.35 var(--sans);color:#4a4e58">same input → same hash, always</div></div>
+<div id="s02-e7" class="panel d" style="left:703px;top:470px;width:513px;height:170px;border-color:#2a5e88;background:rgba(47,104,150,0.11)"><div class="abs" style="left:26px;top:22px;width:461px;font:700 32px/1.1 var(--mono);color:#2a5e88">fast</div><div class="abs" style="left:26px;top:72px;width:461px;font:400 26px/1.35 var(--sans);color:#4a4e58">gigabytes per second</div></div>
+<div id="s02-e8" class="panel d" style="left:1247px;top:470px;width:513px;height:170px;border-color:#a83a22;background:rgba(196,73,46,0.11)"><div class="abs" style="left:26px;top:22px;width:461px;font:700 32px/1.1 var(--mono);color:#a83a22">scatters</div><div class="abs" style="left:26px;top:72px;width:461px;font:400 26px/1.35 var(--sans);color:#4a4e58">flip one bit → ~half the output flips</div></div>
+<div id="s02-e9" class="note d" style="left:160px;top:720px;width:1600px;text-align:center;font:700 48px/1.15 var(--sans);letter-spacing:-0.02em;color:#2e323c"><span class="w" style="display:inline-block">A</span> <span class="w" style="display:inline-block"><em>fingerprint</em></span> <span class="w" style="display:inline-block">for</span> <span class="w" style="display:inline-block">data.</span></div>
+</div></div></div><div class="yt-cm-defocus" id="s02-defocus"></div>
+<div class="sub" id="s02-sub0"><span>Start with a hash function.</span></div>
+<div class="sub" id="s02-sub1"><span>It takes any amount of data,</span></div>
+<div class="sub" id="s02-sub2"><span>a word, a photo, a whole film,</span></div>
+<div class="sub" id="s02-sub3"><span>and boils it down to a short fixed-size number called a hash,</span></div>
+<div class="sub" id="s02-sub4"><span>or digest.</span></div>
+<div class="sub" id="s02-sub5"><span>Three properties matter.</span></div>
+<div class="sub" id="s02-sub6"><span>It is deterministic:</span></div>
+<div class="sub" id="s02-sub7"><span>the same input always gives the same hash.</span></div>
+<div class="sub" id="s02-sub8"><span>It is fast to compute.</span></div>
+<div class="sub" id="s02-sub9"><span>And it scatters:</span></div>
+<div class="sub" id="s02-sub10"><span>change a single bit of the input and roughly half the bits</span></div>
+<div class="sub" id="s02-sub11"><span>of the output flip, so similar inputs give completely unrelated hashes.</span></div>
+<div class="sub" id="s02-sub12"><span>Think of it as a fingerprint for data.</span></div>
+</div>
+<script>
+
+const WORDS = ["Start", "with", "a", "hash", "function.", "It", "takes", "any", "amount", "of", "data,", "a", "word,", "a", "photo,", "a", "whole", "film,", "and", "boils", "it", "down", "to", "a", "short", "fixed-size", "number", "called", "a", "hash,", "or", "digest.", "Three", "properties", "matter.", "It", "is", "deterministic:", "the", "same", "input", "always", "gives", "the", "same", "hash.", "It", "is", "fast", "to", "compute.", "And", "it", "scatters:", "change", "a", "single", "bit", "of", "the", "input", "and", "roughly", "half", "the", "bits", "of", "the", "output", "flip,", "so", "similar", "inputs", "give", "completely", "unrelated", "hashes.", "Think", "of", "it", "as", "a", "fingerprint", "for", "data."];
+const WPS = 2.6;
+const WT = [0.67, 0.85, 1.21, 1.29, 1.66, 2.56, 2.68, 3.02, 3.12, 3.47, 3.56, 4.1, 4.41, 5.0, 5.29, 5.94, 6.3, 6.52, 7.5, 7.6, 7.9, 8.12, 8.4, 8.53, 8.6, 8.93, 9.6, 10.17, 10.53, 10.6, 11.19, 11.49, 12.67, 12.81, 13.64, 14.4, 14.53, 14.68, 15.4, 15.64, 15.96, 16.41, 16.84, 17.29, 17.48, 17.8, 18.4, 18.67, 18.77, 19.12, 19.29, 19.92, 20.15, 20.53, 21.4, 21.88, 21.96, 22.44, 22.68, 22.84, 23.28, 23.48, 23.72, 24.3, 24.6, 24.84, 25.15, 25.5, 25.56, 26.12, 26.52, 26.64, 27.13, 27.42, 27.7, 28.27, 28.81, 29.66, 29.77, 29.86, 30.02, 30.12, 30.18, 30.91, 31.17]; // real word start times from the narration, or null (then estimated from WPS)
+const LEAD = 0.4;
+const NORM = WORDS.map((w) => w.toLowerCase().replace(/[^a-z0-9']+/g, ""));
+function at(phrase, nth) {
+  const q = phrase.toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z0-9']+/g, "")).filter(Boolean);
+  let hit = 0;
+  for (let i = 0; i + q.length <= NORM.length; i++) {
+    let ok = true;
+    for (let j = 0; j < q.length; j++) if (NORM[i + j] !== q[j]) { ok = false; break; }
+    if (ok) { if (hit === (nth || 0)) return WT ? WT[i] : LEAD + i / WPS; hit++; }
+  }
+  throw new Error("cue not found in narration: " + phrase);
+}
+const tl = gsap.timeline({ paused: true });
+function show(sel, t, o) {
+  o = o || {};
+  return tl.fromTo(sel, { opacity: 0, y: o.y === undefined ? 18 : o.y, x: o.x || 0 },
+    { opacity: 1, y: 0, x: 0, duration: o.d || 0.5, ease: "power3.out" }, t);
+}
+function hide(sel, t, d) {
+  return tl.to(sel, { opacity: 0, duration: d || 0.4, ease: "power2.in" }, t);
+}
+// yt-camera-move (HyperFrames registry): punch-in / camera move on a wrapper, reset, and an edge-defocus pulse
+function ytCameraMove(tl, target, at, opts) {
+  opts = opts || {};
+  var dur = opts.dur === undefined ? 1.2 : opts.dur;
+  gsap.set(target, { transformPerspective: 1200, transformOrigin: opts.origin || "50% 50%" });
+  tl.to(target, { scale: 1 + (opts.zoom === undefined ? 0.11 : opts.zoom), x: opts.slideX || 0, y: opts.slideY || 0,
+    rotationX: opts.tilt || 0, rotationY: opts.pan || 0, rotation: opts.roll || 0, duration: dur, ease: opts.ease || "power2.inOut" }, at);
+}
+function ytCameraReset(tl, target, at, opts) {
+  opts = opts || {};
+  tl.to(target, { scale: 1, x: 0, y: 0, rotationX: 0, rotationY: 0, rotation: 0, duration: opts.dur === undefined ? 1.2 : opts.dur,
+    ease: opts.ease || "power2.inOut" }, at);
+}
+function ytDefocusPulse(tl, target, at, dur) {
+  dur = dur === undefined ? 1.2 : dur;
+  tl.to(target, { opacity: 1, duration: dur * 0.45, ease: "power2.out" }, at);
+  tl.to(target, { opacity: 0, duration: dur * 0.55, ease: "power2.in" }, at + dur * 0.45);
+}
+
+function decodeText(sel, finalText, t, dur) {
+  const el = document.querySelector(sel); const G = "0123456789abcdef"; const n = finalText.length; const p = { v: 0 };
+  tl.fromTo(p, { v: 0 }, { v: 1, duration: dur, ease: "none", onUpdate: () => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const f = 0.25 + 0.75 * i / Math.max(1, n - 1); const ch = finalText[i];
+      s += (p.v >= f || ch === " ") ? ch : G[(i * 7 + Math.floor(p.v * 48) + ch.charCodeAt(0)) % 16];
+    }
+    el.textContent = s; } }, t);
+}
+
+const DUR = 32.54;
+tl.fromTo("#s02-glow", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 1.6, ease: "sine.out" }, 0);
+tl.to("#s02-glow", { scale: 1.06, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 11 }, 1.6);
+tl.fromTo("#s02-cam", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0);
+tl.fromTo("#s02-drift", { scale: 1, x: 0 }, { scale: 1.035, x: -18, duration: DUR, ease: "sine.inOut" }, 0);
+tl.to("#s02-cam", { opacity: 0, scale: 1.2, filter: "blur(12px)", duration: 0.45, ease: "power2.in" }, DUR - 0.45);
+
+tl.fromTo("#s02-e1", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 1.2, ease: "power2.out" }, 0.2);
+tl.to("#s02-e1", { x: -160, duration: DUR, ease: "none" }, 0.2);
+tl.fromTo("#s02-e3", { opacity: 0, x: 0, y: 18 }, { opacity: 1, x: 0, y: 0, duration: 0.5, ease: "power3.out" }, at("a word, a photo", 0));
+tl.fromTo(".s02-e2-t", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)", stagger: 0.08 }, at("a word, a photo", 0));
+tl.fromTo("#s02-e4", { opacity: 0 }, { opacity: 1, duration: 0.2 }, at("boils it down", 0));
+tl.fromTo("#s02-e4-p", { strokeDashoffset: 180 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, at("boils it down", 0));
+tl.fromTo("#s02-e5", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("fixed-size number", 0));
+tl.fromTo("#s02-e6", { opacity: 0, rotationX: -70, y: 40, transformPerspective: 1200, transformOrigin: "50% 0%" }, { opacity: 1, rotationX: 0, y: 0, duration: 0.6, ease: "back.out(1.4)" }, at("It is deterministic", 0));
+tl.fromTo("#s02-e7", { opacity: 0, rotationX: -70, y: 40, transformPerspective: 1200, transformOrigin: "50% 0%" }, { opacity: 1, rotationX: 0, y: 0, duration: 0.6, ease: "back.out(1.4)" }, at("It is fast", 0));
+tl.fromTo("#s02-e8", { opacity: 0, rotationX: -70, y: 40, transformPerspective: 1200, transformOrigin: "50% 0%" }, { opacity: 1, rotationX: 0, y: 0, duration: 0.6, ease: "back.out(1.4)" }, at("And it scatters", 0));
+tl.set("#s02-e9", { opacity: 1 }, at("Think of it as", 0));
+tl.fromTo("#s02-e9 .w", { opacity: 0, x: 70, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out", stagger: 0.07 }, at("Think of it as", 0));
+
+tl.fromTo("#s02-sub0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 0.670);tl.to("#s02-sub0", { opacity: 0, duration: 0.12, ease: "none" }, 2.390);
+tl.fromTo("#s02-sub1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 2.560);tl.to("#s02-sub1", { opacity: 0, duration: 0.12, ease: "none" }, 3.930);
+tl.fromTo("#s02-sub2", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 4.100);tl.to("#s02-sub2", { opacity: 0, duration: 0.12, ease: "none" }, 6.970);
+tl.fromTo("#s02-sub3", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 7.500);tl.to("#s02-sub3", { opacity: 0, duration: 0.12, ease: "none" }, 11.020);
+tl.fromTo("#s02-sub4", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 11.190);tl.to("#s02-sub4", { opacity: 0, duration: 0.12, ease: "none" }, 12.230);
+tl.fromTo("#s02-sub5", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 12.670);tl.to("#s02-sub5", { opacity: 0, duration: 0.12, ease: "none" }, 14.230);
+tl.fromTo("#s02-sub6", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 14.400);tl.to("#s02-sub6", { opacity: 0, duration: 0.12, ease: "none" }, 15.230);
+tl.fromTo("#s02-sub7", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 15.400);tl.to("#s02-sub7", { opacity: 0, duration: 0.12, ease: "none" }, 18.220);
+tl.fromTo("#s02-sub8", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 18.400);tl.to("#s02-sub8", { opacity: 0, duration: 0.12, ease: "none" }, 19.750);
+tl.fromTo("#s02-sub9", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 19.920);tl.to("#s02-sub9", { opacity: 0, duration: 0.12, ease: "none" }, 21.230);
+tl.fromTo("#s02-sub10", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 21.400);tl.to("#s02-sub10", { opacity: 0, duration: 0.12, ease: "none" }, 24.980);
+tl.fromTo("#s02-sub11", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 25.150);tl.to("#s02-sub11", { opacity: 0, duration: 0.12, ease: "none" }, 29.230);
+tl.fromTo("#s02-sub12", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 29.660);tl.to("#s02-sub12", { opacity: 0, duration: 0.12, ease: "none" }, 31.230);
+tl.set({}, {}, DUR);
+window.__timelines["s02"] = tl;
+</script>
+</template>

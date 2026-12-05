@@ -1,0 +1,126 @@
+{
+ "els": [
+  {
+   "type": "bars",
+   "x": 160,
+   "y": 170,
+   "w": 1000,
+   "max": 100,
+   "label_w": 260,
+   "rh": 40,
+   "gap": 14,
+   "size": 22,
+   "rows": [
+    {
+     "label": "git 2015",
+     "value": 69.3,
+     "tone": "commit",
+     "at": "git goes from about sixty"
+    },
+    {
+     "label": "git 2018",
+     "value": 87.2,
+     "tone": "commit",
+     "at": "eighty seven percent"
+    },
+    {
+     "label": "git 2022",
+     "value": 93.9,
+     "tone": "commit",
+     "at": "ninety four percent"
+    },
+    {
+     "label": "svn 2015",
+     "value": 36.9,
+     "tone": "ref",
+     "at": "while Subversion falls"
+    },
+    {
+     "label": "svn 2018",
+     "value": 16.1,
+     "tone": "ref",
+     "at": "while Subversion falls",
+     "delay": 0.3
+    },
+    {
+     "label": "svn 2022",
+     "value": 5.2,
+     "tone": "ref",
+     "at": "from thirty seven to five"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "x": 160,
+   "y": 520,
+   "w": 1000,
+   "size": 20,
+   "font": "mono",
+   "color": "muted",
+   "text": "STACK OVERFLOW DEVELOPER SURVEY · % OF RESPONDENTS",
+   "at": "In Stack Overflow's developer"
+  },
+  {
+   "type": "list",
+   "x": 1200,
+   "y": 180,
+   "w": 560,
+   "size": 26,
+   "tone": "tree",
+   "items": [
+    {
+     "text": "2017 · Python → GitHub",
+     "at": "Python moves to GitHub"
+    },
+    {
+     "text": "2017 · Windows → git",
+     "at": "Microsoft moves Windows itself"
+    },
+    {
+     "text": "2018 · Microsoft buys GitHub",
+     "at": "A year later Microsoft buys"
+    },
+    {
+     "text": "2020 · Bitbucket drops hg",
+     "at": "Bitbucket switches off Mercurial"
+    }
+   ]
+  },
+  {
+   "type": "stat",
+   "x": 160,
+   "y": 600,
+   "w": 760,
+   "align": "left",
+   "value": 3.5,
+   "decimals": 1,
+   "suffix": "M files",
+   "size": 100,
+   "tone": "ref",
+   "label": "WINDOWS IN GIT · ~300 GB",
+   "at": "three and a half million files"
+  },
+  {
+   "type": "stat",
+   "x": 1000,
+   "y": 600,
+   "w": 760,
+   "align": "left",
+   "value": 7.5,
+   "decimals": 1,
+   "prefix": "$",
+   "suffix": "B",
+   "size": 100,
+   "tone": "tree",
+   "label": "MICROSOFT BUYS GITHUB · 2018",
+   "at": "for seven and a half billion"
+  },
+  {
+   "type": "camera",
+   "at": "for seven and a half billion",
+   "zoom": 0.06,
+   "slideY": -40
+  }
+ ]
+}

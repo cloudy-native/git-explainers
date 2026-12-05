@@ -1,0 +1,132 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 160,
+   "w": 1000,
+   "size": 21,
+   "title": "~/notes · git add -p",
+   "at": "Git add dash p walks",
+   "lines": [
+    {
+     "cmd": "git add -p",
+     "at": "Git add dash p walks"
+    },
+    {
+     "print": "@@ -1,5 +1,5 @@\n-line 2\n+line 2, fixed typo",
+     "tone": "tree",
+     "at": "a typo fix near the top"
+    },
+    {
+     "print": "(1/2) Stage this hunk [y,n,q,a,d,…]? y",
+     "tone": "ink",
+     "at": "Answer yes to the first"
+    },
+    {
+     "print": "@@ -15,6 +15,6 @@\n-line 18\n+line 18, half-finished idea",
+     "tone": "commit",
+     "at": "a half finished idea"
+    },
+    {
+     "print": "(2/2) Stage this hunk [y,n,q,a,d,…]? n",
+     "tone": "ink",
+     "at": "and no to the second"
+    }
+   ]
+  },
+  {
+   "type": "matrix",
+   "x": 1200,
+   "y": 160,
+   "label_w": 0,
+   "rh": 96,
+   "size": 24,
+   "at": "The index now holds",
+   "cols": [
+    {
+     "title": "index",
+     "tone": "tree",
+     "w": 560,
+     "at": "The index now holds"
+    }
+   ],
+   "rows": [
+    "",
+    ""
+   ],
+   "cells": [
+    [
+     [
+      {
+       "text": "line 2, fixed typo",
+       "tone": "tree",
+       "at": "The index now holds"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "text": "line 18 (unchanged)",
+       "tone": "muted",
+       "at": "The index now holds"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "matrix",
+   "x": 1200,
+   "y": 440,
+   "label_w": 0,
+   "rh": 96,
+   "size": 24,
+   "at": "the idea stays in",
+   "cols": [
+    {
+     "title": "working tree",
+     "tone": "blob",
+     "w": 560,
+     "at": "the idea stays in"
+    }
+   ],
+   "rows": [
+    "",
+    ""
+   ],
+   "cells": [
+    [
+     [
+      {
+       "text": "line 2, fixed typo",
+       "tone": "blob",
+       "at": "the idea stays in"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "text": "line 18, half-finished idea",
+       "tone": "commit",
+       "at": "the idea stays in"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 740,
+   "w": 1000,
+   "h": 76,
+   "size": 28,
+   "text": "git status --short → MM notes.txt",
+   "tone": "tree",
+   "at": "your next commit is clean"
+  }
+ ]
+}

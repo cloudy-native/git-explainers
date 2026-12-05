@@ -1,0 +1,145 @@
+{
+ "els": [
+  {
+   "type": "statement",
+   "y": 230,
+   "size": 130,
+   "text": "How Git *Works*",
+   "at": 0.2,
+   "out": "We have seen how git"
+  },
+  {
+   "type": "strip",
+   "x": 400,
+   "y": 300,
+   "w": 260,
+   "h": 90,
+   "gap": 30,
+   "size": 32,
+   "tokens": [
+    "objects",
+    "packs",
+    "index",
+    "???"
+   ],
+   "tones": [
+    "blob",
+    "ref",
+    "tree",
+    "commit"
+   ],
+   "label": "EPISODES 01 – 03",
+   "at": "We have seen how git",
+   "out": "But a repository full"
+  },
+  {
+   "type": "hash",
+   "x": 160,
+   "y": 270,
+   "w": 1600,
+   "align": "center",
+   "size": 46,
+   "text": "13ecba3c85532275dbf14b3ba87c867ee9ce0126",
+   "short": 0,
+   "tone": "commit",
+   "label": "QUICK: WHAT'S THIS?",
+   "at": "Nobody remembers hashes",
+   "out": "This is episode four"
+  },
+  {
+   "type": "branchline",
+   "num": "04",
+   "branch": "ep/04-refs",
+   "commits": [
+    [
+     "a981c74",
+     "A branch is a file"
+    ],
+    [
+     "3ed7b24",
+     "Creating a branch"
+    ],
+    [
+     "0141c7b",
+     "HEAD"
+    ],
+    [
+     "3b4576f",
+     "Switching and committing"
+    ],
+    [
+     "8aabc4a",
+     "Detached HEAD"
+    ],
+    [
+     "0758a66",
+     "Two kinds of tag"
+    ],
+    [
+     "2da24b0",
+     "Remote-tracking refs"
+    ],
+    [
+     "a9a1df5",
+     "Refspecs"
+    ],
+    [
+     "40e3db1",
+     "Every ref at once"
+    ],
+    [
+     "4cb1f93",
+     "packed-refs"
+    ],
+    [
+     "54a13cc",
+     "reftable"
+    ],
+    [
+     "f977fa9",
+     "Oops"
+    ],
+    [
+     "4462d1b",
+     "Unreachable"
+    ],
+    [
+     "2fcc78f",
+     "The reflog"
+    ],
+    [
+     "57197b7",
+     "The rescue"
+    ],
+    [
+     "613cfd2",
+     "A deleted branch"
+    ],
+    [
+     "5e28799",
+     "How long is forever?"
+    ],
+    [
+     "1537c1b",
+     "What the reflog is not"
+    ],
+    [
+     "740feec",
+     "Recap"
+    ]
+   ],
+   "merge_hash": "74c3787",
+   "labels": [
+    0,
+    3,
+    7,
+    11,
+    15,
+    18
+   ],
+   "mode": "start",
+   "at": "This is episode four",
+   "branch_at": "refs, the names git puts"
+  }
+ ]
+}

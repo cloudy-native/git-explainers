@@ -1,0 +1,333 @@
+<template>
+<style>
+/* How Git Works: the "Plumbing" look.
+   Light and airy but low-glare: dim paper (never white), soft ink (never black), muted accents, no bright flashes.
+   Every git object type owns one colour: blob amber, tree teal, commit vermilion, tag violet, ref blue.
+   Inter for words, JetBrains Mono for hashes/paths/terminal, Playfair Display italic for the emphasised word.
+   Inlined into every scene by tools/build.py; rules on root.L or root.V (with the hash) apply to one format only. */
+#root {
+  --ground: #e5dfd2;
+  --paper: #ece6da;
+  --panel: #f1ece2;
+  --line: #d3cab8;
+  --ink: #2e323c;
+  --ink2: #4a4e58;
+  --muted: #625b4f;
+  --blob: #8a5a08;
+  --tree: #11655f;
+  --commit: #a83a22;
+  --tag: #6a52b0;
+  --ref: #2a5e88;
+  --sans: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --serif: "Playfair Display", serif;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+#root * {
+  box-sizing: border-box;
+}
+.abs {
+  position: absolute;
+}
+em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--commit);
+  letter-spacing: 0;
+}
+
+/* running header: a small branch glyph + series name; episode pill + scene title */
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 600 22px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tag b {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 19px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 19px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mark i {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+  margin-right: 6px;
+  background:
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 0 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 12px 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--tree) 4px, transparent 4.6px) 24px 0 / 10px 10px no-repeat;
+}
+#root .tag { left: 96px; top: 52px; }
+#root .mark { right: 96px; top: 62px; }
+/* labels, chips, panels, notes */
+.lbl {
+  position: absolute;
+  font: 600 22px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.panel {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(60, 50, 30, 0.08);
+}
+.note {
+  position: absolute;
+  font: 400 30px/1.35 var(--sans);
+  color: var(--ink);
+}
+
+/* git objects: a card with a coloured type tab */
+.obj {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #f3eee5;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(60, 50, 30, 0.09);
+}
+.objtype {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  font: 700 18px/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: #f3eee5;
+}
+.ficon {
+  display: inline-block;
+  height: 22px;
+  border: 2px solid;
+}
+.fguide {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  background: var(--line);
+}
+.term { background: #f4efe6; }
+.dagdot {
+  position: absolute;
+  border-radius: 50%;
+  border: 5px solid;
+}
+.refpill {
+  height: 44px;
+  border: 2px solid;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 22px/1 var(--mono);
+}
+.refstem {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+}
+
+/* bar chart rows */
+.bar-track {
+  position: absolute;
+  border-radius: 10px;
+  background: rgba(125, 118, 104, 0.12);
+}
+.bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px;
+  transform-origin: left center;
+}
+
+/* subtitles (drafts only until narration): soft paper pill, ink text */
+.sub {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0;
+}
+.sub span {
+  padding: 8px 20px;
+  border-radius: 10px;
+  background: rgba(241, 236, 226, 0.92);
+  box-shadow: 0 6px 18px rgba(60, 50, 30, 0.1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#root .sub {
+  left: 192px;
+  width: 1536px;
+  top: 880px;
+  height: 92px;
+  font: 500 34px/1.45 var(--sans);
+}
+/* ambient: a warm wash blooms behind each scene and breathes a little */
+.lvglow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(201, 138, 30, 0.09), rgba(201, 138, 30, 0) 62%); opacity: 0; pointer-events: none; }
+
+/* camera rig (build.py): three nested full-frame wrappers so entry/exit, drift and punch-ins never fight */
+.cam { position: absolute; inset: 0; }
+.yt-cm-defocus { position: absolute; inset: 0; pointer-events: none; opacity: 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%); }
+
+.d{opacity:0}
+</style>
+<div data-hf-id="hf-emun" id="root" data-composition-id="s14" data-start="0" data-duration="25.25" data-width="1920" data-height="1080">
+<div data-hf-id="hf-np7y" class="mark" data-layout-ignore><i data-hf-id="hf-wt6k"></i>How Git Works</div>
+<div data-hf-id="hf-0skn" class="tag"><b data-hf-id="hf-nx9y">Ep 02</b>Binary search</div>
+<div data-hf-id="hf-tf19" class="lvglow" id="s14-glow" style="left:260px;top:-160px;width:1400px;height:1400px"></div>
+<div data-hf-id="hf-tf7r" class="cam" id="s14-cam"><div data-hf-id="hf-0jy7" class="cam" id="s14-drift"><div data-hf-id="hf-koee" class="cam" id="s14-punch">
+<div data-hf-id="hf-00s2" id="s14-e1" class="abs d" style="left:260px;top:170px;width:120px;height:640px"><div data-hf-id="hf-s6wy" class="abs" style="left:0;top:0.00px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-228m" class="abs" style="left:0;top:5.29px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-wrhy" class="abs" style="left:0;top:10.58px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-hjpb" class="abs" style="left:0;top:15.87px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-7n7o" class="abs" style="left:0;top:21.16px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-7fi7" class="abs" style="left:0;top:26.45px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-ude3" class="abs" style="left:0;top:31.74px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-erow" class="abs" style="left:0;top:37.02px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-v8iy" class="abs" style="left:0;top:42.31px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-7ub1" class="abs" style="left:0;top:47.60px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-y3o2" class="abs" style="left:0;top:52.89px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-dk7q" class="abs" style="left:0;top:58.18px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-yiw8" class="abs" style="left:0;top:63.47px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-gnez" class="abs" style="left:0;top:68.76px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-st9a" class="abs" style="left:0;top:74.05px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-fwor" class="abs" style="left:0;top:79.34px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-kuha" class="abs" style="left:0;top:84.63px;width:90px;height:3.79px;background:#8a5a08"></div><div data-hf-id="hf-81vy" class="abs" style="left:0;top:89.92px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-e2kj" class="abs" style="left:0;top:95.21px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-wqve" class="abs" style="left:0;top:100.50px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-i15y" class="abs" style="left:0;top:105.79px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-4gi4" class="abs" style="left:0;top:111.07px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-1z0r" class="abs" style="left:0;top:116.36px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-31g5" class="abs" style="left:0;top:121.65px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-66aq" class="abs" style="left:0;top:126.94px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-k7qv" class="abs" style="left:0;top:132.23px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-y5vu" class="abs" style="left:0;top:137.52px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-jsgm" class="abs" style="left:0;top:142.81px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-w73u" class="abs" style="left:0;top:148.10px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-aidr" class="abs" style="left:0;top:153.39px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-8vgm" class="abs" style="left:0;top:158.68px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-tita" class="abs" style="left:0;top:163.97px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-rc80" class="abs" style="left:0;top:169.26px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-875k" class="abs" style="left:0;top:174.55px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-9u8m" class="abs" style="left:0;top:179.83px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-uo65" class="abs" style="left:0;top:185.12px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-83bn" class="abs" style="left:0;top:190.41px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-abci" class="abs" style="left:0;top:195.70px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-7g9y" class="abs" style="left:0;top:200.99px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-ptlk" class="abs" style="left:0;top:206.28px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-1ajq" class="abs" style="left:0;top:211.57px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-dk3z" class="abs" style="left:0;top:216.86px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-77m2" class="abs" style="left:0;top:222.15px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-knyt" class="abs" style="left:0;top:227.44px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-qj55" class="abs" style="left:0;top:232.73px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-d62z" class="abs" style="left:0;top:238.02px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-4a3v" class="abs" style="left:0;top:243.31px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-4tbu" class="abs" style="left:0;top:248.60px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-ytqk" class="abs" style="left:0;top:253.88px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-s90u" class="abs" style="left:0;top:259.17px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-7lvo" class="abs" style="left:0;top:264.46px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-8ibn" class="abs" style="left:0;top:269.75px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-c6eg" class="abs" style="left:0;top:275.04px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-i5bm" class="abs" style="left:0;top:280.33px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-5dt1" class="abs" style="left:0;top:285.62px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-sbmx" class="abs" style="left:0;top:290.91px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-fdun" class="abs" style="left:0;top:296.20px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-l1pr" class="abs" style="left:0;top:301.49px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-n0ps" class="abs" style="left:0;top:306.78px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-4ap1" class="abs" style="left:0;top:312.07px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-3imw" class="abs" style="left:0;top:317.36px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-jinf" class="abs" style="left:0;top:322.64px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-v50o" class="abs" style="left:0;top:327.93px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-twjv" class="abs" style="left:0;top:333.22px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-d7yy" class="abs" style="left:0;top:338.51px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-nsqm" class="abs" style="left:0;top:343.80px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-zp7j" class="abs" style="left:0;top:349.09px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-v7kl" class="abs" style="left:0;top:354.38px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-akyo" class="abs" style="left:0;top:359.67px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-jh0w" class="abs" style="left:0;top:364.96px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-tfi9" class="abs" style="left:0;top:370.25px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-71hk" class="abs" style="left:0;top:375.54px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-cz0k" class="abs" style="left:0;top:380.83px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-khrg" class="abs" style="left:0;top:386.12px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-m1bn" class="abs" style="left:0;top:391.40px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-75yx" class="abs" style="left:0;top:396.69px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-s0u2" class="abs" style="left:0;top:401.98px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-blwq" class="abs" style="left:0;top:407.27px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-rf7o" class="abs" style="left:0;top:412.56px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-dshp" class="abs" style="left:0;top:417.85px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-2eva" class="abs" style="left:0;top:423.14px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-wmll" class="abs" style="left:0;top:428.43px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-juh1" class="abs" style="left:0;top:433.72px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-xoo1" class="abs" style="left:0;top:439.01px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-sgvl" class="abs" style="left:0;top:444.30px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-6lz5" class="abs" style="left:0;top:449.59px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-7hh1" class="abs" style="left:0;top:454.88px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-bgx0" class="abs" style="left:0;top:460.17px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-kx06" class="abs" style="left:0;top:465.45px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-k29w" class="abs" style="left:0;top:470.74px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-pmd0" class="abs" style="left:0;top:476.03px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-fd56" class="abs" style="left:0;top:481.32px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-ie85" class="abs" style="left:0;top:486.61px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-efrd" class="abs" style="left:0;top:491.90px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-ltzg" class="abs" style="left:0;top:497.19px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-8f89" class="abs" style="left:0;top:502.48px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-e4yy" class="abs" style="left:0;top:507.77px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-9lxd" class="abs" style="left:0;top:513.06px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-x8p4" class="abs" style="left:0;top:518.35px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-gss4" class="abs" style="left:0;top:523.64px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-pk8l" class="abs" style="left:0;top:528.93px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-ozrr" class="abs" style="left:0;top:534.21px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-8uuq" class="abs" style="left:0;top:539.50px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-baqn" class="abs" style="left:0;top:544.79px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-rkf4" class="abs" style="left:0;top:550.08px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-8gv7" class="abs" style="left:0;top:555.37px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-p24p" class="abs" style="left:0;top:560.66px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-e6ze" class="abs" style="left:0;top:565.95px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-xtdl" class="abs" style="left:0;top:571.24px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-xd38" class="abs" style="left:0;top:576.53px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-zm4g" class="abs" style="left:0;top:581.82px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-cso6" class="abs" style="left:0;top:587.11px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-4ppq" class="abs" style="left:0;top:592.40px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-r60i" class="abs" style="left:0;top:597.69px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-9cc7" class="abs" style="left:0;top:602.98px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-y1ek" class="abs" style="left:0;top:608.26px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-05cm" class="abs" style="left:0;top:613.55px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-i823" class="abs" style="left:0;top:618.84px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-ab4i" class="abs" style="left:0;top:624.13px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-xhel" class="abs" style="left:0;top:629.42px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-lowh" class="abs" style="left:0;top:634.71px;width:60px;height:3.79px;background:rgba(46,50,60,.28)"></div><div data-hf-id="hf-yrsp" id="s14-e1-win" class="abs" style="left:-14px;top:0;width:118px;height:640px;border:4px solid #2a5e88;border-radius:8px;background:rgba(47,104,150,0.11);transform-origin:50% 0%;opacity:0"></div><div data-hf-id="hf-fk9g" id="s14-e1-mid" class="abs" style="left:-22px;top:0;width:134px;height:4px;background:#a83a22;opacity:0"></div></div>
+<div data-hf-id="hf-3dtd" id="s14-e1-lab" class="abs" style="left:410px;top:170px;width:600px;opacity:0;font:600 26px/1.3 var(--mono);color:#2e323c"></div>
+<div data-hf-id="hf-urps" id="s14-e2" class="abs d" style="left:1000px;top:180px;width:1600px;text-align:left"><div data-hf-id="hf-pyo1" class="lbl" style="position:relative;margin-bottom:12px;color:#8a5a08">LOOKING FOR</div><div data-hf-id="hf-cqpy" style="font:500 34px/1.2 var(--mono);letter-spacing:0.02em;white-space:nowrap"><span data-hf-id="hf-91z4" id="s14-e2-a" style="font-weight:700;color:#8a5a08">1be6b23</span><span data-hf-id="hf-dnrm" id="s14-e2-b" style="color:#625b4f;font-weight:500"></span></div></div>
+<div data-hf-id="hf-3cx6" id="s14-e3" class="note d" style="left:1000px;top:380px;width:760px;font-size:28px"><span data-hf-id="hf-1anx" style="color:#2a5e88;font-family:var(--mono);margin-right:18px">●</span>smaller → drop the top half</div>
+<div data-hf-id="hf-ffjz" id="s14-e4" class="note d" style="left:1000px;top:438px;width:760px;font-size:28px"><span data-hf-id="hf-q5ht" style="color:#2a5e88;font-family:var(--mono);margin-right:18px">●</span>bigger → drop the bottom half</div>
+<div data-hf-id="hf-vzxs" id="s14-e5" class="note d" style="left:1000px;top:496px;width:760px;font-size:28px"><span data-hf-id="hf-rcew" style="color:#2a5e88;font-family:var(--mono);margin-right:18px">●</span>121 names → ≤ 7 steps</div>
+<div data-hf-id="hf-05i9" id="s14-e6" class="chip d " style="left:1000px;top:640px;width:760px;height:84px;font:600 28px/1.15 var(--mono);border-color:#a83a22;background:rgba(196,73,46,0.11);color:#a83a22;"><span data-hf-id="hf-avu3">fan-out = a head start</span></div>
+</div></div></div><div data-hf-id="hf-20ni" class="yt-cm-defocus" id="s14-defocus"></div>
+
+</div>
+<script>
+
+const WORDS = ["Because", "the", "names", "are", "sorted,", "git", "can", "use", "binary", "search.", "Look", "at", "the", "middle", "name.", "If", "the", "one", "you", "want", "is", "smaller,", "throw", "away", "the", "top", "half.", "If", "it", "is", "bigger,", "throw", "away", "the", "bottom", "half.", "Repeat.", "Each", "step", "halves", "what", "is", "left,", "so", "one", "hundred", "twenty", "one", "names", "take", "at", "most", "seven", "steps.", "And", "the", "fan-out", "table", "gives", "a", "head", "start,", "jumping", "straight", "to", "the", "names", "that", "share", "the", "first", "byte."];
+const WPS = 2.6;
+const WT = [0.41, 0.96, 1.19, 1.6, 2.12, 2.48, 2.77, 2.96, 3.16, 3.68, 4.21, 4.53, 4.59, 4.79, 5.19, 5.69, 5.82, 6.01, 6.18, 6.38, 6.62, 6.74, 7.41, 7.75, 8.06, 8.29, 8.51, 9.09, 9.22, 9.41, 9.47, 9.99, 10.32, 10.42, 10.81, 11.17, 11.69, 12.89, 13.21, 13.54, 14.03, 14.22, 14.61, 14.89, 15.11, 15.296, 15.668, 15.994, 16.18, 16.83, 17.15, 17.46, 17.9, 18.67, 19.17, 19.37, 19.58, 19.99, 20.36, 20.5, 20.89, 21.08, 21.49, 21.87, 22.3, 22.42, 22.57, 22.9, 23.19, 23.43, 23.49, 23.85]; // real word start times from the narration, or null (then estimated from WPS)
+const LEAD = 0.4;
+const NORM = WORDS.map((w) => w.toLowerCase().replace(/[^a-z0-9']+/g, ""));
+function at(phrase, nth) {
+  const q = phrase.toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z0-9']+/g, "")).filter(Boolean);
+  let hit = 0;
+  for (let i = 0; i + q.length <= NORM.length; i++) {
+    let ok = true;
+    for (let j = 0; j < q.length; j++) if (NORM[i + j] !== q[j]) { ok = false; break; }
+    if (ok) { if (hit === (nth || 0)) return WT ? WT[i] : LEAD + i / WPS; hit++; }
+  }
+  throw new Error("cue not found in narration: " + phrase);
+}
+const tl = gsap.timeline({ paused: true });
+function show(sel, t, o) {
+  o = o || {};
+  return tl.fromTo(sel, { opacity: 0, y: o.y === undefined ? 18 : o.y, x: o.x || 0 },
+    { opacity: 1, y: 0, x: 0, duration: o.d || 0.5, ease: "power3.out" }, t);
+}
+function hide(sel, t, d) {
+  return tl.to(sel, { opacity: 0, duration: d || 0.4, ease: "power2.in" }, t);
+}
+// yt-camera-move (HyperFrames registry): punch-in / camera move on a wrapper, reset, and an edge-defocus pulse
+function ytCameraMove(tl, target, at, opts) {
+  opts = opts || {};
+  var dur = opts.dur === undefined ? 1.2 : opts.dur;
+  gsap.set(target, { transformPerspective: 1200, transformOrigin: opts.origin || "50% 50%" });
+  tl.to(target, { scale: 1 + (opts.zoom === undefined ? 0.11 : opts.zoom), x: opts.slideX || 0, y: opts.slideY || 0,
+    rotationX: opts.tilt || 0, rotationY: opts.pan || 0, rotation: opts.roll || 0, duration: dur, ease: opts.ease || "power2.inOut" }, at);
+}
+function ytCameraReset(tl, target, at, opts) {
+  opts = opts || {};
+  tl.to(target, { scale: 1, x: 0, y: 0, rotationX: 0, rotationY: 0, rotation: 0, duration: opts.dur === undefined ? 1.2 : opts.dur,
+    ease: opts.ease || "power2.inOut" }, at);
+}
+function ytDefocusPulse(tl, target, at, dur) {
+  dur = dur === undefined ? 1.2 : dur;
+  tl.to(target, { opacity: 1, duration: dur * 0.45, ease: "power2.out" }, at);
+  tl.to(target, { opacity: 0, duration: dur * 0.55, ease: "power2.in" }, at + dur * 0.45);
+}
+
+function decodeText(sel, finalText, t, dur) {
+  const el = document.querySelector(sel); const G = "0123456789abcdef"; const n = finalText.length; const p = { v: 0 };
+  tl.fromTo(p, { v: 0 }, { v: 1, duration: dur, ease: "none", onUpdate: () => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const f = 0.25 + 0.75 * i / Math.max(1, n - 1); const ch = finalText[i];
+      s += (p.v >= f || ch === " ") ? ch : G[(i * 7 + Math.floor(p.v * 48) + ch.charCodeAt(0)) % 16];
+    }
+    el.textContent = s; } }, t);
+}
+
+const DUR = 25.25;
+tl.fromTo("#s14-glow", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 1.6, ease: "sine.out" }, 0);
+tl.to("#s14-glow", { scale: 1.06, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 8 }, 1.6);
+tl.fromTo("#s14-cam", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0);
+tl.fromTo("#s14-drift", { scale: 1, x: 0 }, { scale: 1.035, x: -18, duration: DUR, ease: "sine.inOut" }, 0);
+tl.to("#s14-cam", { opacity: 0, scale: 1.2, filter: "blur(12px)", duration: 0.45, ease: "power2.in" }, DUR - 0.45);
+
+tl.fromTo("#s14-e1", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, at("Because the names are sorted", 0));
+tl.set("#s14-e1-win", { opacity: 1 }, at("Look at the middle name", 0));tl.set("#s14-e1-mid", { opacity: 1 }, at("Look at the middle name", 0));tl.set("#s14-e1-lab", { opacity: 1 }, at("Look at the middle name", 0));
+tl.to("#s14-e1-win", { y: 0.0, scaleY: 1.0000, duration: 0.5, ease: "power3.inOut" }, (at("Look at the middle name", 0)) + 0.00);
+tl.to("#s14-e1-mid", { y: 320.0, duration: 0.5, ease: "power3.inOut" }, (at("Look at the middle name", 0)) + 0.00);
+tl.to("#s14-e1-win", { y: 0.0, scaleY: 0.4959, duration: 0.5, ease: "power3.inOut" }, (at("Look at the middle name", 0)) + 1.60);
+tl.to("#s14-e1-mid", { y: 156.0, duration: 0.5, ease: "power3.inOut" }, (at("Look at the middle name", 0)) + 1.60);
+tl.to("#s14-e1-win", { y: 0.0, scaleY: 0.2397, duration: 0.5, ease: "power3.inOut" }, (at("Look at the middle name", 0)) + 3.20);
+tl.to("#s14-e1-mid", { y: 76.7, duration: 0.5, ease: "power3.inOut" }, (at("Look at the middle name", 0)) + 3.20);
+tl.to("#s14-e1-win", { y: 79.3, scaleY: 0.1157, duration: 0.5, ease: "power3.inOut" }, (at("Look at the middle name", 0)) + 4.80);
+tl.to("#s14-e1-mid", { y: 113.7, duration: 0.5, ease: "power3.inOut" }, (at("Look at the middle name", 0)) + 4.80);
+tl.to("#s14-e1-win", { y: 79.3, scaleY: 0.0496, duration: 0.5, ease: "power3.inOut" }, (at("Look at the middle name", 0)) + 6.40);
+tl.to("#s14-e1-mid", { y: 92.6, duration: 0.5, ease: "power3.inOut" }, (at("Look at the middle name", 0)) + 6.40);
+tl.to("#s14-e1-win", { y: 79.3, scaleY: 0.0165, duration: 0.5, ease: "power3.inOut" }, (at("Look at the middle name", 0)) + 8.00);
+tl.to("#s14-e1-mid", { y: 82.0, duration: 0.5, ease: "power3.inOut" }, (at("Look at the middle name", 0)) + 8.00);
+tl.to("#s14-e1-win", { y: 84.6, scaleY: 0.0083, duration: 0.5, ease: "power3.inOut" }, (at("Look at the middle name", 0)) + 9.60);
+tl.to("#s14-e1-mid", { y: 87.3, duration: 0.5, ease: "power3.inOut" }, (at("Look at the middle name", 0)) + 9.60);
+(() => { const el = document.getElementById("s14-e1-lab"); const T = ["step 1: 121 left\nmiddle = 6995378\ngo up", "step 2: 60 left\nmiddle = 2fd83bb\ngo up", "step 3: 29 left\nmiddle = 1530f9d\ngo down", "step 4: 14 left\nmiddle = 2393f11\ngo up", "step 5: 6 left\nmiddle = 1d0bd72\ngo up", "step 6: 2 left\nmiddle = 167e340\ngo down", "step 7: 1 left\nmiddle = 1be6b23\nfound it"]; const p = { v: 0 };tl.fromTo(p, { v: 0 }, { v: 6, duration: 9.60, ease: "steps(6)", onUpdate: () => { el.innerText = T[Math.round(p.v)]; } }, at("Look at the middle name", 0)); })();
+tl.fromTo("#s14-e2", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, at("Because the names are sorted", 0));
+decodeText("#s14-e2-a", '1be6b23', at("Because the names are sorted", 0), 0.54);
+tl.fromTo("#s14-e3", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, at("If the one you want is smaller", 0));
+tl.fromTo("#s14-e4", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, at("If it is bigger", 0));
+tl.fromTo("#s14-e5", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, at("so one hundred twenty one names", 0));
+tl.fromTo("#s14-e6", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("And the fan-out table", 0));
+
+
+tl.set({}, {}, DUR);
+window.__timelines["s14"] = tl;
+</script>
+</template>

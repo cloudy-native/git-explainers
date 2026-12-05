@@ -1,0 +1,13 @@
+{"els": [
+ {"type": "term", "x": 160, "y": 200, "w": 1600, "size": 30, "title": "~/hello", "at": "Add dash w",
+  "lines": [{"cmd": "echo hello | git hash-object -w --stdin", "at": "Add dash w"},
+            {"print": "{{hello_hash}}", "tone": "blob", "at": "actually stores the object"}]},
+ {"type": "files", "x": 160, "y": 430, "w": 1100, "size": 34, "rows": [
+   {"name": ".git/", "kind": "dir", "at": "Look inside the dot git"},
+   {"name": "objects/", "depth": 1, "kind": "dir", "at": "in objects"},
+   {"name": "{{hello_dir}}/", "depth": 2, "kind": "dir", "at": "A new directory has", "hl": "the first two characters"},
+   {"name": "{{hello_file}}", "depth": 3, "kind": "blob", "at": "Inside it is a file", "hl": "the other thirty eight"}]},
+ {"type": "text", "x": 1300, "y": 540, "w": 460, "size": 30, "font": "mono", "color": "blob", "text": "2 chars → directory", "at": "the first two characters"},
+ {"type": "text", "x": 1300, "y": 600, "w": 460, "size": 30, "font": "mono", "color": "blob", "text": "38 chars → file name", "at": "the other thirty eight"},
+ {"type": "statement", "x": 160, "y": 760, "w": 1600, "size": 44, "align": "left", "text": "Every object, *named by its fingerprint*.", "at": "Every piece of content"}
+]}

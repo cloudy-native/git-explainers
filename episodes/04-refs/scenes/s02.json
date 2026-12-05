@@ -1,0 +1,100 @@
+{
+ "els": [
+  {
+   "type": "dag",
+   "r": 28,
+   "nodes": [
+    {
+     "id": "c1",
+     "x": 360,
+     "y": 330,
+     "label": "ba7494f",
+     "sub": "Start the app",
+     "at": "Here is a small repository",
+     "delay": 0.0
+    },
+    {
+     "id": "c2",
+     "x": 690,
+     "y": 330,
+     "label": "863136a",
+     "sub": "Add login",
+     "at": "Here is a small repository",
+     "delay": 0.15,
+     "parents": [
+      "c1"
+     ]
+    },
+    {
+     "id": "c3",
+     "x": 1020,
+     "y": 330,
+     "label": "13ecba3",
+     "sub": "Add logout",
+     "at": "Here is a small repository",
+     "delay": 0.3,
+     "parents": [
+      "c2"
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "name": "main",
+     "node": "c3",
+     "at": "there is a file called main"
+    }
+   ]
+  },
+  {
+   "type": "files",
+   "x": 160,
+   "y": 520,
+   "w": 760,
+   "size": 30,
+   "rows": [
+    {
+     "name": ".git/refs/heads/",
+     "kind": "dir",
+     "at": "Open dot git, refs"
+    },
+    {
+     "name": "main",
+     "depth": 1,
+     "kind": "ref",
+     "note": "41 bytes",
+     "tone": "ref",
+     "at": "there is a file called main",
+     "hl": "forty one bytes"
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 980,
+   "y": 520,
+   "w": 780,
+   "size": 24,
+   "title": "~/app",
+   "at": "Inside is one line",
+   "lines": [
+    {
+     "cmd": "cat .git/refs/heads/main",
+     "at": "Inside is one line"
+    },
+    {
+     "print": "13ecba3c85532275dbf14b3ba87c867ee9ce0126",
+     "tone": "commit",
+     "at": "the hash of the latest commit"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "y": 180,
+   "size": 44,
+   "text": "A branch: just a *name*, pointing at one commit.",
+   "at": "That is the whole branch"
+  }
+ ]
+}

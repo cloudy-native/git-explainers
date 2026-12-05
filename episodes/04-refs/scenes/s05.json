@@ -1,0 +1,142 @@
+{
+ "els": [
+  {
+   "type": "dag",
+   "r": 28,
+   "nodes": [
+    {
+     "id": "c1",
+     "x": 360,
+     "y": 330,
+     "label": "ba7494f",
+     "sub": "Start the app",
+     "at": 0.3,
+     "delay": 0.0
+    },
+    {
+     "id": "c2",
+     "x": 690,
+     "y": 330,
+     "label": "863136a",
+     "sub": "Add login",
+     "at": 0.3,
+     "delay": 0.15,
+     "parents": [
+      "c1"
+     ]
+    },
+    {
+     "id": "c3",
+     "x": 1020,
+     "y": 330,
+     "label": "13ecba3",
+     "sub": "Add logout",
+     "at": 0.3,
+     "delay": 0.3,
+     "parents": [
+      "c2"
+     ]
+    },
+    {
+     "id": "c4",
+     "x": 1350,
+     "y": 470,
+     "label": "be8ba99",
+     "sub": "Add dark mode",
+     "parents": [
+      "c3"
+     ],
+     "at": "Make a commit, add dark"
+    }
+   ],
+   "refs": [
+    {
+     "name": "main",
+     "node": "c3",
+     "at": 0.4
+    },
+    {
+     "name": "feature",
+     "node": "c3",
+     "side": "down",
+     "at": 0.4,
+     "moves": [
+      {
+       "node": "c4",
+       "at": "The feature file now holds"
+      }
+     ]
+    },
+    {
+     "name": "HEAD",
+     "node": "c3",
+     "tone": "commit",
+     "side": "down",
+     "lift": 60,
+     "at": "Switch to feature",
+     "moves": [
+      {
+       "node": "c4",
+       "at": "The feature file now holds"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "swap",
+   "x": 160,
+   "y": 660,
+   "w": 900,
+   "h": 70,
+   "size": 30,
+   "align": "left",
+   "boxed": true,
+   "states": [
+    {
+     "text": "HEAD: ref: refs/heads/main",
+     "tone": "ref",
+     "at": 0.4
+    },
+    {
+     "text": "HEAD: ref: refs/heads/feature",
+     "tone": "commit",
+     "at": "it now says refs heads"
+    }
+   ]
+  },
+  {
+   "type": "swap",
+   "x": 160,
+   "y": 750,
+   "w": 900,
+   "h": 70,
+   "size": 30,
+   "align": "left",
+   "boxed": true,
+   "states": [
+    {
+     "text": "feature: 13ecba3",
+     "tone": "ref",
+     "at": 0.4
+    },
+    {
+     "text": "feature: be8ba99",
+     "tone": "tree",
+     "at": "The feature file now holds"
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 1160,
+   "y": 780,
+   "w": 600,
+   "h": 70,
+   "size": 28,
+   "text": "main doesn't move",
+   "tone": "muted",
+   "at": "Main does not move"
+  }
+ ]
+}

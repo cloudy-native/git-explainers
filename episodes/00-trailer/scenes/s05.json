@@ -1,0 +1,14 @@
+{"els": [
+ {"type": "dag", "r": 30, "nodes": [
+   {"id": "c1", "x": 560, "y": 250, "label": "{{c1_short}}", "sub": "First commit", "at": 0.3},
+   {"id": "c2", "x": 1360, "y": 250, "label": "{{c2_short}}", "sub": "Rename hello.py", "parents": ["c1"], "at": "Make a second commit"}],
+  "refs": [{"name": "main", "node": "c1", "at": 0.5, "moves": [{"node": "c2", "at": "it records its parent"}]}]},
+ {"type": "text", "x": 760, "y": 196, "w": 400, "align": "center", "font": "mono", "size": 22, "color": "muted", "text": "parent", "at": "it records its parent"},
+ {"type": "object", "x": 160, "y": 420, "w": 600, "kind": "tree", "title": "tree {{t1_short}}", "lines": ["blob 172af3e  README.md", "blob {{hellopy_short}}  hello.py"], "size": 26, "at": "Rename hello dot py"},
+ {"type": "object", "x": 1160, "y": 420, "w": 600, "kind": "tree", "title": "tree {{t2_short}}", "lines": ["blob {{readme2_short}}  README.md", "blob {{greet_short}}  greet.py"], "size": 26, "at": "and git does not copy", "motion": "rail"},
+ {"type": "arrow", "x1": 600, "y1": 552, "x2": 790, "y2": 680, "tone": "blob", "at": "points at the very same blob"},
+ {"type": "arrow", "x1": 1320, "y1": 552, "x2": 1130, "y2": 680, "tone": "blob", "at": "points at the very same blob"},
+ {"type": "object", "x": 660, "y": 680, "w": 600, "kind": "blob", "title": "{{hellopy_short}}", "lines": ["print('hello')"], "lang": "python", "size": 26, "at": "points at the very same blob", "motion": "pop"},
+ {"type": "chip", "x": 1300, "y": 720, "w": 460, "h": 76, "size": 30, "text": "unchanged = *free*", "tone": "tree", "at": "Unchanged files cost nothing"},
+ {"type": "chip", "x": 160, "y": 720, "w": 460, "h": 76, "size": 30, "text": "{{object_count}} objects in total", "tone": "muted", "at": "can stay surprisingly small"}
+]}

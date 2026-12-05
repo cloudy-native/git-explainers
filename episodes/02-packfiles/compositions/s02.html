@@ -1,0 +1,322 @@
+<template>
+<style>
+/* How Git Works: the "Plumbing" look.
+   Light and airy but low-glare: dim paper (never white), soft ink (never black), muted accents, no bright flashes.
+   Every git object type owns one colour: blob amber, tree teal, commit vermilion, tag violet, ref blue.
+   Inter for words, JetBrains Mono for hashes/paths/terminal, Playfair Display italic for the emphasised word.
+   Inlined into every scene by tools/build.py; rules on root.L or root.V (with the hash) apply to one format only. */
+#root {
+  --ground: #e5dfd2;
+  --paper: #ece6da;
+  --panel: #f1ece2;
+  --line: #d3cab8;
+  --ink: #2e323c;
+  --ink2: #4a4e58;
+  --muted: #625b4f;
+  --blob: #8a5a08;
+  --tree: #11655f;
+  --commit: #a83a22;
+  --tag: #6a52b0;
+  --ref: #2a5e88;
+  --sans: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --serif: "Playfair Display", serif;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+#root * {
+  box-sizing: border-box;
+}
+.abs {
+  position: absolute;
+}
+em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--commit);
+  letter-spacing: 0;
+}
+
+/* running header: a small branch glyph + series name; episode pill + scene title */
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 600 22px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tag b {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 19px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 19px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mark i {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+  margin-right: 6px;
+  background:
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 0 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 12px 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--tree) 4px, transparent 4.6px) 24px 0 / 10px 10px no-repeat;
+}
+#root .tag { left: 96px; top: 52px; }
+#root .mark { right: 96px; top: 62px; }
+/* labels, chips, panels, notes */
+.lbl {
+  position: absolute;
+  font: 600 22px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.panel {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(60, 50, 30, 0.08);
+}
+.note {
+  position: absolute;
+  font: 400 30px/1.35 var(--sans);
+  color: var(--ink);
+}
+
+/* git objects: a card with a coloured type tab */
+.obj {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #f3eee5;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(60, 50, 30, 0.09);
+}
+.objtype {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  font: 700 18px/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: #f3eee5;
+}
+.ficon {
+  display: inline-block;
+  height: 22px;
+  border: 2px solid;
+}
+.fguide {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  background: var(--line);
+}
+.term { background: #f4efe6; }
+.dagdot {
+  position: absolute;
+  border-radius: 50%;
+  border: 5px solid;
+}
+.refpill {
+  height: 44px;
+  border: 2px solid;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 22px/1 var(--mono);
+}
+.refstem {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+}
+
+/* bar chart rows */
+.bar-track {
+  position: absolute;
+  border-radius: 10px;
+  background: rgba(125, 118, 104, 0.12);
+}
+.bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px;
+  transform-origin: left center;
+}
+
+/* subtitles (drafts only until narration): soft paper pill, ink text */
+.sub {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0;
+}
+.sub span {
+  padding: 8px 20px;
+  border-radius: 10px;
+  background: rgba(241, 236, 226, 0.92);
+  box-shadow: 0 6px 18px rgba(60, 50, 30, 0.1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#root .sub {
+  left: 192px;
+  width: 1536px;
+  top: 880px;
+  height: 92px;
+  font: 500 34px/1.45 var(--sans);
+}
+/* ambient: a warm wash blooms behind each scene and breathes a little */
+.lvglow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(201, 138, 30, 0.09), rgba(201, 138, 30, 0) 62%); opacity: 0; pointer-events: none; }
+
+/* camera rig (build.py): three nested full-frame wrappers so entry/exit, drift and punch-ins never fight */
+.cam { position: absolute; inset: 0; }
+.yt-cm-defocus { position: absolute; inset: 0; pointer-events: none; opacity: 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%); }
+
+.d{opacity:0}
+</style>
+<div data-hf-id="hf-d1i8" id="root" data-composition-id="s02" data-start="0" data-duration="26.44" data-width="1920" data-height="1080">
+<div data-hf-id="hf-np7y" class="mark" data-layout-ignore><i data-hf-id="hf-wt6k"></i>How Git Works</div>
+<div data-hf-id="hf-ut50" class="tag"><b data-hf-id="hf-nx9y">Ep 02</b>Forty versions of one file</div>
+<div data-hf-id="hf-47tc" class="lvglow" id="s02-glow" style="left:260px;top:-160px;width:1400px;height:1400px"></div>
+<div data-hf-id="hf-czum" class="cam" id="s02-cam"><div data-hf-id="hf-k6u2" class="cam" id="s02-drift"><div data-hf-id="hf-aad3" class="cam" id="s02-punch">
+<div data-hf-id="hf-9z0l" id="s02-e1" class="abs" data-layout-ignore style="left:80px;top:620px;white-space:nowrap;font:700 240px/1 var(--sans);letter-spacing:-0.04em;color:rgba(46,50,60,0.032);opacity:0">inventory.csv</div>
+<div data-hf-id="hf-73t1" id="s02-e2" class="obj d" style="left:160px;top:170px;width:700px;height:284px;border-color:#8a5a08"><div data-hf-id="hf-90ne" class="abs" style="left:0;top:0;width:700px;height:58px;background:rgba(201,138,30,0.13);border-bottom:2px solid #8a5a08"></div><div data-hf-id="hf-9iqy" class="abs objtype" style="left:20px;top:13px;background:#8a5a08">BLOB</div><div data-hf-id="hf-0w4s" class="abs" style="left:130px;top:0;height:58px;display:flex;align-items:center;font:600 26px/1 var(--mono);color:#2e323c;white-space:nowrap">inventory.csv</div><div data-hf-id="hf-ogez" id="s02-e2-l0" class="abs" style="left:22px;top:72px;width:656px;white-space:pre;overflow:hidden;font:400 26px/38px var(--mono);color:#2e323c">id,item,count,price</div><div data-hf-id="hf-s4s0" id="s02-e2-l1" class="abs" style="left:22px;top:110px;width:656px;white-space:pre;overflow:hidden;font:400 26px/38px var(--mono);color:#2e323c">0001,item-356a19,7,3.70</div><div data-hf-id="hf-wy11" id="s02-e2-l2" class="abs" style="left:22px;top:148px;width:656px;white-space:pre;overflow:hidden;font:400 26px/38px var(--mono);color:#2e323c">0002,item-da4b92,14,7.40</div><div data-hf-id="hf-lw12" id="s02-e2-l3" class="abs" style="left:22px;top:186px;width:656px;white-space:pre;overflow:hidden;font:400 26px/38px var(--mono);color:#2e323c">…</div><div data-hf-id="hf-cxwe" id="s02-e2-l4" class="abs" style="left:22px;top:224px;width:656px;white-space:pre;overflow:hidden;font:400 26px/38px var(--mono);color:#2e323c">3,000 rows + header · 78 KiB</div></div>
+<div data-hf-id="hf-uyo1" id="s02-e3" class="abs d" style="left:960px;top:180px;width:800px;text-align:left"><div data-hf-id="hf-ljnr" style="font:700 150px/1 var(--sans);letter-spacing:-0.03em;color:#a83a22;white-space:nowrap"><span data-hf-id="hf-82bx" id="s02-e3-n">40</span></div><div data-hf-id="hf-m9yg" style="margin-top:18px;font:500 28px/1.3 var(--mono);letter-spacing:0.06em;color:#625b4f">COMMITS OF THE SAME FILE</div></div>
+<div data-hf-id="hf-4vs0" id="s02-e4" class="chip d " style="left:960px;top:420px;width:800px;height:80px;font:600 30px/1.15 var(--mono);border-color:#11655f;background:rgba(31,127,121,0.11);color:#11655f;"><span data-hf-id="hf-uz25">3 rows changed per commit</span></div>
+<div data-hf-id="hf-jqa8" id="s02-e5" class="panel d term" style="left:160px;top:590px;width:1600px;height:178px;overflow:hidden;"><div data-hf-id="hf-m97m" class="abs" style="left:0;top:0;width:1600px;height:50px;background:#e9e2d5;border-bottom:2px solid #d3cab8"></div><div data-hf-id="hf-phbb" class="abs" style="left:20px;top:19px;width:12px;height:12px;border-radius:50%;background:#d9826f"></div><div data-hf-id="hf-ldq6" class="abs" style="left:40px;top:19px;width:12px;height:12px;border-radius:50%;background:#d8b25c"></div><div data-hf-id="hf-tk4v" class="abs" style="left:60px;top:19px;width:12px;height:12px;border-radius:50%;background:#8fb487"></div><div data-hf-id="hf-l6xi" class="abs" style="left:96px;top:0;height:50px;display:flex;align-items:center;font:500 20px/1 var(--mono);color:#625b4f">~/inventory</div><div data-hf-id="hf-fe1q" id="s02-e5-r0" class="abs" style="left:24px;top:72px;white-space:pre;font:500 28px/42px var(--mono);color:#2e323c"><span data-hf-id="hf-4zms" style="color:#11655f;font-weight:700">$ </span><span data-hf-id="hf-oy0l" style="color:#a83a22">git</span> diff --shortstat HEAD~<span data-hf-id="hf-ll6e" style="color:#8a5a08">1</span> HEAD</div><div data-hf-id="hf-jlci" id="s02-e5-r1" class="abs" style="left:24px;top:114px;width:1552px;white-space:pre;overflow:hidden;font:400 28px/42px var(--mono);color:#11655f;">1 file changed, 3 insertions(+), 3 deletions(-)</div></div>
+<div data-hf-id="hf-z6v1" id="s02-e6" class="abs" data-layout-ignore style="left:960px;top:410px;width:800px;height:100px;opacity:0"><svg data-hf-id="hf-ui8q" width="800" height="100" viewBox="0 0 800 100" style="overflow:visible"><path data-hf-id="hf-l7nj" id="s02-e6-p" d="M57.2 24.2 L72.7 18.3 L116.9 15.3 L157.1 12.3 L183.4 6.9 L223.2 3.6 L274.5 3.8 L318.2 2.2 L361.5 -1.3 L409.5 -0.7 L454.1 2.2 L501.2 1.9 L551.3 1.8 L587.9 6.1 L620.8 10.4 L668.6 12.1 L707.6 15.7 L720.7 21.9 L743.0 26.9 L781.8 31.1 L793.6 36.9 L783.3 43.1 L795.7 48.7 L812.1 54.6 L792.0 60.3 L766.0 65.4 L764.5 71.5 L750.6 77.3 L707.4 80.7 L673.0 84.5 L651.7 90.4 L612.2 93.7 L561.3 94.1 L520.7 96.9 L479.9 100.7 L431.2 100.2 L384.8 98.2 L337.5 99.5 L288.3 99.8 L249.5 95.7 L211.8 92.3 L161.7 91.4 L122.8 87.9 L105.3 81.8 L75.4 77.5 L33.9 73.8 L21.5 67.9 L25.2 61.7 L4.4 56.4 L-14.0 50.6 L4.7 44.7 L22.9 39.3 L17.3 33.1 L30.4 27.3 L71.6 23.5 L99.0 18.9 L115.6 12.8 L155.2 9.4 L204.7 8.3" stroke="#a83a22" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1626" stroke-dashoffset="1626"/></svg></div>
+</div></div></div><div data-hf-id="hf-zlar" class="yt-cm-defocus" id="s02-defocus"></div>
+
+</div>
+<script>
+
+const WORDS = ["Here", "is", "our", "experiment.", "One", "file,", "inventory", "dot", "c", "s", "v,", "three", "thousand", "rows,", "about", "seventy", "eight", "kilobytes.", "We", "commit", "it", "forty", "times,", "and", "each", "commit", "changes", "just", "three", "rows.", "Ask", "git", "what", "changed", "between", "two", "versions", "and", "it", "says", "one", "file,", "three", "insertions,", "three", "deletions.", "A", "tiny", "change.", "But", "as", "we", "learned", "last", "time,", "each", "version", "is", "a", "brand", "new", "blob,", "stored", "whole."];
+const WPS = 2.6;
+const WT = [0.48, 0.76, 0.95, 1.28, 2.36, 2.65, 3.08, 3.858, 4.169, 4.324, 4.48, 4.713, 5.18, 5.88, 6.39, 6.89, 7.233, 7.49, 8.48, 8.55, 9.044, 9.256, 9.68, 10.19, 10.27, 10.57, 11.07, 11.55, 11.85, 12.22, 12.88, 13.03, 13.26, 13.57, 14.04, 14.61, 14.82, 15.48, 15.64, 15.78, 16.08, 16.49, 17.09, 17.49, 18.24, 18.4, 19.68, 19.71, 20.15, 20.99, 21.23, 21.41, 21.49, 21.93, 22.26, 22.5, 22.8, 23.32, 23.47, 23.54, 23.91, 24.29, 24.49, 24.84]; // real word start times from the narration, or null (then estimated from WPS)
+const LEAD = 0.4;
+const NORM = WORDS.map((w) => w.toLowerCase().replace(/[^a-z0-9']+/g, ""));
+function at(phrase, nth) {
+  const q = phrase.toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z0-9']+/g, "")).filter(Boolean);
+  let hit = 0;
+  for (let i = 0; i + q.length <= NORM.length; i++) {
+    let ok = true;
+    for (let j = 0; j < q.length; j++) if (NORM[i + j] !== q[j]) { ok = false; break; }
+    if (ok) { if (hit === (nth || 0)) return WT ? WT[i] : LEAD + i / WPS; hit++; }
+  }
+  throw new Error("cue not found in narration: " + phrase);
+}
+const tl = gsap.timeline({ paused: true });
+function show(sel, t, o) {
+  o = o || {};
+  return tl.fromTo(sel, { opacity: 0, y: o.y === undefined ? 18 : o.y, x: o.x || 0 },
+    { opacity: 1, y: 0, x: 0, duration: o.d || 0.5, ease: "power3.out" }, t);
+}
+function hide(sel, t, d) {
+  return tl.to(sel, { opacity: 0, duration: d || 0.4, ease: "power2.in" }, t);
+}
+// yt-camera-move (HyperFrames registry): punch-in / camera move on a wrapper, reset, and an edge-defocus pulse
+function ytCameraMove(tl, target, at, opts) {
+  opts = opts || {};
+  var dur = opts.dur === undefined ? 1.2 : opts.dur;
+  gsap.set(target, { transformPerspective: 1200, transformOrigin: opts.origin || "50% 50%" });
+  tl.to(target, { scale: 1 + (opts.zoom === undefined ? 0.11 : opts.zoom), x: opts.slideX || 0, y: opts.slideY || 0,
+    rotationX: opts.tilt || 0, rotationY: opts.pan || 0, rotation: opts.roll || 0, duration: dur, ease: opts.ease || "power2.inOut" }, at);
+}
+function ytCameraReset(tl, target, at, opts) {
+  opts = opts || {};
+  tl.to(target, { scale: 1, x: 0, y: 0, rotationX: 0, rotationY: 0, rotation: 0, duration: opts.dur === undefined ? 1.2 : opts.dur,
+    ease: opts.ease || "power2.inOut" }, at);
+}
+function ytDefocusPulse(tl, target, at, dur) {
+  dur = dur === undefined ? 1.2 : dur;
+  tl.to(target, { opacity: 1, duration: dur * 0.45, ease: "power2.out" }, at);
+  tl.to(target, { opacity: 0, duration: dur * 0.55, ease: "power2.in" }, at + dur * 0.45);
+}
+
+function decodeText(sel, finalText, t, dur) {
+  const el = document.querySelector(sel); const G = "0123456789abcdef"; const n = finalText.length; const p = { v: 0 };
+  tl.fromTo(p, { v: 0 }, { v: 1, duration: dur, ease: "none", onUpdate: () => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const f = 0.25 + 0.75 * i / Math.max(1, n - 1); const ch = finalText[i];
+      s += (p.v >= f || ch === " ") ? ch : G[(i * 7 + Math.floor(p.v * 48) + ch.charCodeAt(0)) % 16];
+    }
+    el.textContent = s; } }, t);
+}
+
+const DUR = 26.44;
+tl.fromTo("#s02-glow", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 1.6, ease: "sine.out" }, 0);
+tl.to("#s02-glow", { scale: 1.06, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 9 }, 1.6);
+tl.fromTo("#s02-cam", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0);
+tl.fromTo("#s02-drift", { scale: 1, x: 0 }, { scale: 1.035, x: -18, duration: DUR, ease: "sine.inOut" }, 0);
+tl.to("#s02-cam", { opacity: 0, scale: 1.2, filter: "blur(12px)", duration: 0.45, ease: "power2.in" }, DUR - 0.45);
+
+tl.fromTo("#s02-e1", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 1.2, ease: "power2.out" }, 0.2);
+tl.to("#s02-e1", { x: -160, duration: DUR, ease: "none" }, 0.2);
+tl.fromTo("#s02-e2", { opacity: 0, x: 220 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, at("One file, inventory", 0));
+tl.fromTo("#s02-e2 [id^=s02-e2-l]", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out", stagger: 0.07 }, (at("One file, inventory", 0)) + 0.35);
+tl.fromTo("#s02-e3", { opacity: 0, x: 0, y: 18 }, { opacity: 1, x: 0, y: 0, duration: 0.5, ease: "power3.out" }, at("We commit it forty times", 0));
+tl.fromTo("#s02-e3 > div:first-child", { scale: 0.5, transformOrigin: "0% 50%" }, { scale: 1, duration: 1.1, ease: "power3.out" }, at("We commit it forty times", 0));
+tl.fromTo("#s02-e3-n", { innerText: 0 }, { innerText: 40, duration: 1.2, ease: "power2.out", snap: { innerText: 1 }, modifiers: { innerText: (v) => Number(v).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 }) } }, at("We commit it forty times", 0));
+tl.fromTo("#s02-e4", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("each commit changes just three rows", 0));
+tl.fromTo("#s02-e5", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, at("Ask git what changed", 0));
+tl.fromTo("#s02-e5-r0", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.76, ease: "steps(34)" }, at("Ask git what changed", 0));
+tl.fromTo("#s02-e5-r1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("one file, three insertions", 0));
+tl.set("#s02-e6", { opacity: 1 }, at("each version is a brand new blob", 0));
+tl.fromTo("#s02-e6-p", { strokeDashoffset: 1626 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, at("each version is a brand new blob", 0));
+
+
+tl.set({}, {}, DUR);
+window.__timelines["s02"] = tl;
+</script>
+</template>

@@ -1,0 +1,358 @@
+<template>
+<style>
+/* How Git Works: the "Plumbing" look.
+   Light and airy but low-glare: dim paper (never white), soft ink (never black), muted accents, no bright flashes.
+   Every git object type owns one colour: blob amber, tree teal, commit vermilion, tag violet, ref blue.
+   Inter for words, JetBrains Mono for hashes/paths/terminal, Playfair Display italic for the emphasised word.
+   Inlined into every scene by tools/build.py; rules on root.L or root.V (with the hash) apply to one format only. */
+#root {
+  --ground: #e5dfd2;
+  --paper: #ece6da;
+  --panel: #f1ece2;
+  --line: #d3cab8;
+  --ink: #2e323c;
+  --ink2: #4a4e58;
+  --muted: #625b4f;
+  --blob: #8a5a08;
+  --tree: #11655f;
+  --commit: #a83a22;
+  --tag: #6a52b0;
+  --ref: #2a5e88;
+  --sans: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --serif: "Playfair Display", serif;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+#root * {
+  box-sizing: border-box;
+}
+.abs {
+  position: absolute;
+}
+em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--commit);
+  letter-spacing: 0;
+}
+
+/* running header: a small branch glyph + series name; episode pill + scene title */
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 600 22px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tag b {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 19px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 19px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mark i {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+  margin-right: 6px;
+  background:
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 0 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 12px 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--tree) 4px, transparent 4.6px) 24px 0 / 10px 10px no-repeat;
+}
+#root .tag { left: 96px; top: 52px; }
+#root .mark { right: 96px; top: 62px; }
+/* labels, chips, panels, notes */
+.lbl {
+  position: absolute;
+  font: 600 22px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.panel {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(60, 50, 30, 0.08);
+}
+.note {
+  position: absolute;
+  font: 400 30px/1.35 var(--sans);
+  color: var(--ink);
+}
+
+/* git objects: a card with a coloured type tab */
+.obj {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #f3eee5;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(60, 50, 30, 0.09);
+}
+.objtype {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  font: 700 18px/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: #f3eee5;
+}
+.ficon {
+  display: inline-block;
+  height: 22px;
+  border: 2px solid;
+}
+.fguide {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  background: var(--line);
+}
+.term { background: #f4efe6; }
+.dagdot {
+  position: absolute;
+  border-radius: 50%;
+  border: 5px solid;
+}
+.refpill {
+  height: 44px;
+  border: 2px solid;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 22px/1 var(--mono);
+}
+.refstem {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+}
+
+/* bar chart rows */
+.bar-track {
+  position: absolute;
+  border-radius: 10px;
+  background: rgba(125, 118, 104, 0.12);
+}
+.bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px;
+  transform-origin: left center;
+}
+
+/* subtitles (drafts only until narration): soft paper pill, ink text */
+.sub {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0;
+}
+.sub span {
+  padding: 8px 20px;
+  border-radius: 10px;
+  background: rgba(241, 236, 226, 0.92);
+  box-shadow: 0 6px 18px rgba(60, 50, 30, 0.1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#root .sub {
+  left: 192px;
+  width: 1536px;
+  top: 880px;
+  height: 92px;
+  font: 500 34px/1.45 var(--sans);
+}
+/* ambient: a warm wash blooms behind each scene and breathes a little */
+.lvglow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(201, 138, 30, 0.09), rgba(201, 138, 30, 0) 62%); opacity: 0; pointer-events: none; }
+
+/* camera rig (build.py): three nested full-frame wrappers so entry/exit, drift and punch-ins never fight */
+.cam { position: absolute; inset: 0; }
+.yt-cm-defocus { position: absolute; inset: 0; pointer-events: none; opacity: 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%); }
+
+.d{opacity:0}
+</style>
+<div id="root" data-composition-id="s10" data-start="0" data-duration="29.69" data-width="1920" data-height="1080">
+<div class="mark" data-layout-ignore><i></i>How Git Works</div>
+<div class="tag"><b>Ep 01</b>Inside the file</div>
+<div class="lvglow" id="s10-glow" style="left:260px;top:-160px;width:1400px;height:1400px"></div>
+<div class="cam" id="s10-cam"><div class="cam" id="s10-drift"><div class="cam" id="s10-punch">
+<div id="s10-e1" class="note d" style="left:160px;top:170px;width:1600px;text-align:left;font-family:var(--mono);font-weight:400;font-size:24px;color:#625b4f">.git/objects/b3/76c99… · 31 bytes on disk</div>
+<div id="s10-e2-0" class="chip d s10-e2-t" style="left:160px;top:230px;width:86px;height:76px;font:600 30px/1.15 var(--mono);border-color:#a83a22;background:rgba(196,73,46,0.11);color:#a83a22;"><span>78</span></div>
+<div id="s10-e2-1" class="chip d s10-e2-t" style="left:258px;top:230px;width:86px;height:76px;font:600 30px/1.15 var(--mono);border-color:#a83a22;background:rgba(196,73,46,0.11);color:#a83a22;"><span>01</span></div>
+<div id="s10-e2-2" class="chip d s10-e2-t" style="left:356px;top:230px;width:86px;height:76px;font:600 30px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>4b</span></div>
+<div id="s10-e2-3" class="chip d s10-e2-t" style="left:454px;top:230px;width:86px;height:76px;font:600 30px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>ca</span></div>
+<div id="s10-e2-4" class="chip d s10-e2-t" style="left:552px;top:230px;width:86px;height:76px;font:600 30px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>c9</span></div>
+<div id="s10-e2-5" class="chip d s10-e2-t" style="left:650px;top:230px;width:86px;height:76px;font:600 30px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>4f</span></div>
+<div id="s10-e2-6" class="chip d s10-e2-t" style="left:748px;top:230px;width:86px;height:76px;font:600 30px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>52</span></div>
+<div id="s10-e2-7" class="chip d s10-e2-t" style="left:846px;top:230px;width:86px;height:76px;font:600 30px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>30</span></div>
+<div id="s10-e2-8" class="chip d s10-e2-t" style="left:944px;top:230px;width:86px;height:76px;font:600 30px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>34</span></div>
+<div id="s10-e2-9" class="chip d s10-e2-t" style="left:1042px;top:230px;width:86px;height:76px;font:600 30px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>65</span></div>
+<div id="s10-e2-10" class="chip d s10-e2-t" style="left:1140px;top:230px;width:86px;height:76px;font:600 30px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>28</span></div>
+<div id="s10-e2-11" class="chip d s10-e2-t" style="left:1238px;top:230px;width:86px;height:76px;font:600 30px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>28</span></div>
+<div id="s10-e2-12" class="chip d s10-e2-t" style="left:1336px;top:230px;width:86px;height:76px;font:600 30px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>ca</span></div>
+<div id="s10-e2-13" class="chip d s10-e2-t" style="left:1434px;top:230px;width:86px;height:76px;font:600 30px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>cc</span></div>
+<div id="s10-e2-14" class="chip d s10-e2-t" style="left:1532px;top:230px;width:86px;height:76px;font:600 30px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>2b</span></div>
+<div id="s10-e2-15" class="chip d s10-e2-t" style="left:1630px;top:230px;width:86px;height:76px;font:600 30px/1.15 var(--mono);border-color:#625b4f;background:rgba(125,118,104,0.08);color:#625b4f;"><span>d1</span></div>
+<div id="s10-e3" class="abs" data-layout-ignore style="left:150px;top:220px;width:200px;height:96px;opacity:0"><svg width="200" height="96" viewBox="0 0 200 96" style="overflow:visible"><path id="s10-e3-p" d="M14.3 23.3 L18.2 17.6 L29.2 14.7 L39.3 11.8 L45.8 6.7 L55.8 3.5 L68.6 3.7 L79.6 2.1 L90.4 -1.2 L102.4 -0.7 L113.5 2.1 L125.3 1.8 L137.8 1.8 L147.0 5.8 L155.2 9.9 L167.2 11.6 L176.9 15.1 L180.2 21.0 L185.8 25.8 L195.5 29.8 L198.4 35.4 L195.8 41.3 L198.9 46.7 L203.0 52.5 L198.0 57.9 L191.5 62.7 L191.1 68.6 L187.6 74.2 L176.8 77.5 L168.2 81.2 L162.9 86.7 L153.0 90.0 L140.3 90.4 L130.2 93.0 L120.0 96.7 L107.8 96.2 L96.2 94.3 L84.4 95.5 L72.1 95.8 L62.4 91.9 L52.9 88.6 L40.4 87.7 L30.7 84.3 L26.3 78.6 L18.9 74.4 L8.5 70.8 L5.4 65.2 L6.3 59.2 L1.1 54.1 L-3.5 48.5 L1.2 43.0 L5.7 37.7 L4.3 31.8 L7.6 26.2 L17.9 22.5 L24.8 18.1 L28.9 12.3 L38.8 9.0 L51.2 7.9" stroke="#a83a22" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="535" stroke-dashoffset="535"/></svg></div>
+<div id="s10-e4" class="note d" style="left:160px;top:330px;width:600px;text-align:left;font-family:var(--mono);font-weight:400;font-size:26px;color:#a83a22">zlib signature</div>
+<div id="s10-e5" class="abs d" style="left:0;top:0;width:1920px;height:1080px"><svg width="1920" height="1080" viewBox="0 0 1920 1080"><path id="s10-e5-p" d="M960 400 L960 500 M952.2 483.8 L960 500 L967.8 483.8" stroke="#11655f" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="160" stroke-dashoffset="160"/></svg><div class="lbl" style="left:800px;top:410px;width:320px;text-align:center;font-size:22px;color:#11655f">inflate</div></div>
+<div id="s10-e6-0" class="chip d s10-e6-t" style="left:260px;top:520px;width:330px;height:110px;font:600 38px/1.15 var(--mono);border-color:#8a5a08;background:rgba(201,138,30,0.13);color:#8a5a08;"><span>blob</span></div>
+<div id="s10-e6-1" class="chip d s10-e6-t" style="left:606px;top:520px;width:330px;height:110px;font:600 38px/1.15 var(--mono);border-color:#2a5e88;background:rgba(47,104,150,0.11);color:#2a5e88;"><span>15</span></div>
+<div id="s10-e6-2" class="chip d s10-e6-t" style="left:952px;top:520px;width:330px;height:110px;font:600 38px/1.15 var(--mono);border-color:#a83a22;background:rgba(196,73,46,0.11);color:#a83a22;"><span>\0</span></div>
+<div id="s10-e6-3" class="chip d s10-e6-t" style="left:1298px;top:520px;width:330px;height:110px;font:600 38px/1.15 var(--mono);border-color:#2e323c;background:rgba(46,50,60,0.05);color:#2e323c;"><span>print(&#x27;hello&#x27;)</span></div>
+<div id="s10-e7" class="note d" style="left:360px;top:650px;width:1300px;text-align:left;font-family:var(--mono);font-weight:400;font-size:24px;color:#625b4f">header ·········· content of hello.py</div>
+<div id="s10-e8" class="note d" style="left:160px;top:740px;width:1600px;text-align:center;font:700 44px/1.15 var(--sans);letter-spacing:-0.02em;color:#2e323c"><span class="w" style="display:inline-block">An</span> <span class="w" style="display:inline-block">object</span> <span class="w" style="display:inline-block">=</span> <span class="w" style="display:inline-block">header</span> <span class="w" style="display:inline-block">+</span> <span class="w" style="display:inline-block">content,</span> <span class="w" style="display:inline-block"><em>compressed</em></span><span class="w" style="display:inline-block">.</span></div>
+</div></div></div><div class="yt-cm-defocus" id="s10-defocus"></div>
+<div class="sub" id="s10-sub0"><span>Open one of those files and it looks like noise.</span></div>
+<div class="sub" id="s10-sub1"><span>That is because every object is compressed with zlib,</span></div>
+<div class="sub" id="s10-sub2"><span>the same compression used in zip files and PNG images.</span></div>
+<div class="sub" id="s10-sub3"><span>The first two bytes, seven eight and zero one,</span></div>
+<div class="sub" id="s10-sub4"><span>are zlib&#x27;s signature.</span></div>
+<div class="sub" id="s10-sub5"><span>Inflate it, and the noise turns into something readable:</span></div>
+<div class="sub" id="s10-sub6"><span>the header, blob fifteen, the zero byte,</span></div>
+<div class="sub" id="s10-sub7"><span>and then the contents of hello dot py.</span></div>
+<div class="sub" id="s10-sub8"><span>That is all an object is on disk:</span></div>
+<div class="sub" id="s10-sub9"><span>a header plus content, compressed.</span></div>
+</div>
+<script>
+
+const WORDS = ["Open", "one", "of", "those", "files", "and", "it", "looks", "like", "noise.", "That", "is", "because", "every", "object", "is", "compressed", "with", "zlib,", "the", "same", "compression", "used", "in", "zip", "files", "and", "PNG", "images.", "The", "first", "two", "bytes,", "seven", "eight", "and", "zero", "one,", "are", "zlib's", "signature.", "Inflate", "it,", "and", "the", "noise", "turns", "into", "something", "readable:", "the", "header,", "blob", "fifteen,", "the", "zero", "byte,", "and", "then", "the", "contents", "of", "hello", "dot", "py.", "That", "is", "all", "an", "object", "is", "on", "disk:", "a", "header", "plus", "content,", "compressed."];
+const WPS = 2.6;
+const WT = [0.44, 0.65, 0.84, 0.96, 1.28, 1.76, 1.99, 2.17, 2.53, 2.84, 3.52, 3.73, 3.85, 4.36, 4.6, 5.0, 5.12, 5.72, 6.2, 6.68, 6.84, 7.11, 7.86, 8.13, 8.26, 8.5, 8.84, 9.18, 9.72, 10.64, 10.8, 11.13, 11.33, 11.8, 12.14, 12.48, 12.66, 13.245, 13.83, 14.07, 14.38, 15.4, 15.78, 16.02, 16.24, 16.38, 16.72, 17.0, 17.25, 17.8, 18.62, 18.85, 19.57, 19.86, 20.65, 20.91, 21.66, 21.72, 21.91, 22.21, 22.45, 23.07, 23.21, 23.669, 23.974, 24.28, 24.58, 24.75, 25.0, 25.17, 25.68, 25.85, 26.02, 26.44, 26.47, 26.91, 27.28, 27.72]; // real word start times from the narration, or null (then estimated from WPS)
+const LEAD = 0.4;
+const NORM = WORDS.map((w) => w.toLowerCase().replace(/[^a-z0-9']+/g, ""));
+function at(phrase, nth) {
+  const q = phrase.toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z0-9']+/g, "")).filter(Boolean);
+  let hit = 0;
+  for (let i = 0; i + q.length <= NORM.length; i++) {
+    let ok = true;
+    for (let j = 0; j < q.length; j++) if (NORM[i + j] !== q[j]) { ok = false; break; }
+    if (ok) { if (hit === (nth || 0)) return WT ? WT[i] : LEAD + i / WPS; hit++; }
+  }
+  throw new Error("cue not found in narration: " + phrase);
+}
+const tl = gsap.timeline({ paused: true });
+function show(sel, t, o) {
+  o = o || {};
+  return tl.fromTo(sel, { opacity: 0, y: o.y === undefined ? 18 : o.y, x: o.x || 0 },
+    { opacity: 1, y: 0, x: 0, duration: o.d || 0.5, ease: "power3.out" }, t);
+}
+function hide(sel, t, d) {
+  return tl.to(sel, { opacity: 0, duration: d || 0.4, ease: "power2.in" }, t);
+}
+// yt-camera-move (HyperFrames registry): punch-in / camera move on a wrapper, reset, and an edge-defocus pulse
+function ytCameraMove(tl, target, at, opts) {
+  opts = opts || {};
+  var dur = opts.dur === undefined ? 1.2 : opts.dur;
+  gsap.set(target, { transformPerspective: 1200, transformOrigin: opts.origin || "50% 50%" });
+  tl.to(target, { scale: 1 + (opts.zoom === undefined ? 0.11 : opts.zoom), x: opts.slideX || 0, y: opts.slideY || 0,
+    rotationX: opts.tilt || 0, rotationY: opts.pan || 0, rotation: opts.roll || 0, duration: dur, ease: opts.ease || "power2.inOut" }, at);
+}
+function ytCameraReset(tl, target, at, opts) {
+  opts = opts || {};
+  tl.to(target, { scale: 1, x: 0, y: 0, rotationX: 0, rotationY: 0, rotation: 0, duration: opts.dur === undefined ? 1.2 : opts.dur,
+    ease: opts.ease || "power2.inOut" }, at);
+}
+function ytDefocusPulse(tl, target, at, dur) {
+  dur = dur === undefined ? 1.2 : dur;
+  tl.to(target, { opacity: 1, duration: dur * 0.45, ease: "power2.out" }, at);
+  tl.to(target, { opacity: 0, duration: dur * 0.55, ease: "power2.in" }, at + dur * 0.45);
+}
+
+function decodeText(sel, finalText, t, dur) {
+  const el = document.querySelector(sel); const G = "0123456789abcdef"; const n = finalText.length; const p = { v: 0 };
+  tl.fromTo(p, { v: 0 }, { v: 1, duration: dur, ease: "none", onUpdate: () => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const f = 0.25 + 0.75 * i / Math.max(1, n - 1); const ch = finalText[i];
+      s += (p.v >= f || ch === " ") ? ch : G[(i * 7 + Math.floor(p.v * 48) + ch.charCodeAt(0)) % 16];
+    }
+    el.textContent = s; } }, t);
+}
+
+const DUR = 29.69;
+tl.fromTo("#s10-glow", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 1.6, ease: "sine.out" }, 0);
+tl.to("#s10-glow", { scale: 1.06, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 10 }, 1.6);
+tl.fromTo("#s10-cam", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0);
+tl.fromTo("#s10-drift", { scale: 1, x: 0 }, { scale: 1.035, x: -18, duration: DUR, ease: "sine.inOut" }, 0);
+tl.to("#s10-cam", { opacity: 0, scale: 1.2, filter: "blur(12px)", duration: 0.45, ease: "power2.in" }, DUR - 0.45);
+
+tl.fromTo("#s10-e1", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, at("Open one of those files", 0));
+tl.fromTo(".s10-e2-t", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)", stagger: 0.04 }, at("it looks like noise", 0));
+tl.set("#s10-e3", { opacity: 1 }, at("seven eight and zero one", 0));
+tl.fromTo("#s10-e3-p", { strokeDashoffset: 535 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, at("seven eight and zero one", 0));
+tl.fromTo("#s10-e4", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, at("seven eight and zero one", 0));
+tl.fromTo("#s10-e5", { opacity: 0 }, { opacity: 1, duration: 0.2 }, at("Inflate it", 0));
+tl.fromTo("#s10-e5-p", { strokeDashoffset: 160 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, at("Inflate it", 0));
+tl.fromTo(".s10-e6-t", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)", stagger: 0.25 }, at("the noise turns into", 0));
+tl.fromTo("#s10-e7", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, at("the contents of hello", 0));
+tl.set("#s10-e8", { opacity: 1 }, at("That is all an object", 0));
+tl.fromTo("#s10-e8 .w", { opacity: 0, x: 70, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out", stagger: 0.07 }, at("That is all an object", 0));
+
+tl.fromTo("#s10-sub0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 0.440);tl.to("#s10-sub0", { opacity: 0, duration: 0.12, ease: "none" }, 3.310);
+tl.fromTo("#s10-sub1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 3.520);tl.to("#s10-sub1", { opacity: 0, duration: 0.12, ease: "none" }, 6.470);
+tl.fromTo("#s10-sub2", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 6.680);tl.to("#s10-sub2", { opacity: 0, duration: 0.12, ease: "none" }, 10.430);
+tl.fromTo("#s10-sub3", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 10.640);tl.to("#s10-sub3", { opacity: 0, duration: 0.12, ease: "none" }, 13.660);
+tl.fromTo("#s10-sub4", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 13.830);tl.to("#s10-sub4", { opacity: 0, duration: 0.12, ease: "none" }, 15.180);
+tl.fromTo("#s10-sub5", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 15.400);tl.to("#s10-sub5", { opacity: 0, duration: 0.12, ease: "none" }, 18.410);
+tl.fromTo("#s10-sub6", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 18.620);tl.to("#s10-sub6", { opacity: 0, duration: 0.12, ease: "none" }, 21.510);
+tl.fromTo("#s10-sub7", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 21.720);tl.to("#s10-sub7", { opacity: 0, duration: 0.12, ease: "none" }, 24.110);
+tl.fromTo("#s10-sub8", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 24.280);tl.to("#s10-sub8", { opacity: 0, duration: 0.12, ease: "none" }, 26.230);
+tl.fromTo("#s10-sub9", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 26.440);tl.to("#s10-sub9", { opacity: 0, duration: 0.12, ease: "none" }, 28.510);
+tl.set({}, {}, DUR);
+window.__timelines["s10"] = tl;
+</script>
+</template>
