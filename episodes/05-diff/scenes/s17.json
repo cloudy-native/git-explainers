@@ -1,0 +1,123 @@
+{
+ "els": [
+  {
+   "type": "files",
+   "x": 160,
+   "y": 180,
+   "w": 900,
+   "size": 30,
+   "rows": [
+    {
+     "name": "(root tree)",
+     "depth": 0,
+     "kind": "tree",
+     "note": "differs → open",
+     "tone": "commit",
+     "at": "compares the two root trees",
+     "hl": "only three differ"
+    },
+    {
+     "name": "docs/",
+     "depth": 1,
+     "kind": "tree",
+     "note": "same hash → skip",
+     "tone": "muted",
+     "at": "compares the two root trees",
+     "dim": "only three differ"
+    },
+    {
+     "name": "src/",
+     "depth": 1,
+     "kind": "tree",
+     "note": "differs → open",
+     "tone": "commit",
+     "at": "compares the two root trees",
+     "hl": "only three differ"
+    },
+    {
+     "name": "app/",
+     "depth": 2,
+     "kind": "tree",
+     "note": "same hash → skip",
+     "tone": "muted",
+     "at": "compares the two root trees",
+     "dim": "only three differ"
+    },
+    {
+     "name": "lib/",
+     "depth": 2,
+     "kind": "tree",
+     "note": "differs → open",
+     "tone": "commit",
+     "at": "compares the two root trees",
+     "hl": "only three differ"
+    },
+    {
+     "name": "f2.txt",
+     "depth": 3,
+     "kind": "blob",
+     "note": "changed",
+     "tone": "blob",
+     "at": "the one file that changed",
+     "hl": "the one file that changed"
+    },
+    {
+     "name": "tests/",
+     "depth": 1,
+     "kind": "tree",
+     "note": "same hash → skip",
+     "tone": "muted",
+     "at": "compares the two root trees",
+     "dim": "only three differ"
+    }
+   ]
+  },
+  {
+   "type": "stat",
+   "x": 1200,
+   "y": 180,
+   "w": 560,
+   "value": 3,
+   "decimals": 0,
+   "suffix": " of 6",
+   "label": "TREES OPENED",
+   "tone": "commit",
+   "size": 96,
+   "at": "only three differ"
+  },
+  {
+   "type": "stat",
+   "x": 1200,
+   "y": 420,
+   "w": 560,
+   "value": 1,
+   "decimals": 0,
+   "suffix": " of 19",
+   "label": "FILES CHANGED",
+   "tone": "blob",
+   "size": 96,
+   "at": "the one file that changed"
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 650,
+   "w": 1600,
+   "size": 26,
+   "title": "~/app",
+   "at": "A diff of a huge project",
+   "lines": [
+    {
+     "cmd": "git diff --raw HEAD~1 HEAD",
+     "at": "A diff of a huge project"
+    },
+    {
+     "print": ":100644 100644 25e5e2a 07d79a5 M\tsrc/lib/f2.txt",
+     "tone": "blob",
+     "at": "A diff of a huge project",
+     "delay": 0.5
+    }
+   ]
+  }
+ ]
+}

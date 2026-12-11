@@ -1,0 +1,20 @@
+0:00 Welcome
+0:25 Snapshots, not diffs
+0:50 What a diff is
+1:19 The edit graph
+1:49 Myers: one edit at a time
+2:19 Snakes are free
+2:44 Checking with git
+3:10 Reading a hunk
+3:40 Short but wrong
+4:10 Patience
+4:40 Same size, better story
+5:09 Histogram
+5:40 Four algorithms
+6:04 Sliders
+6:31 The indent heuristic
+6:57 Word diff
+7:23 Which files changed?
+7:52 Renames
+8:24 Binary files
+8:49 Recap

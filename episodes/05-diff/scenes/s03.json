@@ -1,0 +1,124 @@
+{
+ "els": [
+  {
+   "type": "strip",
+   "x": 360,
+   "y": 230,
+   "w": 120,
+   "h": 90,
+   "gap": 20,
+   "size": 40,
+   "tokens": [
+    "A",
+    "B",
+    "C",
+    "A",
+    "B",
+    "B",
+    "A"
+   ],
+   "tones": [
+    "commit",
+    "commit",
+    "commit",
+    "commit",
+    "commit",
+    "commit",
+    "commit"
+   ],
+   "label": "OLD FILE (A)",
+   "at": "The old file is"
+  },
+  {
+   "type": "strip",
+   "x": 360,
+   "y": 420,
+   "w": 120,
+   "h": 90,
+   "gap": 20,
+   "size": 40,
+   "tokens": [
+    "C",
+    "B",
+    "A",
+    "B",
+    "A",
+    "C"
+   ],
+   "tones": [
+    "tree",
+    "tree",
+    "tree",
+    "tree",
+    "tree",
+    "tree"
+   ],
+   "label": "NEW FILE (B)",
+   "at": "The new one is"
+  },
+  {
+   "type": "flow",
+   "x": 160,
+   "y": 590,
+   "w": 1100,
+   "h": 110,
+   "gap": 40,
+   "title_size": 30,
+   "sub_size": 22,
+   "items": [
+    {
+     "title": "keep",
+     "sub": "a line both have",
+     "tone": "green",
+     "at": "which lines to keep"
+    },
+    {
+     "title": "delete",
+     "sub": "an old line",
+     "tone": "red",
+     "at": "which to delete"
+    },
+    {
+     "title": "insert",
+     "sub": "a new line",
+     "tone": "ref",
+     "at": "which to insert"
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 1320,
+   "y": 590,
+   "w": 440,
+   "h": 110,
+   "size": 30,
+   "text": "shortest = keep the most",
+   "tone": "blob",
+   "at": "keeping the most lines"
+  },
+  {
+   "type": "strip",
+   "x": 360,
+   "y": 760,
+   "w": 120,
+   "h": 70,
+   "gap": 20,
+   "size": 34,
+   "tokens": [
+    "C",
+    "A",
+    "B",
+    "A"
+   ],
+   "tones": [
+    "green",
+    "green",
+    "green",
+    "green"
+   ],
+   "label": "LONGEST SHARED, IN ORDER · 4 KEPT",
+   "at": "C A B A"
+  }
+ ]
+}

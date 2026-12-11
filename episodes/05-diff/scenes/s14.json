@@ -1,0 +1,142 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 170,
+   "w": 1000,
+   "size": 28,
+   "title": "~/app · git diff --no-indent-heuristic routes.py",
+   "at": "Here someone added a blog",
+   "lines": [
+    {
+     "print": "@@ -4,6 +4,10 @@ ROUTES = [",
+     "tone": "ref",
+     "at": "Here someone added a blog",
+     "delay": 0.0
+    },
+    {
+     "print": "         \"view\": home,",
+     "tone": "ink",
+     "at": "Here someone added a blog",
+     "delay": 0.05
+    },
+    {
+     "print": "     },",
+     "tone": "ink",
+     "at": "Here someone added a blog",
+     "delay": 0.1
+    },
+    {
+     "print": "     {",
+     "tone": "ink",
+     "at": "Here someone added a blog",
+     "delay": 0.15
+    },
+    {
+     "print": "+        \"path\": \"/blog\",",
+     "tone": "green",
+     "at": "Here someone added a blog",
+     "delay": 0.2,
+     "hl": [
+      {
+       "at": "Without help, git puts",
+       "tone": "red"
+      }
+     ]
+    },
+    {
+     "print": "+        \"view\": blog,",
+     "tone": "green",
+     "at": "Here someone added a blog",
+     "delay": 0.25,
+     "hl": [
+      {
+       "at": "Without help, git puts",
+       "tone": "red"
+      }
+     ]
+    },
+    {
+     "print": "+    },",
+     "tone": "green",
+     "at": "Here someone added a blog",
+     "delay": 0.3,
+     "hl": [
+      {
+       "at": "Without help, git puts",
+       "tone": "red"
+      }
+     ]
+    },
+    {
+     "print": "+    {",
+     "tone": "green",
+     "at": "Here someone added a blog",
+     "delay": 0.35,
+     "hl": [
+      {
+       "at": "Without help, git puts",
+       "tone": "red"
+      }
+     ]
+    },
+    {
+     "print": "         \"path\": \"/about\",",
+     "tone": "ink",
+     "at": "Here someone added a blog",
+     "delay": 0.4
+    },
+    {
+     "print": "         \"view\": about,",
+     "tone": "ink",
+     "at": "Here someone added a blog",
+     "delay": 0.45
+    },
+    {
+     "print": "     },",
+     "tone": "ink",
+     "at": "Here someone added a blog",
+     "delay": 0.5
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "x": 1220,
+   "w": 540,
+   "y": 230,
+   "h": 120,
+   "cols": 1,
+   "gap": 24,
+   "title_size": 28,
+   "sub_size": 22,
+   "items": [
+    {
+     "title": "one line earlier?",
+     "lines": [
+      "just as short"
+     ],
+     "tone": "blob",
+     "at": "start it one line earlier"
+    },
+    {
+     "title": "one line later?",
+     "lines": [
+      "just as short"
+     ],
+     "tone": "blob",
+     "at": "or one line later"
+    },
+    {
+     "title": "git's pick",
+     "lines": [
+      "starts mid-entry: “path”"
+     ],
+     "tone": "red",
+     "at": "beginning halfway through"
+    }
+   ]
+  }
+ ]
+}

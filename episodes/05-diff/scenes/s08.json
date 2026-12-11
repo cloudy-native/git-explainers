@@ -1,0 +1,148 @@
+{
+ "els": [
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 170,
+   "w": 300,
+   "h": 70,
+   "size": 30,
+   "text": "-13,7",
+   "tone": "red",
+   "at": "minus thirteen comma seven"
+  },
+  {
+   "type": "chip",
+   "x": 490,
+   "y": 170,
+   "w": 300,
+   "h": 70,
+   "size": 30,
+   "text": "+13,7",
+   "tone": "green",
+   "at": "plus thirteen comma seven"
+  },
+  {
+   "type": "text",
+   "x": 820,
+   "y": 178,
+   "w": 940,
+   "size": 26,
+   "font": "mono",
+   "color": "muted",
+   "text": "7 lines from line 13, old · 7 lines from line 13, new",
+   "at": "seven lines starting at"
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 290,
+   "w": 1600,
+   "size": 28,
+   "title": "~/app · git diff cli.py",
+   "at": "Each block of changes",
+   "lines": [
+    {
+     "print": "@@ -13,7 +13,7 @@ def parse(argv):",
+     "tone": "ref",
+     "at": "Each block of changes",
+     "delay": 0.0
+    },
+    {
+     "print": " def main():",
+     "tone": "ink",
+     "at": "Each block of changes",
+     "delay": 0.06,
+     "hl": [
+      {
+       "at": "three unchanged lines",
+       "tone": "muted"
+      }
+     ]
+    },
+    {
+     "print": "     opts = parse(sys.argv[1:])",
+     "tone": "ink",
+     "at": "Each block of changes",
+     "delay": 0.12,
+     "hl": [
+      {
+       "at": "three unchanged lines",
+       "tone": "muted"
+      }
+     ]
+    },
+    {
+     "print": "     if opts.get('verbose'):",
+     "tone": "ink",
+     "at": "Each block of changes",
+     "delay": 0.18,
+     "hl": [
+      {
+       "at": "three unchanged lines",
+       "tone": "muted"
+      }
+     ]
+    },
+    {
+     "print": "-        print('verbose on')",
+     "tone": "red",
+     "at": "Each block of changes",
+     "delay": 0.24
+    },
+    {
+     "print": "+        print('verbose mode', file=sys.stderr)",
+     "tone": "green",
+     "at": "Each block of changes",
+     "delay": 0.3
+    },
+    {
+     "print": "     print('done')",
+     "tone": "ink",
+     "at": "Each block of changes",
+     "delay": 0.36,
+     "hl": [
+      {
+       "at": "three unchanged lines",
+       "tone": "muted"
+      }
+     ]
+    },
+    {
+     "print": " ",
+     "tone": "ink",
+     "at": "Each block of changes",
+     "delay": 0.42,
+     "hl": [
+      {
+       "at": "three unchanged lines",
+       "tone": "muted"
+      }
+     ]
+    },
+    {
+     "print": " ",
+     "tone": "ink",
+     "at": "Each block of changes",
+     "delay": 0.48,
+     "hl": [
+      {
+       "at": "three unchanged lines",
+       "tone": "muted"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "marker",
+   "x": 480,
+   "y": 350,
+   "w": 300,
+   "h": 60,
+   "style": "underline",
+   "tone": "ref",
+   "at": "git adds the nearest line"
+  }
+ ]
+}

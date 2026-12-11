@@ -1,0 +1,73 @@
+{
+ "els": [
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 170,
+   "w": 380,
+   "h": 64,
+   "size": 26,
+   "text": "Eugene Myers, 1986",
+   "tone": "ref",
+   "at": "In nineteen eighty six"
+  },
+  {
+   "type": "editgraph",
+   "x": 760,
+   "y": 290,
+   "cell": 84,
+   "a": "ABCABBA",
+   "b": "CBABAC",
+   "at": "Put the old file along",
+   "diag_at": "Wherever the two letters match"
+  },
+  {
+   "type": "list",
+   "x": 1430,
+   "y": 330,
+   "w": 340,
+   "size": 30,
+   "gap": 80,
+   "items": [
+    {
+     "mark": "→",
+     "text": "delete",
+     "tone": "red",
+     "at": "A step right deletes"
+    },
+    {
+     "mark": "↓",
+     "text": "insert",
+     "tone": "ref",
+     "at": "A step down inserts"
+    },
+    {
+     "mark": "↘",
+     "text": "keep (free)",
+     "tone": "green",
+     "at": "a diagonal costs nothing"
+    }
+   ]
+  },
+  {
+   "type": "marker",
+   "x": 724,
+   "y": 254,
+   "w": 72,
+   "h": 72,
+   "style": "circle",
+   "tone": "commit",
+   "at": "Start in the top left"
+  },
+  {
+   "type": "marker",
+   "x": 1312,
+   "y": 758,
+   "w": 72,
+   "h": 72,
+   "style": "circle",
+   "tone": "green",
+   "at": "Reach the bottom right"
+  }
+ ]
+}

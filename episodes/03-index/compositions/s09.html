@@ -238,16 +238,7 @@ em {
 <div id="s09-e7" class="abs d" style="left:0;top:0;width:1920px;height:1080px"><svg width="1920" height="1080" viewBox="0 0 1920 1080"><path id="s09-e7-p" d="M1213 730 L1265 730 M1248.8 737.8 L1265 730 L1248.8 722.2" stroke="#625b4f" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="112" stroke-dashoffset="112"/></svg></div>
 <div id="s09-e8" class="note d" style="left:1120px;top:230px;width:640px;text-align:left;font:700 52px/1.15 var(--sans);letter-spacing:-0.02em;color:#2e323c"><span class="w" style="display:inline-block">Fast</span> <span class="w" style="display:inline-block">status:</span><br><span class="w" style="display:inline-block"><em>don&#x27;t read</em></span><br><span class="w" style="display:inline-block">what</span> <span class="w" style="display:inline-block">didn&#x27;t</span> <span class="w" style="display:inline-block">change.</span></div>
 </div></div></div><div class="yt-cm-defocus" id="s09-defocus"></div>
-<div class="sub" id="s09-sub0"><span>Each entry also stores facts from the file system:</span></div>
-<div class="sub" id="s09-sub1"><span>when the file last changed,</span></div>
-<div class="sub" id="s09-sub2"><span>its size, its inode number and a few more.</span></div>
-<div class="sub" id="s09-sub3"><span>Git ls-files dash dash debug shows them.</span></div>
-<div class="sub" id="s09-sub4"><span>This is the secret to a fast git status.</span></div>
-<div class="sub" id="s09-sub5"><span>Hashing every file on every status would be slow in a big project.</span></div>
-<div class="sub" id="s09-sub6"><span>Instead git asks the operating system for each file&#x27;s details,</span></div>
-<div class="sub" id="s09-sub7"><span>and if they match what the index remembers,</span></div>
-<div class="sub" id="s09-sub8"><span>it trusts that the file has not changed,</span></div>
-<div class="sub" id="s09-sub9"><span>without reading a byte.</span></div>
+
 </div>
 <script>
 
@@ -331,16 +322,7 @@ tl.fromTo("#s09-e7-p", { strokeDashoffset: 112 }, { strokeDashoffset: 0, duratio
 tl.set("#s09-e8", { opacity: 1 }, at("This is the secret", 0));
 tl.fromTo("#s09-e8 .w", { opacity: 0, x: 70, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out", stagger: 0.07 }, at("This is the secret", 0));
 
-tl.fromTo("#s09-sub0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 0.690);tl.to("#s09-sub0", { opacity: 0, duration: 0.12, ease: "none" }, 3.330);
-tl.fromTo("#s09-sub1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 3.500);tl.to("#s09-sub1", { opacity: 0, duration: 0.12, ease: "none" }, 5.090);
-tl.fromTo("#s09-sub2", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 5.380);tl.to("#s09-sub2", { opacity: 0, duration: 0.12, ease: "none" }, 7.950);
-tl.fromTo("#s09-sub3", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 8.120);tl.to("#s09-sub3", { opacity: 0, duration: 0.12, ease: "none" }, 11.430);
-tl.fromTo("#s09-sub4", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 11.900);tl.to("#s09-sub4", { opacity: 0, duration: 0.12, ease: "none" }, 14.110);
-tl.fromTo("#s09-sub5", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 14.280);tl.to("#s09-sub5", { opacity: 0, duration: 0.12, ease: "none" }, 18.230);
-tl.fromTo("#s09-sub6", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 18.710);tl.to("#s09-sub6", { opacity: 0, duration: 0.12, ease: "none" }, 22.230);
-tl.fromTo("#s09-sub7", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 22.400);tl.to("#s09-sub7", { opacity: 0, duration: 0.12, ease: "none" }, 24.630);
-tl.fromTo("#s09-sub8", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 24.800);tl.to("#s09-sub8", { opacity: 0, duration: 0.12, ease: "none" }, 26.990);
-tl.fromTo("#s09-sub9", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 27.160);tl.to("#s09-sub9", { opacity: 0, duration: 0.12, ease: "none" }, 28.350);
+
 tl.set({}, {}, DUR);
 window.__timelines["s09"] = tl;
 </script>

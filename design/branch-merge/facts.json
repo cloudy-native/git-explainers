@@ -360,6 +360,85 @@
    "Recap"
   ]
  ],
+ "main5": "fb85ca7",
+ "c5": [
+  [
+   "bd23aeb",
+   "Snapshots, not diffs"
+  ],
+  [
+   "64b94dd",
+   "What a diff is"
+  ],
+  [
+   "5875f6f",
+   "The edit graph"
+  ],
+  [
+   "07058a5",
+   "Myers: one edit at a time"
+  ],
+  [
+   "064063f",
+   "Snakes are free"
+  ],
+  [
+   "975b152",
+   "Checking with git"
+  ],
+  [
+   "e7e4f30",
+   "Reading a hunk"
+  ],
+  [
+   "a69d820",
+   "Short but wrong"
+  ],
+  [
+   "11381ba",
+   "Patience"
+  ],
+  [
+   "089dba6",
+   "Same size, better story"
+  ],
+  [
+   "cd988a9",
+   "Histogram"
+  ],
+  [
+   "f50623b",
+   "Four algorithms"
+  ],
+  [
+   "ea36625",
+   "Sliders"
+  ],
+  [
+   "4b925ff",
+   "The indent heuristic"
+  ],
+  [
+   "2613e92",
+   "Word diff"
+  ],
+  [
+   "a3d432f",
+   "Which files changed?"
+  ],
+  [
+   "c31cfd7",
+   "Renames"
+  ],
+  [
+   "9042201",
+   "Binary files"
+  ],
+  [
+   "4b321f4",
+   "Recap"
+  ]
+ ],
  "ch3": [
   "Three trees",
   "Edit a file",

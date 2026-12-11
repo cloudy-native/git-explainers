@@ -6,7 +6,7 @@
  "tail": 1.2,
  "mark": "How Git Works",
  "facts": "../../demo/out/ep03.json",
- "notes": "Narrated with Fish (6213fa0a...) on 2026-11-27 at the user's request; subtitles burned in on 2026-12-05 at the user's request (so do not upload the .srt).",
+ "notes": "Narrated with Fish (6213fa0a...) on 2026-11-27 at the user's request; no burned-in subtitles (the .srt carries captions); user confirmed 2026-12-05.",
  "scenes": [
   {
    "id": "s01",
@@ -100,6 +100,6 @@
   ],
   "notes": "Same Fish clone and style tags as whambam-explainer (approved there 2026-11-17)."
  },
- "captions": true,
+ "captions": false,
  "audio": false
 }

@@ -1,0 +1,107 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 170,
+   "w": 1040,
+   "size": 23,
+   "title": "~/app",
+   "at": "four algorithms behind one",
+   "lines": [
+    {
+     "cmd": "git diff --shortstat --diff-algorithm=myers",
+     "at": "Myers is the default"
+    },
+    {
+     "print": "1 file changed, 10 insertions(+), 11 deletions(-)",
+     "tone": "ink",
+     "at": "Myers is the default",
+     "delay": 0.4
+    },
+    {
+     "cmd": "git diff --shortstat --diff-algorithm=minimal",
+     "at": "Minimal is Myers"
+    },
+    {
+     "print": "1 file changed, 10 insertions(+), 11 deletions(-)",
+     "tone": "ink",
+     "at": "Minimal is Myers",
+     "delay": 0.4
+    },
+    {
+     "cmd": "git diff --shortstat --diff-algorithm=patience",
+     "at": "Patience and histogram"
+    },
+    {
+     "print": "1 file changed, 10 insertions(+), 11 deletions(-)",
+     "tone": "ink",
+     "at": "Patience and histogram",
+     "delay": 0.4
+    },
+    {
+     "cmd": "git diff --shortstat --diff-algorithm=histogram",
+     "at": "Patience and histogram"
+    },
+    {
+     "print": "1 file changed, 10 insertions(+), 11 deletions(-)",
+     "tone": "ink",
+     "at": "Patience and histogram",
+     "delay": 0.4
+    },
+    {
+     "cmd": "git config --global diff.algorithm histogram",
+     "at": "set diff dot algorithm"
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "x": 1260,
+   "w": 500,
+   "y": 170,
+   "h": 120,
+   "cols": 1,
+   "gap": 20,
+   "title_size": 28,
+   "sub_size": 22,
+   "items": [
+    {
+     "title": "myers",
+     "lines": [
+      "the default"
+     ],
+     "tone": "ink",
+     "at": "Myers is the default"
+    },
+    {
+     "title": "minimal",
+     "lines": [
+      "tries harder, slower"
+     ],
+     "tone": "blob",
+     "at": "Minimal is Myers"
+    },
+    {
+     "title": "patience · histogram",
+     "lines": [
+      "aim for readability"
+     ],
+     "tone": "green",
+     "at": "Patience and histogram"
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 1260,
+   "y": 650,
+   "w": 500,
+   "h": 70,
+   "size": 26,
+   "text": "all four: 21 lines",
+   "tone": "commit",
+   "at": "All four report"
+  }
+ ]
+}

@@ -568,7 +568,7 @@ def attach(Scene, TONE, FILL, INK, MUTED, LINE, PANEL, CODEBG, CODEHEAD, highlig
         W, H = self.W, self.H
         MY, BY = e.get("main_y", 800), e.get("branch_y", 470)
         num = int(e["num"])
-        past = {1: TONE["blob"], 2: TONE["ref"], 3: TONE["tree"], 4: TONE["tag"]}
+        past = {1: TONE["blob"], 2: TONE["ref"], 3: TONE["tree"], 4: TONE["tag"], 5: TONE["green"]}
         teal, ink, muted, red = past.get(num, TONE["tree"]), INK, MUTED, TONE["commit"]  # the branch wears its episode's colour
         stx = {num - 2: 190, num - 1: 360, num: 1600, num + 1: 1740}
         cm = e["commits"]
@@ -770,6 +770,134 @@ def attach(Scene, TONE, FILL, INK, MUTED, LINE, PANEL, CODEBG, CODEHEAD, highlig
                 js.append(f'tl.fromTo("#{gid}-s0", {{ attr: {{ r: 15 }} }}, {{ attr: {{ r: 21 }}, duration: 0.3, yoyo: true, repeat: 1 }}, ({t_n}) + 1.2);')
         self.html.append(f'<div id="{gid}" class="abs" style="left:0;top:0;width:{W}px;height:{H}px"><svg class="abs" style="left:0;top:0" width="{W}" height="{H}">'
                          f'{"".join(svg)}</svg>{"".join(html_)}</div>')
+        self.js += js
+        self.shown.append("#" + gid)
+        if e.get("out"):
+            self.js.append(f'tl.to("#{gid}", {{ opacity: 0, duration: 0.4 }}, {self.when(e["out"])});')
+
+    # ---- episode 05: diffs
+    def el_editgraph(self, e):
+        """Myers' edit graph: A along the top (x), B down the side (y). Right = delete, down = insert, diagonal = a match (free).
+        {"x","y","cell","a": "ABCABBA","b": "CBABAC","at","diag_at": cue,
+         "fronts": [{"pts": [[x, y], ...], "label": "D=1", "at"}],   furthest-reaching points per number of edits
+         "path": [[x, y], ...], "path_at": cue, "path_dur": 2.4}   the final path; diagonal steps green, edits red/teal"""
+        gid = self.nid()
+        x0, y0, c = e["x"], e["y"], e.get("cell", 90)
+        A, B = e["a"], e["b"]
+        n, m = len(A), len(B)
+        svg, html_, js = [], [], []
+        t0 = self.when(e.get("at"))
+        P = lambda gx, gy: (x0 + gx * c, y0 + gy * c)
+        for gx in range(n + 1):
+            (ax, ay), (bx, by) = P(gx, 0), P(gx, m)
+            svg.append(f'<line class="{gid}-g" x1="{ax}" y1="{ay}" x2="{bx}" y2="{by}" stroke="{LINE}" stroke-width="3" opacity="0"/>')
+        for gy in range(m + 1):
+            (ax, ay), (bx, by) = P(0, gy), P(n, gy)
+            svg.append(f'<line class="{gid}-g" x1="{ax}" y1="{ay}" x2="{bx}" y2="{by}" stroke="{LINE}" stroke-width="3" opacity="0"/>')
+        js.append(f'tl.fromTo(".{gid}-g", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5, stagger: 0.02 }}, {t0});')
+        for gx in range(n):
+            for gy in range(m):
+                if A[gx] == B[gy]:
+                    (ax, ay), (bx, by) = P(gx, gy), P(gx + 1, gy + 1)
+                    svg.append(f'<line class="{gid}-dg" x1="{ax}" y1="{ay}" x2="{bx}" y2="{by}" stroke="{TONE["green"]}" stroke-width="3" '
+                               f'stroke-dasharray="6 8" opacity="0"/>')
+        if e.get("diag_at"):
+            js.append(f'tl.fromTo(".{gid}-dg", {{ opacity: 0 }}, {{ opacity: 0.8, duration: 0.4, stagger: 0.04 }}, {self.when(e["diag_at"])});')
+        fs = e.get("letter_size", 34)
+        for k, ch in enumerate(A):
+            px, py = P(k + 0.5, 0)
+            html_.append(f'<div class="abs {gid}-la" style="left:{px - 30:.0f}px;top:{py - 62:.0f}px;width:60px;text-align:center;font:700 {fs}px/1 var(--mono);color:{TONE["commit"]};opacity:0">{esc(ch)}</div>')
+        for k, ch in enumerate(B):
+            px, py = P(0, k + 0.5)
+            html_.append(f'<div class="abs {gid}-lb" style="left:{px - 66:.0f}px;top:{py - fs * 0.55:.0f}px;width:44px;text-align:center;font:700 {fs}px/1 var(--mono);color:{TONE["tree"]};opacity:0">{esc(ch)}</div>')
+        js.append(f'tl.fromTo(".{gid}-la", {{ opacity: 0, y: -14 }}, {{ opacity: 1, y: 0, duration: 0.35, stagger: 0.05 }}, ({t0}) + 0.2);')
+        js.append(f'tl.fromTo(".{gid}-lb", {{ opacity: 0, x: -14 }}, {{ opacity: 1, x: 0, duration: 0.35, stagger: 0.05 }}, ({t0}) + 0.35);')
+        for lab, lx, ly in ((e.get("a_label", "OLD (A) →"), x0, y0 - 116), (e.get("b_label", "NEW (B) ↓"), x0 - 250, y0 + m * c / 2 - 14)):
+            html_.append(f'<div class="abs lbl {gid}-ll" style="left:{lx}px;top:{ly}px;opacity:0">{esc(lab)}</div>')
+        js.append(f'tl.fromTo(".{gid}-ll", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, ({t0}) + 0.3);')
+        # frontiers: one ring of points per number of edits d
+        for fi, f in enumerate(e.get("fronts", [])):
+            tone = f.get("tone", "blob")
+            tf = self.when(f["at"])
+            for (gx, gy) in f["pts"]:
+                if gx > n or gy > m:
+                    continue
+                px, py = P(gx, gy)
+                svg.append(f'<circle class="{gid}-f{fi}" cx="{px}" cy="{py}" r="13" fill="{FILL[tone].replace("0.1", "0.5")}" stroke="{TONE[tone]}" stroke-width="4" opacity="0"/>')
+            if f.get("label"):
+                lx, ly = f.get("label_xy", P(*max(f["pts"], key=lambda q: q[0] - q[1])))
+                html_.append(f'<div class="abs {gid}-f{fi}" style="left:{lx + 16:.0f}px;top:{ly + 10:.0f}px;font:700 24px/1 var(--mono);color:{TONE[tone]};opacity:0;white-space:nowrap">{esc(f["label"])}</div>')
+            js.append(f'tl.fromTo(".{gid}-f{fi}", {{ opacity: 0, scale: 0.3, transformOrigin: "50% 50%", transformBox: "fill-box" }}, '
+                      f'{{ opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)", stagger: 0.06 }}, {tf});')
+            if f.get("dim", True) and fi + 1 < len(e.get("fronts", [])):
+                js.append(f'tl.to(".{gid}-f{fi}", {{ opacity: 0.35, duration: 0.3 }}, {self.when(e["fronts"][fi + 1]["at"])});')
+        if e.get("path"):
+            pts = e["path"]
+            tp = self.when(e["path_at"])
+            dur = e.get("path_dur", 2.4)
+            step = dur / max(1, len(pts) - 1)
+            for k, ((ax_, ay_), (bx_, by_)) in enumerate(zip(pts, pts[1:])):
+                (ax, ay), (bx, by) = P(ax_, ay_), P(bx_, by_)
+                diag = bx_ > ax_ and by_ > ay_
+                col = TONE["green"] if diag else (TONE["red"] if bx_ > ax_ else TONE["ref"])
+                L = math.hypot(bx - ax, by - ay)
+                pid = f"{gid}-p{k}"
+                svg.append(f'<line id="{pid}" x1="{ax}" y1="{ay}" x2="{bx}" y2="{by}" stroke="{col}" stroke-width="10" stroke-linecap="round" '
+                           f'stroke-dasharray="{L:.0f}" stroke-dashoffset="{L:.0f}" opacity="0"/>')
+                js.append(f'tl.set("#{pid}", {{ opacity: 1 }}, ({tp}) + {k * step:.2f});')
+                js.append(f'tl.fromTo("#{pid}", {{ strokeDashoffset: {L:.0f} }}, {{ strokeDashoffset: 0, duration: {step:.2f}, ease: "none" }}, ({tp}) + {k * step:.2f});')
+        self.html.append(f'<div id="{gid}" class="abs" data-layout-ignore style="left:0;top:0;width:{self.W}px;height:{self.H}px">'
+                         f'<svg class="abs" style="left:0;top:0;overflow:visible" width="{self.W}" height="{self.H}">{"".join(svg)}</svg>{"".join(html_)}</div>')
+        self.js += js
+        self.shown.append("#" + gid)
+        if e.get("out"):
+            self.js.append(f'tl.to("#{gid}", {{ opacity: 0, duration: 0.4 }}, {self.when(e["out"])});')
+
+    def el_linelinks(self, e):
+        """Two listings side by side with curves joining matched lines (anchors).
+        {"x","y","w": 640,"gap": 260,"size": 18,"left": [lines],"right": [lines],"titles": ["old","new"],"at",
+         "links": [{"pairs": [[i, j], ...] (1-based), "tone": "tree", "at"}], "marks": [{"side": "left"|"right", "lines": [k], "tone", "at"}]}"""
+        gid = self.nid()
+        x0, y0, w, gap = e["x"], e["y"], e.get("w", 640), e.get("gap", 260)
+        size = e.get("size", 18)
+        lh = round(size * e.get("lh", 1.45))
+        t0 = self.when(e.get("at"))
+        svg, html_, js = [], [], []
+        cols = [(x0, e["left"]), (x0 + w + gap, e["right"])]
+        for ci, (cx, lines) in enumerate(cols):
+            ttl = e.get("titles", ["old", "new"])[ci]
+            html_.append(f'<div class="abs lbl {gid}-t" style="left:{cx}px;top:{y0 - 44}px;opacity:0">{esc(ttl)}</div>')
+            for k, ln in enumerate(lines):
+                html_.append(f'<div id="{gid}-{ci}-{k + 1}" class="abs {gid}-c{ci}" style="left:{cx}px;top:{y0 + k * lh}px;width:{w}px;height:{lh}px;padding-left:12px;'
+                             f'border-radius:6px;white-space:pre;overflow:hidden;font:500 {size}px/{lh}px var(--mono);color:{INK};opacity:0">'
+                             f'<span style="color:{MUTED};display:inline-block;width:{size * 2}px">{k + 1}</span>{esc(ln) or " "}</div>')
+            js.append(f'tl.fromTo(".{gid}-c{ci}", {{ opacity: 0, x: {-20 if ci == 0 else 20} }}, {{ opacity: 1, x: 0, duration: 0.3, stagger: 0.02 }}, ({t0}) + {0.15 * ci});')
+        js.append(f'tl.fromTo(".{gid}-t", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {t0});')
+        for mi, mk in enumerate(e.get("marks", [])):
+            ci = 0 if mk.get("side", "left") == "left" else 1
+            tone = mk.get("tone", "blob")
+            sel = ", ".join(f"#{gid}-{ci}-{k}" for k in mk["lines"])
+            js.append(f'tl.to("{sel}", {{ backgroundColor: "{FILL[tone].replace("0.1", "0.3")}", color: "{TONE[tone]}", duration: 0.3, stagger: 0.03 }}, {self.when(mk["at"])});')
+            if mk.get("out"):
+                js.append(f'tl.to("{sel}", {{ backgroundColor: "rgba(0,0,0,0)", color: "{INK}", duration: 0.3 }}, {self.when(mk["out"])});')
+        for li, lk in enumerate(e.get("links", [])):
+            tone = lk.get("tone", "tree")
+            tl_ = self.when(lk["at"])
+            for k, (i, j) in enumerate(lk["pairs"]):
+                ax, ay = x0 + w + 8, y0 + (i - 0.5) * lh
+                bx, by = x0 + w + gap - 8, y0 + (j - 0.5) * lh
+                mx = (ax + bx) / 2
+                d = f"M{ax:.0f} {ay:.0f} C{mx:.0f} {ay:.0f} {mx:.0f} {by:.0f} {bx:.0f} {by:.0f}"
+                L = math.hypot(bx - ax, by - ay) * 1.2 + 20
+                pid = f"{gid}-l{li}-{k}"
+                svg.append(f'<path id="{pid}" class="{gid}-L{li}" d="{d}" stroke="{TONE[tone]}" stroke-width="{lk.get("stroke", 4)}" fill="none" stroke-linecap="round" '
+                           f'stroke-dasharray="{L:.0f}" stroke-dashoffset="{L:.0f}" opacity="0"/>')
+                js.append(f'tl.set("#{pid}", {{ opacity: {lk.get("opacity", 0.85)} }}, ({tl_}) + {0.12 * k:.2f});')
+                js.append(f'tl.fromTo("#{pid}", {{ strokeDashoffset: {L:.0f} }}, {{ strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }}, ({tl_}) + {0.12 * k:.2f});')
+            if lk.get("out"):
+                js.append(f'tl.to(".{gid}-L{li}", {{ opacity: 0, duration: 0.3 }}, {self.when(lk["out"])});')
+        self.html.append(f'<div id="{gid}" class="abs" data-layout-ignore style="left:0;top:0;width:{self.W}px;height:{self.H}px">'
+                         f'<svg class="abs" style="left:0;top:0" width="{self.W}" height="{self.H}">{"".join(svg)}</svg>{"".join(html_)}</div>')
         self.js += js
         self.shown.append("#" + gid)
         if e.get("out"):

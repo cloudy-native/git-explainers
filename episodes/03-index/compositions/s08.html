@@ -237,15 +237,7 @@ em {
 <div id="s08-e3" class="panel d" style="left:160px;top:600px;width:760px;height:200px;border-color:#11655f;background:rgba(31,127,121,0.11);padding:30px 34px"><div style="font:700 38px/1.1 var(--mono);color:#11655f">index</div><div style="margin-top:16px;font:400 28px/1.35 var(--mono);color:#2e323c"><div style="margin-top:10px">flat: every path, in one list</div></div></div>
 <div id="s08-e4" class="panel d" style="left:1000px;top:600px;width:760px;height:200px;border-color:#a83a22;background:rgba(196,73,46,0.11);padding:30px 34px"><div style="font:700 38px/1.1 var(--mono);color:#a83a22">tree objects</div><div style="margin-top:16px;font:400 28px/1.35 var(--mono);color:#2e323c"><div style="margin-top:10px">nested: one per folder</div></div></div>
 </div></div></div><div class="yt-cm-defocus" id="s08-defocus"></div>
-<div class="sub" id="s08-sub0"><span>Git ls-files dash dash stage prints the entries in a readable form.</span></div>
-<div class="sub" id="s08-sub1"><span>Each one has a mode,</span></div>
-<div class="sub" id="s08-sub2"><span>the blob hash, a stage number,</span></div>
-<div class="sub" id="s08-sub3"><span>and a path.</span></div>
-<div class="sub" id="s08-sub4"><span>Look closely and it is almost a tree object, but flat:</span></div>
-<div class="sub" id="s08-sub5"><span>every file in the whole project,</span></div>
-<div class="sub" id="s08-sub6"><span>with its full path, in one list.</span></div>
-<div class="sub" id="s08-sub7"><span>When you commit, git turns this flat list into the nested trees</span></div>
-<div class="sub" id="s08-sub8"><span>we met in episode one.</span></div>
+
 </div>
 <script>
 
@@ -320,15 +312,7 @@ tl.to("#s08-e3", { rotationY: 3.6, y: -8, duration: 2.6, ease: "sine.inOut", yoy
 tl.fromTo("#s08-e4", { opacity: 0, x: 200, rotationY: -27, transformPerspective: 1400 }, { opacity: 1, x: 0, rotationY: -9, duration: 0.8, ease: "power3.out" }, at("When you commit", 0));
 tl.to("#s08-e4", { rotationY: -3.6, y: -8, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, (at("When you commit", 0)) + 0.8);
 
-tl.fromTo("#s08-sub0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 0.400);tl.to("#s08-sub0", { opacity: 0, duration: 0.12, ease: "none" }, 4.890);
-tl.fromTo("#s08-sub1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 5.060);tl.to("#s08-sub1", { opacity: 0, duration: 0.12, ease: "none" }, 6.230);
-tl.fromTo("#s08-sub2", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 6.400);tl.to("#s08-sub2", { opacity: 0, duration: 0.12, ease: "none" }, 8.560);
-tl.fromTo("#s08-sub3", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 8.850);tl.to("#s08-sub3", { opacity: 0, duration: 0.12, ease: "none" }, 9.650);
-tl.fromTo("#s08-sub4", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 9.840);tl.to("#s08-sub4", { opacity: 0, duration: 0.12, ease: "none" }, 13.430);
-tl.fromTo("#s08-sub5", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 13.620);tl.to("#s08-sub5", { opacity: 0, duration: 0.12, ease: "none" }, 15.390);
-tl.fromTo("#s08-sub6", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 15.560);tl.to("#s08-sub6", { opacity: 0, duration: 0.12, ease: "none" }, 17.630);
-tl.fromTo("#s08-sub7", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 18.260);tl.to("#s08-sub7", { opacity: 0, duration: 0.12, ease: "none" }, 21.760);
-tl.fromTo("#s08-sub8", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 22.050);tl.to("#s08-sub8", { opacity: 0, duration: 0.12, ease: "none" }, 23.110);
+
 tl.set({}, {}, DUR);
 window.__timelines["s08"] = tl;
 </script>

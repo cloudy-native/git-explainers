@@ -1,0 +1,322 @@
+<template>
+<style>
+/* How Git Works: the "Plumbing" look.
+   Light and airy but low-glare: dim paper (never white), soft ink (never black), muted accents, no bright flashes.
+   Every git object type owns one colour: blob amber, tree teal, commit vermilion, tag violet, ref blue.
+   Inter for words, JetBrains Mono for hashes/paths/terminal, Playfair Display italic for the emphasised word.
+   Inlined into every scene by tools/build.py; rules on root.L or root.V (with the hash) apply to one format only. */
+#root {
+  --ground: #e5dfd2;
+  --paper: #ece6da;
+  --panel: #f1ece2;
+  --line: #d3cab8;
+  --ink: #2e323c;
+  --ink2: #4a4e58;
+  --muted: #625b4f;
+  --blob: #8a5a08;
+  --tree: #11655f;
+  --commit: #a83a22;
+  --tag: #6a52b0;
+  --ref: #2a5e88;
+  --sans: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --serif: "Playfair Display", serif;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+#root * {
+  box-sizing: border-box;
+}
+.abs {
+  position: absolute;
+}
+em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--commit);
+  letter-spacing: 0;
+}
+
+/* running header: a small branch glyph + series name; episode pill + scene title */
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 600 22px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tag b {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 19px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 19px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mark i {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+  margin-right: 6px;
+  background:
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 0 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 12px 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--tree) 4px, transparent 4.6px) 24px 0 / 10px 10px no-repeat;
+}
+#root .tag { left: 96px; top: 52px; }
+#root .mark { right: 96px; top: 62px; }
+/* labels, chips, panels, notes */
+.lbl {
+  position: absolute;
+  font: 600 22px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.panel {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(60, 50, 30, 0.08);
+}
+.note {
+  position: absolute;
+  font: 400 30px/1.35 var(--sans);
+  color: var(--ink);
+}
+
+/* git objects: a card with a coloured type tab */
+.obj {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #f3eee5;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(60, 50, 30, 0.09);
+}
+.objtype {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  font: 700 18px/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: #f3eee5;
+}
+.ficon {
+  display: inline-block;
+  height: 22px;
+  border: 2px solid;
+}
+.fguide {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  background: var(--line);
+}
+.term { background: #f4efe6; }
+.dagdot {
+  position: absolute;
+  border-radius: 50%;
+  border: 5px solid;
+}
+.refpill {
+  height: 44px;
+  border: 2px solid;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 22px/1 var(--mono);
+}
+.refstem {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+}
+
+/* bar chart rows */
+.bar-track {
+  position: absolute;
+  border-radius: 10px;
+  background: rgba(125, 118, 104, 0.12);
+}
+.bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px;
+  transform-origin: left center;
+}
+
+/* subtitles (drafts only until narration): soft paper pill, ink text */
+.sub {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0;
+}
+.sub span {
+  padding: 8px 20px;
+  border-radius: 10px;
+  background: rgba(241, 236, 226, 0.92);
+  box-shadow: 0 6px 18px rgba(60, 50, 30, 0.1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#root .sub {
+  left: 192px;
+  width: 1536px;
+  top: 880px;
+  height: 92px;
+  font: 500 34px/1.45 var(--sans);
+}
+/* ambient: a warm wash blooms behind each scene and breathes a little */
+.lvglow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(201, 138, 30, 0.09), rgba(201, 138, 30, 0) 62%); opacity: 0; pointer-events: none; }
+
+/* camera rig (build.py): three nested full-frame wrappers so entry/exit, drift and punch-ins never fight */
+.cam { position: absolute; inset: 0; }
+.yt-cm-defocus { position: absolute; inset: 0; pointer-events: none; opacity: 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%); }
+
+.d{opacity:0}
+</style>
+<div id="root" data-composition-id="s13" data-start="0" data-duration="24.58" data-width="1920" data-height="1080">
+<div class="mark" data-layout-ignore><i></i>How Git Works</div>
+<div class="tag"><b>Ep 05</b>Four algorithms</div>
+<div class="lvglow" id="s13-glow" style="left:260px;top:-160px;width:1400px;height:1400px"></div>
+<div class="cam" id="s13-cam"><div class="cam" id="s13-drift"><div class="cam" id="s13-punch">
+<div id="s13-e1" class="panel d term" style="left:160px;top:170px;width:1040px;height:400px;overflow:hidden;"><div class="abs" style="left:0;top:0;width:1040px;height:50px;background:#e9e2d5;border-bottom:2px solid #d3cab8"></div><div class="abs" style="left:20px;top:19px;width:12px;height:12px;border-radius:50%;background:#d9826f"></div><div class="abs" style="left:40px;top:19px;width:12px;height:12px;border-radius:50%;background:#d8b25c"></div><div class="abs" style="left:60px;top:19px;width:12px;height:12px;border-radius:50%;background:#8fb487"></div><div class="abs" style="left:96px;top:0;height:50px;display:flex;align-items:center;font:500 20px/1 var(--mono);color:#625b4f">~/app</div><div id="s13-e1-r0" class="abs" style="left:24px;top:72px;white-space:pre;font:500 23px/34px var(--mono);color:#2e323c"><span style="color:#11655f;font-weight:700">$ </span><span style="color:#a83a22">git</span> diff --shortstat --diff-algorithm=myers</div><div id="s13-e1-r1" class="abs" style="left:24px;top:106px;width:992px;white-space:pre;overflow:hidden;font:400 23px/34px var(--mono);color:#2e323c;">1 file changed, 10 insertions(+), 11 deletions(-)</div><div id="s13-e1-r2" class="abs" style="left:24px;top:140px;white-space:pre;font:500 23px/34px var(--mono);color:#2e323c"><span style="color:#11655f;font-weight:700">$ </span><span style="color:#a83a22">git</span> diff --shortstat --diff-algorithm=minimal</div><div id="s13-e1-r3" class="abs" style="left:24px;top:174px;width:992px;white-space:pre;overflow:hidden;font:400 23px/34px var(--mono);color:#2e323c;">1 file changed, 10 insertions(+), 11 deletions(-)</div><div id="s13-e1-r4" class="abs" style="left:24px;top:208px;white-space:pre;font:500 23px/34px var(--mono);color:#2e323c"><span style="color:#11655f;font-weight:700">$ </span><span style="color:#a83a22">git</span> diff --shortstat --diff-algorithm=patience</div><div id="s13-e1-r5" class="abs" style="left:24px;top:242px;width:992px;white-space:pre;overflow:hidden;font:400 23px/34px var(--mono);color:#2e323c;">1 file changed, 10 insertions(+), 11 deletions(-)</div><div id="s13-e1-r6" class="abs" style="left:24px;top:276px;white-space:pre;font:500 23px/34px var(--mono);color:#2e323c"><span style="color:#11655f;font-weight:700">$ </span><span style="color:#a83a22">git</span> diff --shortstat --diff-algorithm=histogram</div><div id="s13-e1-r7" class="abs" style="left:24px;top:310px;width:992px;white-space:pre;overflow:hidden;font:400 23px/34px var(--mono);color:#2e323c;">1 file changed, 10 insertions(+), 11 deletions(-)</div><div id="s13-e1-r8" class="abs" style="left:24px;top:344px;white-space:pre;font:500 23px/34px var(--mono);color:#2e323c"><span style="color:#11655f;font-weight:700">$ </span><span style="color:#a83a22">git</span> config --global diff.algorithm histogram</div></div>
+<div id="s13-e2" class="panel d" style="left:1260px;top:170px;width:500px;height:120px;border-color:#2e323c;background:rgba(46,50,60,0.05)"><div class="abs" style="left:26px;top:22px;width:448px;font:700 28px/1.1 var(--mono);color:#2e323c">myers</div><div class="abs" style="left:26px;top:68px;width:448px;font:400 22px/1.35 var(--sans);color:#4a4e58">the default</div></div>
+<div id="s13-e3" class="panel d" style="left:1260px;top:310px;width:500px;height:120px;border-color:#8a5a08;background:rgba(201,138,30,0.13)"><div class="abs" style="left:26px;top:22px;width:448px;font:700 28px/1.1 var(--mono);color:#8a5a08">minimal</div><div class="abs" style="left:26px;top:68px;width:448px;font:400 22px/1.35 var(--sans);color:#4a4e58">tries harder, slower</div></div>
+<div id="s13-e4" class="panel d" style="left:1260px;top:450px;width:500px;height:120px;border-color:#3f7d3a;background:rgba(63,125,58,0.11)"><div class="abs" style="left:26px;top:22px;width:448px;font:700 28px/1.1 var(--mono);color:#3f7d3a">patience · histogram</div><div class="abs" style="left:26px;top:68px;width:448px;font:400 22px/1.35 var(--sans);color:#4a4e58">aim for readability</div></div>
+<div id="s13-e5" class="chip d " style="left:1260px;top:650px;width:500px;height:70px;font:600 26px/1.15 var(--mono);border-color:#a83a22;background:rgba(196,73,46,0.11);color:#a83a22;"><span>all four: 21 lines</span></div>
+</div></div></div><div class="yt-cm-defocus" id="s13-defocus"></div>
+
+</div>
+<script>
+
+const WORDS = ["So", "git", "has", "four", "algorithms", "behind", "one", "flag.", "Myers", "is", "the", "default.", "Minimal", "is", "Myers", "that", "tries", "harder", "to", "find", "the", "smallest", "diff,", "at", "some", "cost", "in", "speed.", "Patience", "and", "histogram", "aim", "for", "readability.", "All", "four", "report", "twenty", "one", "changed", "lines", "for", "this", "file.", "If", "you", "prefer", "one,", "set", "diff", "dot", "algorithm", "in", "your", "config,", "and", "every", "diff,", "log", "and", "show", "will", "use", "it."];
+const WPS = 2.6;
+const WT = [0.47, 0.64, 0.86, 1.16, 1.44, 2.31, 2.83, 3.02, 3.55, 3.94, 4.24, 4.41, 5.43, 6.12, 6.22, 6.72, 7.01, 7.26, 7.71, 7.78, 8.1, 8.4, 8.84, 9.16, 9.33, 9.67, 10.01, 10.18, 10.88, 11.5, 11.73, 12.42, 12.65, 12.87, 13.83, 14.01, 14.34, 14.84, 15.208, 15.419, 15.84, 16.25, 16.38, 16.86, 17.51, 17.58, 17.91, 18.22, 18.6, 18.84, 19.16, 19.4, 20.2, 20.53, 20.63, 21.23, 21.4, 21.67, 21.92, 22.11, 22.3, 22.55, 22.81, 22.99]; // real word start times from the narration, or null (then estimated from WPS)
+const LEAD = 0.4;
+const NORM = WORDS.map((w) => w.toLowerCase().replace(/[^a-z0-9']+/g, ""));
+function at(phrase, nth) {
+  const q = phrase.toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z0-9']+/g, "")).filter(Boolean);
+  let hit = 0;
+  for (let i = 0; i + q.length <= NORM.length; i++) {
+    let ok = true;
+    for (let j = 0; j < q.length; j++) if (NORM[i + j] !== q[j]) { ok = false; break; }
+    if (ok) { if (hit === (nth || 0)) return WT ? WT[i] : LEAD + i / WPS; hit++; }
+  }
+  throw new Error("cue not found in narration: " + phrase);
+}
+const tl = gsap.timeline({ paused: true });
+function show(sel, t, o) {
+  o = o || {};
+  return tl.fromTo(sel, { opacity: 0, y: o.y === undefined ? 18 : o.y, x: o.x || 0 },
+    { opacity: 1, y: 0, x: 0, duration: o.d || 0.5, ease: "power3.out" }, t);
+}
+function hide(sel, t, d) {
+  return tl.to(sel, { opacity: 0, duration: d || 0.4, ease: "power2.in" }, t);
+}
+// yt-camera-move (HyperFrames registry): punch-in / camera move on a wrapper, reset, and an edge-defocus pulse
+function ytCameraMove(tl, target, at, opts) {
+  opts = opts || {};
+  var dur = opts.dur === undefined ? 1.2 : opts.dur;
+  gsap.set(target, { transformPerspective: 1200, transformOrigin: opts.origin || "50% 50%" });
+  tl.to(target, { scale: 1 + (opts.zoom === undefined ? 0.11 : opts.zoom), x: opts.slideX || 0, y: opts.slideY || 0,
+    rotationX: opts.tilt || 0, rotationY: opts.pan || 0, rotation: opts.roll || 0, duration: dur, ease: opts.ease || "power2.inOut" }, at);
+}
+function ytCameraReset(tl, target, at, opts) {
+  opts = opts || {};
+  tl.to(target, { scale: 1, x: 0, y: 0, rotationX: 0, rotationY: 0, rotation: 0, duration: opts.dur === undefined ? 1.2 : opts.dur,
+    ease: opts.ease || "power2.inOut" }, at);
+}
+function ytDefocusPulse(tl, target, at, dur) {
+  dur = dur === undefined ? 1.2 : dur;
+  tl.to(target, { opacity: 1, duration: dur * 0.45, ease: "power2.out" }, at);
+  tl.to(target, { opacity: 0, duration: dur * 0.55, ease: "power2.in" }, at + dur * 0.45);
+}
+
+function decodeText(sel, finalText, t, dur) {
+  const el = document.querySelector(sel); const G = "0123456789abcdef"; const n = finalText.length; const p = { v: 0 };
+  tl.fromTo(p, { v: 0 }, { v: 1, duration: dur, ease: "none", onUpdate: () => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const f = 0.25 + 0.75 * i / Math.max(1, n - 1); const ch = finalText[i];
+      s += (p.v >= f || ch === " ") ? ch : G[(i * 7 + Math.floor(p.v * 48) + ch.charCodeAt(0)) % 16];
+    }
+    el.textContent = s; } }, t);
+}
+
+const DUR = 24.58;
+tl.fromTo("#s13-glow", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 1.6, ease: "sine.out" }, 0);
+tl.to("#s13-glow", { scale: 1.06, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 8 }, 1.6);
+tl.fromTo("#s13-cam", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0);
+tl.fromTo("#s13-drift", { scale: 1, x: 0 }, { scale: 1.035, x: -18, duration: DUR, ease: "sine.inOut" }, 0);
+tl.to("#s13-cam", { opacity: 0, scale: 1.2, filter: "blur(12px)", duration: 0.45, ease: "power2.in" }, DUR - 0.45);
+
+tl.fromTo("#s13-e1", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, at("four algorithms behind one", 0));
+tl.fromTo("#s13-e1-r0", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 1.0, ease: "steps(45)" }, at("Myers is the default", 0));
+tl.fromTo("#s13-e1-r1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("Myers is the default", 0) + 0.4);
+tl.fromTo("#s13-e1-r2", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 1.04, ease: "steps(47)" }, at("Minimal is Myers", 0));
+tl.fromTo("#s13-e1-r3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("Minimal is Myers", 0) + 0.4);
+tl.fromTo("#s13-e1-r4", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 1.07, ease: "steps(48)" }, at("Patience and histogram", 0));
+tl.fromTo("#s13-e1-r5", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("Patience and histogram", 0) + 0.4);
+tl.fromTo("#s13-e1-r6", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 1.09, ease: "steps(49)" }, at("Patience and histogram", 0));
+tl.fromTo("#s13-e1-r7", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, at("Patience and histogram", 0) + 0.4);
+tl.fromTo("#s13-e1-r8", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 1.02, ease: "steps(46)" }, at("set diff dot algorithm", 0));
+tl.fromTo("#s13-e2", { opacity: 0, rotationX: -70, y: 40, transformPerspective: 1200, transformOrigin: "50% 0%" }, { opacity: 1, rotationX: 0, y: 0, duration: 0.6, ease: "back.out(1.4)" }, at("Myers is the default", 0));
+tl.fromTo("#s13-e3", { opacity: 0, rotationX: -70, y: 40, transformPerspective: 1200, transformOrigin: "50% 0%" }, { opacity: 1, rotationX: 0, y: 0, duration: 0.6, ease: "back.out(1.4)" }, at("Minimal is Myers", 0));
+tl.fromTo("#s13-e4", { opacity: 0, rotationX: -70, y: 40, transformPerspective: 1200, transformOrigin: "50% 0%" }, { opacity: 1, rotationX: 0, y: 0, duration: 0.6, ease: "back.out(1.4)" }, at("Patience and histogram", 0));
+tl.fromTo("#s13-e5", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("All four report", 0));
+
+
+tl.set({}, {}, DUR);
+window.__timelines["s13"] = tl;
+</script>
+</template>

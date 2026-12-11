@@ -1,0 +1,95 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 170,
+   "w": 1040,
+   "size": 26,
+   "title": "~/app",
+   "at": "Move greet dot py",
+   "lines": [
+    {
+     "cmd": "git mv greet.py hello.py   # and edit one line",
+     "at": "Move greet dot py"
+    },
+    {
+     "cmd": "git diff --cached --no-renames --name-status",
+     "at": "lose one path and gain"
+    },
+    {
+     "print": "D\tgreet.py\nA\thello.py",
+     "tone": "red",
+     "at": "lose one path and gain",
+     "delay": 0.4
+    },
+    {
+     "cmd": "git diff --cached -M --name-status",
+     "at": "pairs up deleted and added"
+    },
+    {
+     "print": "R068\tgreet.py\thello.py",
+     "tone": "green",
+     "at": "git reports a rename"
+    },
+    {
+     "cmd": "git diff --cached -M | head -4",
+     "at": "git reports a rename"
+    },
+    {
+     "print": "similarity index 68%\nrename from greet.py\nrename to hello.py",
+     "tone": "ref",
+     "at": "git reports a rename",
+     "delay": 0.6
+    }
+   ]
+  },
+  {
+   "type": "bars",
+   "x": 1260,
+   "y": 230,
+   "w": 500,
+   "max": 100,
+   "label_w": 200,
+   "rh": 64,
+   "gap": 24,
+   "size": 24,
+   "rows": [
+    {
+     "label": "similarity",
+     "value": 68,
+     "text": "68%",
+     "tone": "green",
+     "at": "Sixty eight percent similar"
+    },
+    {
+     "label": "threshold",
+     "value": 50,
+     "text": "50%",
+     "tone": "muted",
+     "at": "default threshold of fifty"
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 690,
+   "w": 1600,
+   "size": 24,
+   "title": "~/app · heavy rewrite",
+   "at": "Rewrite the file heavily",
+   "lines": [
+    {
+     "cmd": "git mv greet.py welcome.py && git diff --cached -M --name-status",
+     "at": "Rewrite the file heavily"
+    },
+    {
+     "print": "D\tgreet.py    A\twelcome.py",
+     "tone": "red",
+     "at": "shown as a delete and"
+    }
+   ]
+  }
+ ]
+}

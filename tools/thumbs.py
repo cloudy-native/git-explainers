@@ -22,6 +22,7 @@ F = json.loads((ROOT / "demo/out/ep01.json").read_text())   # the episode 01 des
 F2 = json.loads((ROOT / "demo/out/ep02.json").read_text())
 F3 = json.loads((ROOT / "demo/out/ep03.json").read_text())
 F4 = json.loads((ROOT / "demo/out/ep04.json").read_text())
+F5 = json.loads((ROOT / "demo/out/ep05.json").read_text())
 W, H = 1280, 720
 INK, PAPER = "#1d2029", "#f4efe4"
 AMBER, TEAL, RED, VIOLET, BLUE = "#f2a516", "#13a398", "#e8462a", "#7b5ce0", "#3d86c6"
@@ -153,6 +154,21 @@ for k, (term, tag) in enumerate([
         (_t("git status --short", F3["conflict_status"], RED), 'Mid-merge? <span style="color:#fff">Three copies.</span>')], 1):
     T[f"ep03-v{k}"] = covers("Git: under<br>the hood.", 104, ("Episode 03", "The index"), ep="EP 03", term=term, tagline=tag)
 
+# Episode 05: same template, four takes on diff algorithms (real output from demo/ep05.py)
+GRN = "#6cc56a"
+def _dl(text):   # a diff on one line: - red, + green, context grey
+    return " ".join(f'<span style="color:{RED if l[0] == "-" else GRN if l[0] == "+" else "#8f97a8"}">{html.escape(l.strip() if l[0] == " " else l)}</span>'
+                    for l in text.splitlines()[1:])
+_rn = F5["rename_status"].split("\t")
+_wd = F5["word_diff"].splitlines()[1]
+for k, (term, tag) in enumerate([
+        (f'<span style="color:{TEAL}">$</span> git diff --no-index a.txt b.txt<br><span style="font-variant-ligatures:none">{_dl(F5["my_git_hunk"])}</span>',
+         'Diffs are <span style="color:#fff">calculated.</span>'),
+        (_t("git diff --shortstat --diff-algorithm=patience", F5["c_patience_stat"]), 'Shortest ≠ <span style="color:#fff">clearest.</span>'),
+        (_t("git diff --word-diff", _wd[:_wd.index(" hello") + 6] + " …"), 'Not stored. <span style="color:#fff">Computed.</span>'),
+        (_t("git diff -M --name-status", f"{_rn[0]}  {_rn[1]} → {_rn[2]}"), 'Git has no <span style="color:#fff">renames.</span>')], 1):
+    T[f"ep05-v{k}"] = covers("Git: under<br>the hood.", 104, ("Episode 05", "Diff algorithms"), ep="EP 05", term=term, tagline=tag)
+
 # 2. The real error, huge
 T["fatal"] = f"""
 <div class="a" style="inset:0;background:{INK}"></div>
@@ -224,7 +240,7 @@ T["series"] = f"""
 out = EP / "thumbnails"
 out.mkdir(exist_ok=True)
 ONLY = sys.argv[2] if len(sys.argv) > 2 else ""
-PREFIX = {"02-packfiles": "ep02-", "03-index": "ep03-", "04-refs": "ep04-"}.get(EP.name)
+PREFIX = {"02-packfiles": "ep02-", "03-index": "ep03-", "04-refs": "ep04-", "05-diff": "ep05-"}.get(EP.name)
 T = {k: v for k, v in T.items() if (k.startswith(PREFIX) if PREFIX else not k.startswith("ep0"))}
 for tid, body in T.items():
     if not tid.startswith(ONLY):

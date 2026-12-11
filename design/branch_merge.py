@@ -22,7 +22,8 @@ def chapters(ep):
 
 
 EPS = [("01", "ep/01-objects", "Hashing and objects", "01-objects"), ("02", "ep/02-packfiles", "Packfiles", "02-packfiles"),
-       ("03", "ep/03-the-index", "The index", "03-index"), ("04", "ep/04-refs", "Refs, HEAD and the reflog", "04-refs")]
+       ("03", "ep/03-the-index", "The index", "03-index"), ("04", "ep/04-refs", "Refs, HEAD and the reflog", "04-refs"),
+       ("05", "ep/05-diff", "Diff algorithms", "05-diff")]
 r = Repo("series-graph", init=False)
 facts = {}
 # the trailer's intro: a real, empty repository (path shown from the build folder down, as ~/series-graph)

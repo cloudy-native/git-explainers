@@ -1,0 +1,281 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 180,
+   "w": 780,
+   "size": 18,
+   "title": "frob.c (1/2)",
+   "at": "Ask for the plain Myers",
+   "lines": [
+    {
+     "print": "@@ -1,26 +1,25 @@",
+     "tone": "ref",
+     "at": "Ask for the plain Myers",
+     "delay": 0.0
+    },
+    {
+     "print": " #include <stdio.h>",
+     "tone": "ink",
+     "at": "Ask for the plain Myers",
+     "delay": 0.04
+    },
+    {
+     "print": " ",
+     "tone": "ink",
+     "at": "Ask for the plain Myers",
+     "delay": 0.08
+    },
+    {
+     "print": "-// Frobs foo heartily",
+     "tone": "red",
+     "at": "Ask for the plain Myers",
+     "delay": 0.12
+    },
+    {
+     "print": "-int frobnitz(int foo)",
+     "tone": "red",
+     "at": "Ask for the plain Myers",
+     "delay": 0.16
+    },
+    {
+     "print": "+int fib(int n)",
+     "tone": "green",
+     "at": "Ask for the plain Myers",
+     "delay": 0.2
+    },
+    {
+     "print": " {",
+     "tone": "ink",
+     "at": "Ask for the plain Myers",
+     "delay": 0.24
+    },
+    {
+     "print": "-    int i;",
+     "tone": "red",
+     "at": "Ask for the plain Myers",
+     "delay": 0.28
+    },
+    {
+     "print": "-    for(i = 0; i < 10; i++)",
+     "tone": "red",
+     "at": "Ask for the plain Myers",
+     "delay": 0.32
+    },
+    {
+     "print": "+    if(n > 2)",
+     "tone": "green",
+     "at": "Ask for the plain Myers",
+     "delay": 0.36
+    },
+    {
+     "print": "     {",
+     "tone": "ink",
+     "at": "Ask for the plain Myers",
+     "delay": 0.4
+    },
+    {
+     "print": "-        printf(\"Your answer is: \");",
+     "tone": "red",
+     "at": "Ask for the plain Myers",
+     "delay": 0.44
+    },
+    {
+     "print": "-        printf(\"%d\\n\", foo);",
+     "tone": "red",
+     "at": "Ask for the plain Myers",
+     "delay": 0.48
+    },
+    {
+     "print": "+        return fib(n-1) + fib(n-2);",
+     "tone": "green",
+     "at": "Ask for the plain Myers",
+     "delay": 0.52
+    },
+    {
+     "print": "     }",
+     "tone": "ink",
+     "at": "Ask for the plain Myers",
+     "delay": 0.56
+    },
+    {
+     "print": "+    return 1;",
+     "tone": "green",
+     "at": "Ask for the plain Myers",
+     "delay": 0.6
+    },
+    {
+     "print": " }",
+     "tone": "ink",
+     "at": "Ask for the plain Myers",
+     "delay": 0.64
+    },
+    {
+     "print": " ",
+     "tone": "ink",
+     "at": "Ask for the plain Myers",
+     "delay": 0.68
+    },
+    {
+     "print": "-int fact(int n)",
+     "tone": "red",
+     "at": "Ask for the plain Myers",
+     "delay": 0.72
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 980,
+   "y": 180,
+   "w": 780,
+   "size": 18,
+   "title": "frob.c (2/2)",
+   "at": "Ask for the plain Myers",
+   "lines": [
+    {
+     "print": "+// Frobs foo heartily",
+     "tone": "green",
+     "at": "Ask for the plain Myers",
+     "delay": 0.0
+    },
+    {
+     "print": "+int frobnitz(int foo)",
+     "tone": "green",
+     "at": "Ask for the plain Myers",
+     "delay": 0.04
+    },
+    {
+     "print": " {",
+     "tone": "ink",
+     "at": "Ask for the plain Myers",
+     "delay": 0.08
+    },
+    {
+     "print": "-    if(n > 1)",
+     "tone": "red",
+     "at": "Ask for the plain Myers",
+     "delay": 0.12
+    },
+    {
+     "print": "+    int i;",
+     "tone": "green",
+     "at": "Ask for the plain Myers",
+     "delay": 0.16
+    },
+    {
+     "print": "+    for(i = 0; i < 10; i++)",
+     "tone": "green",
+     "at": "Ask for the plain Myers",
+     "delay": 0.2
+    },
+    {
+     "print": "     {",
+     "tone": "ink",
+     "at": "Ask for the plain Myers",
+     "delay": 0.24
+    },
+    {
+     "print": "-        return fact(n-1) * n;",
+     "tone": "red",
+     "at": "Ask for the plain Myers",
+     "delay": 0.28
+    },
+    {
+     "print": "+        printf(\"%d\\n\", foo);",
+     "tone": "green",
+     "at": "Ask for the plain Myers",
+     "delay": 0.32
+    },
+    {
+     "print": "     }",
+     "tone": "ink",
+     "at": "Ask for the plain Myers",
+     "delay": 0.36
+    },
+    {
+     "print": "-    return 1;",
+     "tone": "red",
+     "at": "Ask for the plain Myers",
+     "delay": 0.4
+    },
+    {
+     "print": " }",
+     "tone": "ink",
+     "at": "Ask for the plain Myers",
+     "delay": 0.44
+    },
+    {
+     "print": " ",
+     "tone": "ink",
+     "at": "Ask for the plain Myers",
+     "delay": 0.48
+    },
+    {
+     "print": " int main(int argc, char **argv)",
+     "tone": "ink",
+     "at": "Ask for the plain Myers",
+     "delay": 0.52
+    },
+    {
+     "print": " {",
+     "tone": "ink",
+     "at": "Ask for the plain Myers",
+     "delay": 0.56
+    },
+    {
+     "print": "-    frobnitz(fact(10));",
+     "tone": "red",
+     "at": "Ask for the plain Myers",
+     "delay": 0.6
+    },
+    {
+     "print": "+    frobnitz(fib(10));",
+     "tone": "green",
+     "at": "Ask for the plain Myers",
+     "delay": 0.64
+    },
+    {
+     "print": " }",
+     "tone": "ink",
+     "at": "Ask for the plain Myers",
+     "delay": 0.68
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 130,
+   "w": 560,
+   "h": 44,
+   "size": 22,
+   "text": "git diff --diff-algorithm=myers",
+   "tone": "muted",
+   "at": "Ask for the plain Myers"
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 790,
+   "w": 520,
+   "h": 64,
+   "size": 28,
+   "text": "21 changed lines",
+   "tone": "commit",
+   "at": "Twenty one changed lines"
+  },
+  {
+   "type": "chip",
+   "x": 720,
+   "y": 790,
+   "w": 1040,
+   "h": 64,
+   "size": 28,
+   "text": "minimal, but it shuffles two functions together",
+   "tone": "red",
+   "at": "Technically minimal"
+  }
+ ]
+}

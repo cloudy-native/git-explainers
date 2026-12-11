@@ -1,0 +1,82 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 170,
+   "w": 1600,
+   "size": 28,
+   "title": "~/app",
+   "at": "a normal diff deletes",
+   "lines": [
+    {
+     "cmd": "git diff -U0 README.md",
+     "at": "a normal diff deletes"
+    },
+    {
+     "print": "@@ -1 +1 @@",
+     "tone": "ref",
+     "at": "deletes the whole line",
+     "delay": 0.0
+    },
+    {
+     "print": "-Greet prints a friendly hello to the world.",
+     "tone": "red",
+     "at": "deletes the whole line",
+     "delay": 0.3
+    },
+    {
+     "print": "+Greet prints a cheerful hello to anyone you name.",
+     "tone": "green",
+     "at": "deletes the whole line",
+     "delay": 0.6
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 470,
+   "w": 1600,
+   "size": 28,
+   "title": "~/app",
+   "at": "Ask for word diff",
+   "lines": [
+    {
+     "cmd": "git diff --word-diff -U0 README.md",
+     "at": "Ask for word diff"
+    },
+    {
+     "print": "@@ -1 +1 @@",
+     "tone": "ref",
+     "at": "runs the same machinery",
+     "delay": 0.0
+    },
+    {
+     "print": "Greet prints a [-friendly-]{+cheerful+} hello to [-the world.-]{+anyone you name.+}",
+     "tone": "ink",
+     "at": "runs the same machinery",
+     "delay": 0.2
+    }
+   ]
+  },
+  {
+   "type": "strip",
+   "x": 160,
+   "y": 740,
+   "w": 700,
+   "h": 64,
+   "gap": 30,
+   "size": 24,
+   "tokens": [
+    "friendly → cheerful",
+    "the world. → anyone you name."
+   ],
+   "tones": [
+    "green",
+    "green"
+   ],
+   "at": "Friendly becomes cheerful"
+  }
+ ]
+}

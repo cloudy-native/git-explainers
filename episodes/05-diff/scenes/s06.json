@@ -1,0 +1,106 @@
+{
+ "els": [
+  {
+   "type": "editgraph",
+   "x": 760,
+   "y": 290,
+   "cell": 84,
+   "a": "ABCABBA",
+   "b": "CBABAC",
+   "at": 0.3,
+   "diag_at": 0.5,
+   "path": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ]
+   ],
+   "path_at": "there is the path",
+   "path_dur": 3.2
+  },
+  {
+   "type": "cards",
+   "x": 1430,
+   "w": 340,
+   "y": 300,
+   "h": 110,
+   "cols": 1,
+   "gap": 20,
+   "title_size": 30,
+   "sub_size": 22,
+   "items": [
+    {
+     "title": "3 deleted",
+     "lines": [
+      "steps right"
+     ],
+     "tone": "red",
+     "at": "Two deletions"
+    },
+    {
+     "title": "2 inserted",
+     "lines": [
+      "steps down"
+     ],
+     "tone": "ref",
+     "at": "an insertion"
+    },
+    {
+     "title": "4 kept",
+     "lines": [
+      "snakes, for free"
+     ],
+     "tone": "green",
+     "at": "Myers called those diagonal"
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 170,
+   "w": 520,
+   "h": 90,
+   "size": 26,
+   "text": "work grows with the *change*, not the file",
+   "tone": "blob",
+   "at": "The work grows with"
+  }
+ ]
+}

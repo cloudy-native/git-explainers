@@ -1,0 +1,114 @@
+{
+ "els": [
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 160,
+   "w": 520,
+   "h": 60,
+   "size": 24,
+   "text": "JGit → git 1.7.7: --histogram",
+   "tone": "ref",
+   "at": "Histogram diff came from"
+  },
+  {
+   "type": "bars",
+   "x": 160,
+   "y": 270,
+   "w": 1000,
+   "max": 6,
+   "label_w": 380,
+   "rh": 56,
+   "gap": 18,
+   "size": 26,
+   "rows": [
+    {
+     "label": "{",
+     "value": 6,
+     "text": "6×",
+     "tone": "muted",
+     "at": "counts how often each"
+    },
+    {
+     "label": "}",
+     "value": 6,
+     "text": "6×",
+     "tone": "muted",
+     "at": "counts how often each"
+    },
+    {
+     "label": "(blank line)",
+     "value": 6,
+     "text": "6×",
+     "tone": "muted",
+     "at": "counts how often each"
+    },
+    {
+     "label": "    {",
+     "value": 4,
+     "text": "4×",
+     "tone": "muted",
+     "at": "counts how often each"
+    },
+    {
+     "label": "    }",
+     "value": 4,
+     "text": "4×",
+     "tone": "muted",
+     "at": "counts how often each"
+    },
+    {
+     "label": "    return 1;",
+     "value": 2,
+     "text": "2×",
+     "tone": "green",
+     "at": "counts how often each"
+    },
+    {
+     "label": "#include <stdio.h>",
+     "value": 2,
+     "text": "2×",
+     "tone": "green",
+     "at": "counts how often each"
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "x": 1240,
+   "w": 520,
+   "y": 270,
+   "h": 130,
+   "cols": 1,
+   "gap": 24,
+   "title_size": 28,
+   "sub_size": 22,
+   "items": [
+    {
+     "title": "anchor on the rarest",
+     "lines": [
+      "even if they appear twice"
+     ],
+     "tone": "green",
+     "at": "anchors on the rarest"
+    },
+    {
+     "title": "braces, blank lines",
+     "lines": [
+      "6× each: poor anchors"
+     ],
+     "tone": "muted",
+     "at": "Braces and blank lines appear"
+    },
+    {
+     "title": "frob.c",
+     "lines": [
+      "same answer as patience (21 lines)"
+     ],
+     "tone": "tree",
+     "at": "On our C file"
+    }
+   ]
+  }
+ ]
+}

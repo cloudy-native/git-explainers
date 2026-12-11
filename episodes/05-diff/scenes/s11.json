@@ -1,0 +1,281 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 170,
+   "w": 780,
+   "size": 18,
+   "title": "frob.c (1/2)",
+   "at": "The result tells the story",
+   "lines": [
+    {
+     "print": "@@ -1,26 +1,25 @@",
+     "tone": "ref",
+     "at": "The result tells the story",
+     "delay": 0.0
+    },
+    {
+     "print": " #include <stdio.h>",
+     "tone": "ink",
+     "at": "The result tells the story",
+     "delay": 0.03
+    },
+    {
+     "print": " ",
+     "tone": "ink",
+     "at": "The result tells the story",
+     "delay": 0.06
+    },
+    {
+     "print": "+int fib(int n)",
+     "tone": "green",
+     "at": "The result tells the story",
+     "delay": 0.09
+    },
+    {
+     "print": "+{",
+     "tone": "green",
+     "at": "The result tells the story",
+     "delay": 0.12
+    },
+    {
+     "print": "+    if(n > 2)",
+     "tone": "green",
+     "at": "The result tells the story",
+     "delay": 0.15
+    },
+    {
+     "print": "+    {",
+     "tone": "green",
+     "at": "The result tells the story",
+     "delay": 0.18
+    },
+    {
+     "print": "+        return fib(n-1) + fib(n-2);",
+     "tone": "green",
+     "at": "The result tells the story",
+     "delay": 0.21
+    },
+    {
+     "print": "+    }",
+     "tone": "green",
+     "at": "The result tells the story",
+     "delay": 0.24
+    },
+    {
+     "print": "+    return 1;",
+     "tone": "green",
+     "at": "The result tells the story",
+     "delay": 0.27
+    },
+    {
+     "print": "+}",
+     "tone": "green",
+     "at": "The result tells the story",
+     "delay": 0.3
+    },
+    {
+     "print": "+",
+     "tone": "green",
+     "at": "The result tells the story",
+     "delay": 0.33
+    },
+    {
+     "print": " // Frobs foo heartily",
+     "tone": "ink",
+     "at": "The result tells the story",
+     "delay": 0.36
+    },
+    {
+     "print": " int frobnitz(int foo)",
+     "tone": "ink",
+     "at": "The result tells the story",
+     "delay": 0.39
+    },
+    {
+     "print": " {",
+     "tone": "ink",
+     "at": "The result tells the story",
+     "delay": 0.42
+    },
+    {
+     "print": "     int i;",
+     "tone": "ink",
+     "at": "The result tells the story",
+     "delay": 0.45
+    },
+    {
+     "print": "     for(i = 0; i < 10; i++)",
+     "tone": "ink",
+     "at": "The result tells the story",
+     "delay": 0.48
+    },
+    {
+     "print": "     {",
+     "tone": "ink",
+     "at": "The result tells the story",
+     "delay": 0.51
+    },
+    {
+     "print": "-        printf(\"Your answer is: \");",
+     "tone": "red",
+     "at": "The result tells the story",
+     "delay": 0.54
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 980,
+   "y": 170,
+   "w": 780,
+   "size": 18,
+   "title": "frob.c (2/2)",
+   "at": "The result tells the story",
+   "lines": [
+    {
+     "print": "         printf(\"%d\\n\", foo);",
+     "tone": "ink",
+     "at": "The result tells the story",
+     "delay": 0.0
+    },
+    {
+     "print": "     }",
+     "tone": "ink",
+     "at": "The result tells the story",
+     "delay": 0.03
+    },
+    {
+     "print": " }",
+     "tone": "ink",
+     "at": "The result tells the story",
+     "delay": 0.06
+    },
+    {
+     "print": " ",
+     "tone": "ink",
+     "at": "The result tells the story",
+     "delay": 0.09
+    },
+    {
+     "print": "-int fact(int n)",
+     "tone": "red",
+     "at": "The result tells the story",
+     "delay": 0.12
+    },
+    {
+     "print": "-{",
+     "tone": "red",
+     "at": "The result tells the story",
+     "delay": 0.15
+    },
+    {
+     "print": "-    if(n > 1)",
+     "tone": "red",
+     "at": "The result tells the story",
+     "delay": 0.18
+    },
+    {
+     "print": "-    {",
+     "tone": "red",
+     "at": "The result tells the story",
+     "delay": 0.21
+    },
+    {
+     "print": "-        return fact(n-1) * n;",
+     "tone": "red",
+     "at": "The result tells the story",
+     "delay": 0.24
+    },
+    {
+     "print": "-    }",
+     "tone": "red",
+     "at": "The result tells the story",
+     "delay": 0.27
+    },
+    {
+     "print": "-    return 1;",
+     "tone": "red",
+     "at": "The result tells the story",
+     "delay": 0.3
+    },
+    {
+     "print": "-}",
+     "tone": "red",
+     "at": "The result tells the story",
+     "delay": 0.33
+    },
+    {
+     "print": "-",
+     "tone": "red",
+     "at": "The result tells the story",
+     "delay": 0.36
+    },
+    {
+     "print": " int main(int argc, char **argv)",
+     "tone": "ink",
+     "at": "The result tells the story",
+     "delay": 0.39
+    },
+    {
+     "print": " {",
+     "tone": "ink",
+     "at": "The result tells the story",
+     "delay": 0.42
+    },
+    {
+     "print": "-    frobnitz(fact(10));",
+     "tone": "red",
+     "at": "The result tells the story",
+     "delay": 0.45
+    },
+    {
+     "print": "+    frobnitz(fib(10));",
+     "tone": "green",
+     "at": "The result tells the story",
+     "delay": 0.48
+    },
+    {
+     "print": " }",
+     "tone": "ink",
+     "at": "The result tells the story",
+     "delay": 0.51
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 790,
+   "w": 600,
+   "h": 64,
+   "size": 26,
+   "text": "patience: 21 · myers: 21",
+   "tone": "commit",
+   "at": "it is also twenty one"
+  },
+  {
+   "type": "chip",
+   "x": 800,
+   "y": 790,
+   "w": 540,
+   "h": 64,
+   "size": 26,
+   "text": "both minimal",
+   "tone": "green",
+   "at": "Both are minimal"
+  },
+  {
+   "type": "chip",
+   "x": 1380,
+   "y": 790,
+   "w": 380,
+   "h": 64,
+   "size": 24,
+   "text": "git 1.6.2: --patience",
+   "tone": "ref",
+   "at": "Git has offered patience"
+  }
+ ]
+}

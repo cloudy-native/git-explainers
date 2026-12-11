@@ -1,0 +1,102 @@
+{
+ "els": [
+  {
+   "type": "branchline",
+   "num": "05",
+   "branch": "ep/05-diff",
+   "commits": [
+    [
+     "bd23aeb",
+     "Snapshots, not diffs"
+    ],
+    [
+     "64b94dd",
+     "What a diff is"
+    ],
+    [
+     "5875f6f",
+     "The edit graph"
+    ],
+    [
+     "07058a5",
+     "Myers: one edit at a time"
+    ],
+    [
+     "064063f",
+     "Snakes are free"
+    ],
+    [
+     "975b152",
+     "Checking with git"
+    ],
+    [
+     "e7e4f30",
+     "Reading a hunk"
+    ],
+    [
+     "a69d820",
+     "Short but wrong"
+    ],
+    [
+     "11381ba",
+     "Patience"
+    ],
+    [
+     "089dba6",
+     "Same size, better story"
+    ],
+    [
+     "cd988a9",
+     "Histogram"
+    ],
+    [
+     "f50623b",
+     "Four algorithms"
+    ],
+    [
+     "ea36625",
+     "Sliders"
+    ],
+    [
+     "4b925ff",
+     "The indent heuristic"
+    ],
+    [
+     "2613e92",
+     "Word diff"
+    ],
+    [
+     "a3d432f",
+     "Which files changed?"
+    ],
+    [
+     "c31cfd7",
+     "Renames"
+    ],
+    [
+     "9042201",
+     "Binary files"
+    ],
+    [
+     "4b321f4",
+     "Recap"
+    ]
+   ],
+   "merge_hash": "fb85ca7",
+   "labels": [
+    0,
+    3,
+    8,
+    12,
+    15,
+    18
+   ],
+   "mode": "end",
+   "at": 0.3,
+   "fill_at": "So, git stores snapshots",
+   "fill_every": 0.55,
+   "merge_at": "Next time, episode six",
+   "next_at": "where git has to combine"
+  }
+ ]
+}

@@ -1,0 +1,348 @@
+<template>
+<style>
+/* How Git Works: the "Plumbing" look.
+   Light and airy but low-glare: dim paper (never white), soft ink (never black), muted accents, no bright flashes.
+   Every git object type owns one colour: blob amber, tree teal, commit vermilion, tag violet, ref blue.
+   Inter for words, JetBrains Mono for hashes/paths/terminal, Playfair Display italic for the emphasised word.
+   Inlined into every scene by tools/build.py; rules on root.L or root.V (with the hash) apply to one format only. */
+#root {
+  --ground: #e5dfd2;
+  --paper: #ece6da;
+  --panel: #f1ece2;
+  --line: #d3cab8;
+  --ink: #2e323c;
+  --ink2: #4a4e58;
+  --muted: #625b4f;
+  --blob: #8a5a08;
+  --tree: #11655f;
+  --commit: #a83a22;
+  --tag: #6a52b0;
+  --ref: #2a5e88;
+  --sans: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --serif: "Playfair Display", serif;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+#root * {
+  box-sizing: border-box;
+}
+.abs {
+  position: absolute;
+}
+em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--commit);
+  letter-spacing: 0;
+}
+
+/* running header: a small branch glyph + series name; episode pill + scene title */
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 600 22px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tag b {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 19px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 19px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mark i {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+  margin-right: 6px;
+  background:
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 0 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--commit) 4px, transparent 4.6px) 12px 10px / 10px 10px no-repeat,
+    radial-gradient(circle, var(--tree) 4px, transparent 4.6px) 24px 0 / 10px 10px no-repeat;
+}
+#root .tag { left: 96px; top: 52px; }
+#root .mark { right: 96px; top: 62px; }
+/* labels, chips, panels, notes */
+.lbl {
+  position: absolute;
+  font: 600 22px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.panel {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(60, 50, 30, 0.08);
+}
+.note {
+  position: absolute;
+  font: 400 30px/1.35 var(--sans);
+  color: var(--ink);
+}
+
+/* git objects: a card with a coloured type tab */
+.obj {
+  position: absolute;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #f3eee5;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(60, 50, 30, 0.09);
+}
+.objtype {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  font: 700 18px/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: #f3eee5;
+}
+.ficon {
+  display: inline-block;
+  height: 22px;
+  border: 2px solid;
+}
+.fguide {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  background: var(--line);
+}
+.term { background: #f4efe6; }
+.dagdot {
+  position: absolute;
+  border-radius: 50%;
+  border: 5px solid;
+}
+.refpill {
+  height: 44px;
+  border: 2px solid;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 22px/1 var(--mono);
+}
+.refstem {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+}
+
+/* bar chart rows */
+.bar-track {
+  position: absolute;
+  border-radius: 10px;
+  background: rgba(125, 118, 104, 0.12);
+}
+.bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px;
+  transform-origin: left center;
+}
+
+/* subtitles (drafts only until narration): soft paper pill, ink text */
+.sub {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0;
+}
+.sub span {
+  padding: 8px 20px;
+  border-radius: 10px;
+  background: rgba(241, 236, 226, 0.92);
+  box-shadow: 0 6px 18px rgba(60, 50, 30, 0.1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#root .sub {
+  left: 192px;
+  width: 1536px;
+  top: 880px;
+  height: 92px;
+  font: 500 34px/1.45 var(--sans);
+}
+/* ambient: a warm wash blooms behind each scene and breathes a little */
+.lvglow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(201, 138, 30, 0.09), rgba(201, 138, 30, 0) 62%); opacity: 0; pointer-events: none; }
+
+/* camera rig (build.py): three nested full-frame wrappers so entry/exit, drift and punch-ins never fight */
+.cam { position: absolute; inset: 0; }
+.yt-cm-defocus { position: absolute; inset: 0; pointer-events: none; opacity: 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.85) 92%); }
+
+.d{opacity:0}
+</style>
+<div id="root" data-composition-id="s10" data-start="0" data-duration="30.4" data-width="1920" data-height="1080">
+<div class="mark" data-layout-ignore><i></i>How Git Works</div>
+<div class="tag"><b>Ep 05</b>Patience</div>
+<div class="lvglow" id="s10-glow" style="left:260px;top:-160px;width:1400px;height:1400px"></div>
+<div class="cam" id="s10-cam"><div class="cam" id="s10-drift"><div class="cam" id="s10-punch">
+<div id="s10-e1" class="abs" data-layout-ignore style="left:0;top:0;width:1920px;height:1080px"><svg class="abs" style="left:0;top:0" width="1920" height="1080"><path id="s10-e1-l0-0" class="s10-e1-L0" d="M788 212 C940 212 940 212 1092 212" stroke="#8a5a08" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="385" stroke-dashoffset="385" opacity="0"/><path id="s10-e1-l0-1" class="s10-e1-L0" d="M788 260 C940 260 940 476 1092 476" stroke="#8a5a08" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="468" stroke-dashoffset="468" opacity="0"/><path id="s10-e1-l0-2" class="s10-e1-L0" d="M788 284 C940 284 940 500 1092 500" stroke="#8a5a08" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="468" stroke-dashoffset="468" opacity="0"/><path id="s10-e1-l0-3" class="s10-e1-L0" d="M788 332 C940 332 940 548 1092 548" stroke="#8a5a08" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="468" stroke-dashoffset="468" opacity="0"/><path id="s10-e1-l0-4" class="s10-e1-L0" d="M788 356 C940 356 940 572 1092 572" stroke="#8a5a08" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="468" stroke-dashoffset="468" opacity="0"/><path id="s10-e1-l0-5" class="s10-e1-L0" d="M788 428 C940 428 940 620 1092 620" stroke="#8a5a08" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="451" stroke-dashoffset="451" opacity="0"/><path id="s10-e1-l0-6" class="s10-e1-L0" d="M788 668 C940 668 940 404 1092 404" stroke="#8a5a08" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="503" stroke-dashoffset="503" opacity="0"/><path id="s10-e1-l0-7" class="s10-e1-L0" d="M788 740 C940 740 940 716 1092 716" stroke="#8a5a08" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="386" stroke-dashoffset="386" opacity="0"/><path id="s10-e1-l1-0" class="s10-e1-L1" d="M788 212 C940 212 940 212 1092 212" stroke="#11655f" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="385" stroke-dashoffset="385" opacity="0"/><path id="s10-e1-l1-1" class="s10-e1-L1" d="M788 260 C940 260 940 476 1092 476" stroke="#11655f" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="468" stroke-dashoffset="468" opacity="0"/><path id="s10-e1-l1-2" class="s10-e1-L1" d="M788 284 C940 284 940 500 1092 500" stroke="#11655f" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="468" stroke-dashoffset="468" opacity="0"/><path id="s10-e1-l1-3" class="s10-e1-L1" d="M788 332 C940 332 940 548 1092 548" stroke="#11655f" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="468" stroke-dashoffset="468" opacity="0"/><path id="s10-e1-l1-4" class="s10-e1-L1" d="M788 356 C940 356 940 572 1092 572" stroke="#11655f" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="468" stroke-dashoffset="468" opacity="0"/><path id="s10-e1-l1-5" class="s10-e1-L1" d="M788 428 C940 428 940 620 1092 620" stroke="#11655f" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="451" stroke-dashoffset="451" opacity="0"/><path id="s10-e1-l1-6" class="s10-e1-L1" d="M788 740 C940 740 940 716 1092 716" stroke="#11655f" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="386" stroke-dashoffset="386" opacity="0"/></svg><div class="abs lbl s10-e1-t" style="left:160px;top:156px;opacity:0">OLD frob.c</div><div id="s10-e1-0-1" class="abs s10-e1-c0" style="left:160px;top:200px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">1</span>#include &lt;stdio.h&gt;</div><div id="s10-e1-0-2" class="abs s10-e1-c0" style="left:160px;top:224px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">2</span> </div><div id="s10-e1-0-3" class="abs s10-e1-c0" style="left:160px;top:248px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">3</span>// Frobs foo heartily</div><div id="s10-e1-0-4" class="abs s10-e1-c0" style="left:160px;top:272px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">4</span>int frobnitz(int foo)</div><div id="s10-e1-0-5" class="abs s10-e1-c0" style="left:160px;top:296px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">5</span>{</div><div id="s10-e1-0-6" class="abs s10-e1-c0" style="left:160px;top:320px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">6</span>    int i;</div><div id="s10-e1-0-7" class="abs s10-e1-c0" style="left:160px;top:344px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">7</span>    for(i = 0; i &lt; 10; i++)</div><div id="s10-e1-0-8" class="abs s10-e1-c0" style="left:160px;top:368px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">8</span>    {</div><div id="s10-e1-0-9" class="abs s10-e1-c0" style="left:160px;top:392px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">9</span>        printf(&quot;Your answer is: &quot;);</div><div id="s10-e1-0-10" class="abs s10-e1-c0" style="left:160px;top:416px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">10</span>        printf(&quot;%d\n&quot;, foo);</div><div id="s10-e1-0-11" class="abs s10-e1-c0" style="left:160px;top:440px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">11</span>    }</div><div id="s10-e1-0-12" class="abs s10-e1-c0" style="left:160px;top:464px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">12</span>}</div><div id="s10-e1-0-13" class="abs s10-e1-c0" style="left:160px;top:488px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">13</span> </div><div id="s10-e1-0-14" class="abs s10-e1-c0" style="left:160px;top:512px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">14</span>int fact(int n)</div><div id="s10-e1-0-15" class="abs s10-e1-c0" style="left:160px;top:536px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">15</span>{</div><div id="s10-e1-0-16" class="abs s10-e1-c0" style="left:160px;top:560px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">16</span>    if(n &gt; 1)</div><div id="s10-e1-0-17" class="abs s10-e1-c0" style="left:160px;top:584px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">17</span>    {</div><div id="s10-e1-0-18" class="abs s10-e1-c0" style="left:160px;top:608px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">18</span>        return fact(n-1) * n;</div><div id="s10-e1-0-19" class="abs s10-e1-c0" style="left:160px;top:632px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">19</span>    }</div><div id="s10-e1-0-20" class="abs s10-e1-c0" style="left:160px;top:656px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">20</span>    return 1;</div><div id="s10-e1-0-21" class="abs s10-e1-c0" style="left:160px;top:680px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">21</span>}</div><div id="s10-e1-0-22" class="abs s10-e1-c0" style="left:160px;top:704px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">22</span> </div><div id="s10-e1-0-23" class="abs s10-e1-c0" style="left:160px;top:728px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">23</span>int main(int argc, char **argv)</div><div id="s10-e1-0-24" class="abs s10-e1-c0" style="left:160px;top:752px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">24</span>{</div><div id="s10-e1-0-25" class="abs s10-e1-c0" style="left:160px;top:776px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">25</span>    frobnitz(fact(10));</div><div id="s10-e1-0-26" class="abs s10-e1-c0" style="left:160px;top:800px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">26</span>}</div><div class="abs lbl s10-e1-t" style="left:1100px;top:156px;opacity:0">NEW frob.c</div><div id="s10-e1-1-1" class="abs s10-e1-c1" style="left:1100px;top:200px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">1</span>#include &lt;stdio.h&gt;</div><div id="s10-e1-1-2" class="abs s10-e1-c1" style="left:1100px;top:224px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">2</span> </div><div id="s10-e1-1-3" class="abs s10-e1-c1" style="left:1100px;top:248px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">3</span>int fib(int n)</div><div id="s10-e1-1-4" class="abs s10-e1-c1" style="left:1100px;top:272px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">4</span>{</div><div id="s10-e1-1-5" class="abs s10-e1-c1" style="left:1100px;top:296px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">5</span>    if(n &gt; 2)</div><div id="s10-e1-1-6" class="abs s10-e1-c1" style="left:1100px;top:320px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">6</span>    {</div><div id="s10-e1-1-7" class="abs s10-e1-c1" style="left:1100px;top:344px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">7</span>        return fib(n-1) + fib(n-2);</div><div id="s10-e1-1-8" class="abs s10-e1-c1" style="left:1100px;top:368px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">8</span>    }</div><div id="s10-e1-1-9" class="abs s10-e1-c1" style="left:1100px;top:392px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">9</span>    return 1;</div><div id="s10-e1-1-10" class="abs s10-e1-c1" style="left:1100px;top:416px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">10</span>}</div><div id="s10-e1-1-11" class="abs s10-e1-c1" style="left:1100px;top:440px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">11</span> </div><div id="s10-e1-1-12" class="abs s10-e1-c1" style="left:1100px;top:464px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">12</span>// Frobs foo heartily</div><div id="s10-e1-1-13" class="abs s10-e1-c1" style="left:1100px;top:488px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">13</span>int frobnitz(int foo)</div><div id="s10-e1-1-14" class="abs s10-e1-c1" style="left:1100px;top:512px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">14</span>{</div><div id="s10-e1-1-15" class="abs s10-e1-c1" style="left:1100px;top:536px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">15</span>    int i;</div><div id="s10-e1-1-16" class="abs s10-e1-c1" style="left:1100px;top:560px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">16</span>    for(i = 0; i &lt; 10; i++)</div><div id="s10-e1-1-17" class="abs s10-e1-c1" style="left:1100px;top:584px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">17</span>    {</div><div id="s10-e1-1-18" class="abs s10-e1-c1" style="left:1100px;top:608px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">18</span>        printf(&quot;%d\n&quot;, foo);</div><div id="s10-e1-1-19" class="abs s10-e1-c1" style="left:1100px;top:632px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">19</span>    }</div><div id="s10-e1-1-20" class="abs s10-e1-c1" style="left:1100px;top:656px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">20</span>}</div><div id="s10-e1-1-21" class="abs s10-e1-c1" style="left:1100px;top:680px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">21</span> </div><div id="s10-e1-1-22" class="abs s10-e1-c1" style="left:1100px;top:704px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">22</span>int main(int argc, char **argv)</div><div id="s10-e1-1-23" class="abs s10-e1-c1" style="left:1100px;top:728px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">23</span>{</div><div id="s10-e1-1-24" class="abs s10-e1-c1" style="left:1100px;top:752px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">24</span>    frobnitz(fib(10));</div><div id="s10-e1-1-25" class="abs s10-e1-c1" style="left:1100px;top:776px;width:620px;height:24px;padding-left:12px;border-radius:6px;white-space:pre;overflow:hidden;font:500 17px/24px var(--mono);color:#2e323c;opacity:0"><span style="color:#625b4f;display:inline-block;width:34px">25</span>}</div></div>
+<div id="s10-e2" class="chip d " style="left:1440px;top:140px;width:320px;height:50px;font:600 22px/1.15 var(--mono);border-color:#2a5e88;background:rgba(47,104,150,0.11);color:#2a5e88;"><span>Bram Cohen</span></div>
+<div id="s10-e3" class="chip d " style="left:900px;top:790px;width:520px;height:56px;font:600 24px/1.15 var(--mono);border-color:#11655f;background:rgba(31,127,121,0.11);color:#11655f;"><span>8 unique → 7 anchors in order</span></div>
+</div></div></div><div class="yt-cm-defocus" id="s10-defocus"></div>
+
+</div>
+<script>
+
+const WORDS = ["Bram", "Cohen,", "the", "creator", "of", "BitTorrent,", "suggested", "a", "different", "starting", "point,", "called", "patience", "diff.", "Ignore", "the", "common", "lines", "like", "braces", "at", "first.", "Look", "only", "for", "lines", "that", "appear", "exactly", "once", "in", "the", "old", "file", "and", "exactly", "once", "in", "the", "new", "one.", "Those", "are", "distinctive,", "so", "they", "are", "probably", "the", "same", "line.", "Here", "there", "are", "eight.", "Keep", "the", "longest", "run", "of", "them", "that", "stays", "in", "the", "same", "order", "on", "both", "sides,", "seven", "anchors,", "then", "diff", "the", "gaps", "between", "anchors", "the", "same", "way."];
+const WPS = 2.6;
+const WT = [0.4, 0.67, 1.14, 1.34, 1.81, 1.93, 2.98, 3.52, 3.58, 4.15, 4.6, 5.05, 5.43, 5.98, 6.85, 7.13, 7.39, 7.92, 8.37, 8.71, 9.25, 9.41, 10.15, 10.2, 10.53, 10.72, 11.15, 11.41, 11.87, 12.48, 12.67, 12.81, 13.03, 13.25, 13.65, 13.87, 14.55, 14.93, 15.06, 15.31, 15.6, 16.45, 16.53, 16.73, 17.59, 17.71, 17.97, 18.18, 18.78, 18.91, 19.27, 19.95, 19.98, 20.33, 20.54, 21.35, 21.39, 21.61, 22.12, 22.35, 22.48, 22.76, 23.07, 23.42, 23.67, 23.78, 24.17, 24.44, 24.6, 24.86, 25.55, 25.69, 26.4, 26.66, 26.92, 27.12, 27.38, 27.88, 28.37, 28.5, 28.8]; // real word start times from the narration, or null (then estimated from WPS)
+const LEAD = 0.4;
+const NORM = WORDS.map((w) => w.toLowerCase().replace(/[^a-z0-9']+/g, ""));
+function at(phrase, nth) {
+  const q = phrase.toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z0-9']+/g, "")).filter(Boolean);
+  let hit = 0;
+  for (let i = 0; i + q.length <= NORM.length; i++) {
+    let ok = true;
+    for (let j = 0; j < q.length; j++) if (NORM[i + j] !== q[j]) { ok = false; break; }
+    if (ok) { if (hit === (nth || 0)) return WT ? WT[i] : LEAD + i / WPS; hit++; }
+  }
+  throw new Error("cue not found in narration: " + phrase);
+}
+const tl = gsap.timeline({ paused: true });
+function show(sel, t, o) {
+  o = o || {};
+  return tl.fromTo(sel, { opacity: 0, y: o.y === undefined ? 18 : o.y, x: o.x || 0 },
+    { opacity: 1, y: 0, x: 0, duration: o.d || 0.5, ease: "power3.out" }, t);
+}
+function hide(sel, t, d) {
+  return tl.to(sel, { opacity: 0, duration: d || 0.4, ease: "power2.in" }, t);
+}
+// yt-camera-move (HyperFrames registry): punch-in / camera move on a wrapper, reset, and an edge-defocus pulse
+function ytCameraMove(tl, target, at, opts) {
+  opts = opts || {};
+  var dur = opts.dur === undefined ? 1.2 : opts.dur;
+  gsap.set(target, { transformPerspective: 1200, transformOrigin: opts.origin || "50% 50%" });
+  tl.to(target, { scale: 1 + (opts.zoom === undefined ? 0.11 : opts.zoom), x: opts.slideX || 0, y: opts.slideY || 0,
+    rotationX: opts.tilt || 0, rotationY: opts.pan || 0, rotation: opts.roll || 0, duration: dur, ease: opts.ease || "power2.inOut" }, at);
+}
+function ytCameraReset(tl, target, at, opts) {
+  opts = opts || {};
+  tl.to(target, { scale: 1, x: 0, y: 0, rotationX: 0, rotationY: 0, rotation: 0, duration: opts.dur === undefined ? 1.2 : opts.dur,
+    ease: opts.ease || "power2.inOut" }, at);
+}
+function ytDefocusPulse(tl, target, at, dur) {
+  dur = dur === undefined ? 1.2 : dur;
+  tl.to(target, { opacity: 1, duration: dur * 0.45, ease: "power2.out" }, at);
+  tl.to(target, { opacity: 0, duration: dur * 0.55, ease: "power2.in" }, at + dur * 0.45);
+}
+
+function decodeText(sel, finalText, t, dur) {
+  const el = document.querySelector(sel); const G = "0123456789abcdef"; const n = finalText.length; const p = { v: 0 };
+  tl.fromTo(p, { v: 0 }, { v: 1, duration: dur, ease: "none", onUpdate: () => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const f = 0.25 + 0.75 * i / Math.max(1, n - 1); const ch = finalText[i];
+      s += (p.v >= f || ch === " ") ? ch : G[(i * 7 + Math.floor(p.v * 48) + ch.charCodeAt(0)) % 16];
+    }
+    el.textContent = s; } }, t);
+}
+
+const DUR = 30.4;
+tl.fromTo("#s10-glow", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 1.6, ease: "sine.out" }, 0);
+tl.to("#s10-glow", { scale: 1.06, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 10 }, 1.6);
+tl.fromTo("#s10-cam", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0);
+tl.fromTo("#s10-drift", { scale: 1, x: 0 }, { scale: 1.035, x: -18, duration: DUR, ease: "sine.inOut" }, 0);
+tl.to("#s10-cam", { opacity: 0, scale: 1.2, filter: "blur(12px)", duration: 0.45, ease: "power2.in" }, DUR - 0.45);
+
+tl.fromTo(".s10-e1-c0", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.02 }, (at("suggested a different starting point", 0)) + 0.0);
+tl.fromTo(".s10-e1-c1", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.02 }, (at("suggested a different starting point", 0)) + 0.15);
+tl.fromTo(".s10-e1-t", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at("suggested a different starting point", 0));
+tl.to("#s10-e1-0-2, #s10-e1-0-5, #s10-e1-0-8, #s10-e1-0-11, #s10-e1-0-12, #s10-e1-0-13, #s10-e1-0-15, #s10-e1-0-17, #s10-e1-0-19, #s10-e1-0-21, #s10-e1-0-22, #s10-e1-0-24, #s10-e1-0-26", { backgroundColor: "rgba(125,118,104,0.08)", color: "#625b4f", duration: 0.3, stagger: 0.03 }, at("like braces at first", 0));
+tl.to("#s10-e1-0-2, #s10-e1-0-5, #s10-e1-0-8, #s10-e1-0-11, #s10-e1-0-12, #s10-e1-0-13, #s10-e1-0-15, #s10-e1-0-17, #s10-e1-0-19, #s10-e1-0-21, #s10-e1-0-22, #s10-e1-0-24, #s10-e1-0-26", { backgroundColor: "rgba(0,0,0,0)", color: "#2e323c", duration: 0.3 }, at("Look only for lines", 0));
+tl.to("#s10-e1-1-2, #s10-e1-1-4, #s10-e1-1-6, #s10-e1-1-8, #s10-e1-1-10, #s10-e1-1-11, #s10-e1-1-14, #s10-e1-1-17, #s10-e1-1-19, #s10-e1-1-20, #s10-e1-1-21, #s10-e1-1-23, #s10-e1-1-25", { backgroundColor: "rgba(125,118,104,0.08)", color: "#625b4f", duration: 0.3, stagger: 0.03 }, at("like braces at first", 0));
+tl.to("#s10-e1-1-2, #s10-e1-1-4, #s10-e1-1-6, #s10-e1-1-8, #s10-e1-1-10, #s10-e1-1-11, #s10-e1-1-14, #s10-e1-1-17, #s10-e1-1-19, #s10-e1-1-20, #s10-e1-1-21, #s10-e1-1-23, #s10-e1-1-25", { backgroundColor: "rgba(0,0,0,0)", color: "#2e323c", duration: 0.3 }, at("Look only for lines", 0));
+tl.to("#s10-e1-0-1, #s10-e1-0-3, #s10-e1-0-4, #s10-e1-0-6, #s10-e1-0-7, #s10-e1-0-10, #s10-e1-0-20, #s10-e1-0-23", { backgroundColor: "rgba(201,138,30,0.33)", color: "#8a5a08", duration: 0.3, stagger: 0.03 }, at("appear exactly once", 0));
+tl.to("#s10-e1-1-1, #s10-e1-1-12, #s10-e1-1-13, #s10-e1-1-15, #s10-e1-1-16, #s10-e1-1-18, #s10-e1-1-9, #s10-e1-1-22", { backgroundColor: "rgba(201,138,30,0.33)", color: "#8a5a08", duration: 0.3, stagger: 0.03 }, at("exactly once in the new", 0));
+tl.set("#s10-e1-l0-0", { opacity: 0.6 }, (at("Here there are eight", 0)) + 0.00);
+tl.fromTo("#s10-e1-l0-0", { strokeDashoffset: 385 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, (at("Here there are eight", 0)) + 0.00);
+tl.set("#s10-e1-l0-1", { opacity: 0.6 }, (at("Here there are eight", 0)) + 0.12);
+tl.fromTo("#s10-e1-l0-1", { strokeDashoffset: 468 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, (at("Here there are eight", 0)) + 0.12);
+tl.set("#s10-e1-l0-2", { opacity: 0.6 }, (at("Here there are eight", 0)) + 0.24);
+tl.fromTo("#s10-e1-l0-2", { strokeDashoffset: 468 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, (at("Here there are eight", 0)) + 0.24);
+tl.set("#s10-e1-l0-3", { opacity: 0.6 }, (at("Here there are eight", 0)) + 0.36);
+tl.fromTo("#s10-e1-l0-3", { strokeDashoffset: 468 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, (at("Here there are eight", 0)) + 0.36);
+tl.set("#s10-e1-l0-4", { opacity: 0.6 }, (at("Here there are eight", 0)) + 0.48);
+tl.fromTo("#s10-e1-l0-4", { strokeDashoffset: 468 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, (at("Here there are eight", 0)) + 0.48);
+tl.set("#s10-e1-l0-5", { opacity: 0.6 }, (at("Here there are eight", 0)) + 0.60);
+tl.fromTo("#s10-e1-l0-5", { strokeDashoffset: 451 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, (at("Here there are eight", 0)) + 0.60);
+tl.set("#s10-e1-l0-6", { opacity: 0.6 }, (at("Here there are eight", 0)) + 0.72);
+tl.fromTo("#s10-e1-l0-6", { strokeDashoffset: 503 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, (at("Here there are eight", 0)) + 0.72);
+tl.set("#s10-e1-l0-7", { opacity: 0.6 }, (at("Here there are eight", 0)) + 0.84);
+tl.fromTo("#s10-e1-l0-7", { strokeDashoffset: 386 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, (at("Here there are eight", 0)) + 0.84);
+tl.to(".s10-e1-L0", { opacity: 0, duration: 0.3 }, at("seven anchors", 0));
+tl.set("#s10-e1-l1-0", { opacity: 0.85 }, (at("seven anchors", 0)) + 0.00);
+tl.fromTo("#s10-e1-l1-0", { strokeDashoffset: 385 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, (at("seven anchors", 0)) + 0.00);
+tl.set("#s10-e1-l1-1", { opacity: 0.85 }, (at("seven anchors", 0)) + 0.12);
+tl.fromTo("#s10-e1-l1-1", { strokeDashoffset: 468 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, (at("seven anchors", 0)) + 0.12);
+tl.set("#s10-e1-l1-2", { opacity: 0.85 }, (at("seven anchors", 0)) + 0.24);
+tl.fromTo("#s10-e1-l1-2", { strokeDashoffset: 468 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, (at("seven anchors", 0)) + 0.24);
+tl.set("#s10-e1-l1-3", { opacity: 0.85 }, (at("seven anchors", 0)) + 0.36);
+tl.fromTo("#s10-e1-l1-3", { strokeDashoffset: 468 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, (at("seven anchors", 0)) + 0.36);
+tl.set("#s10-e1-l1-4", { opacity: 0.85 }, (at("seven anchors", 0)) + 0.48);
+tl.fromTo("#s10-e1-l1-4", { strokeDashoffset: 468 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, (at("seven anchors", 0)) + 0.48);
+tl.set("#s10-e1-l1-5", { opacity: 0.85 }, (at("seven anchors", 0)) + 0.60);
+tl.fromTo("#s10-e1-l1-5", { strokeDashoffset: 451 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, (at("seven anchors", 0)) + 0.60);
+tl.set("#s10-e1-l1-6", { opacity: 0.85 }, (at("seven anchors", 0)) + 0.72);
+tl.fromTo("#s10-e1-l1-6", { strokeDashoffset: 386 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, (at("seven anchors", 0)) + 0.72);
+tl.fromTo("#s10-e2", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("Bram Cohen", 0));
+tl.fromTo("#s10-e3", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.6)" }, at("seven anchors", 0));
+
+
+tl.set({}, {}, DUR);
+window.__timelines["s10"] = tl;
+</script>
+</template>

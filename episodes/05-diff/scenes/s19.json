@@ -1,0 +1,58 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 170,
+   "w": 1600,
+   "size": 30,
+   "title": "~/app",
+   "at": "Change an image",
+   "lines": [
+    {
+     "cmd": "git diff logo.png",
+     "at": "Change an image"
+    },
+    {
+     "print": "Binary files a/logo.png and b/logo.png differ",
+     "tone": "blob",
+     "at": "says binary files differ"
+    },
+    {
+     "cmd": "git diff --stat logo.png",
+     "at": "and stat gives the sizes"
+    },
+    {
+     "print": "logo.png | Bin 128 -> 136 bytes",
+     "tone": "blob",
+     "at": "and stat gives the sizes",
+     "delay": 0.5
+    }
+   ]
+  },
+  {
+   "type": "split",
+   "y": 480,
+   "h": 260,
+   "at": "Deltas for storage",
+   "left": {
+    "title": "deltas",
+    "lines": [
+     "for storage (episode 02)",
+     "copy + insert, bytes"
+    ],
+    "tone": "ref",
+    "at": "Deltas for storage"
+   },
+   "right": {
+    "title": "diffs",
+    "lines": [
+     "for people (this episode)",
+     "keep · delete · insert, lines"
+    ],
+    "tone": "green",
+    "at": "diffs for people"
+   }
+  }
+ ]
+}

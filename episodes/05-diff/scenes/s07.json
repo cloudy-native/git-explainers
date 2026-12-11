@@ -1,0 +1,178 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 170,
+   "w": 900,
+   "size": 28,
+   "title": "~/letters",
+   "at": "give the same two files",
+   "lines": [
+    {
+     "cmd": "git diff --no-index a.txt b.txt",
+     "at": "give the same two files"
+    },
+    {
+     "print": "@@ -1,7 +1,6 @@",
+     "tone": "ref",
+     "at": "The result has five",
+     "delay": 0.0
+    },
+    {
+     "print": "-A",
+     "tone": "red",
+     "at": "The result has five",
+     "delay": 0.1
+    },
+    {
+     "print": "-B",
+     "tone": "red",
+     "at": "The result has five",
+     "delay": 0.2
+    },
+    {
+     "print": " C",
+     "tone": "ink",
+     "at": "The result has five",
+     "delay": 0.3
+    },
+    {
+     "print": "-A",
+     "tone": "red",
+     "at": "The result has five",
+     "delay": 0.4
+    },
+    {
+     "print": " B",
+     "tone": "ink",
+     "at": "The result has five",
+     "delay": 0.5
+    },
+    {
+     "print": "+A",
+     "tone": "green",
+     "at": "The result has five",
+     "delay": 0.6
+    },
+    {
+     "print": " B",
+     "tone": "ink",
+     "at": "The result has five",
+     "delay": 0.7
+    },
+    {
+     "print": " A",
+     "tone": "ink",
+     "at": "The result has five",
+     "delay": 0.8
+    },
+    {
+     "print": "+C",
+     "tone": "green",
+     "at": "The result has five",
+     "delay": 0.9
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 1120,
+   "y": 170,
+   "w": 640,
+   "size": 28,
+   "title": "the path we traced",
+   "prompt": "# ",
+   "at": "not quite the same script",
+   "lines": [
+    {
+     "cmd": "Myers, by hand",
+     "at": "not quite the same script"
+    },
+    {
+     "print": "-A",
+     "tone": "red",
+     "at": "not quite the same script",
+     "delay": 0.0
+    },
+    {
+     "print": "-B",
+     "tone": "red",
+     "at": "not quite the same script",
+     "delay": 0.1
+    },
+    {
+     "print": " C",
+     "tone": "ink",
+     "at": "not quite the same script",
+     "delay": 0.2
+    },
+    {
+     "print": "+B",
+     "tone": "green",
+     "at": "not quite the same script",
+     "delay": 0.30000000000000004
+    },
+    {
+     "print": " A",
+     "tone": "ink",
+     "at": "not quite the same script",
+     "delay": 0.4
+    },
+    {
+     "print": " B",
+     "tone": "ink",
+     "at": "not quite the same script",
+     "delay": 0.5
+    },
+    {
+     "print": "-B",
+     "tone": "red",
+     "at": "not quite the same script",
+     "delay": 0.6000000000000001
+    },
+    {
+     "print": " A",
+     "tone": "ink",
+     "at": "not quite the same script",
+     "delay": 0.7000000000000001
+    },
+    {
+     "print": "+C",
+     "tone": "green",
+     "at": "not quite the same script",
+     "delay": 0.8
+    }
+   ]
+  },
+  {
+   "type": "strip",
+   "x": 160,
+   "y": 760,
+   "w": 420,
+   "h": 70,
+   "gap": 30,
+   "size": 28,
+   "tokens": [
+    "git: 5 edits",
+    "Myers: 5 edits"
+   ],
+   "tones": [
+    "green",
+    "green"
+   ],
+   "at": "exactly as Myers predicts"
+  },
+  {
+   "type": "chip",
+   "x": 1080,
+   "y": 760,
+   "w": 680,
+   "h": 70,
+   "size": 26,
+   "text": "equally short, *different* script",
+   "tone": "blob",
+   "at": "When several edit scripts"
+  }
+ ]
+}

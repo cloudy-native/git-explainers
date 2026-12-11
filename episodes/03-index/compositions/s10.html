@@ -238,15 +238,7 @@ em {
 <div id="s10-e7" class="panel d" style="left:160px;top:560px;width:785px;height:170px;border-color:#a83a22;background:rgba(196,73,46,0.11)"><div class="abs" style="left:26px;top:22px;width:733px;font:700 32px/1.1 var(--mono);color:#a83a22">suspicious entry</div><div class="abs" style="left:26px;top:72px;width:733px;font:400 26px/1.35 var(--sans);color:#4a4e58">timestamp not clearly older than .git/index</div></div>
 <div id="s10-e8" class="panel d" style="left:975px;top:560px;width:785px;height:170px;border-color:#11655f;background:rgba(31,127,121,0.11)"><div class="abs" style="left:26px;top:22px;width:733px;font:700 32px/1.1 var(--mono);color:#11655f">→ compare content</div><div class="abs" style="left:26px;top:72px;width:733px;font:400 26px/1.35 var(--sans);color:#4a4e58">correctness first, speed second</div></div>
 </div></div></div><div class="yt-cm-defocus" id="s10-defocus"></div>
-<div class="sub" id="s10-sub0"><span>There is a catch, with a wonderful name: racy git.</span></div>
-<div class="sub" id="s10-sub1"><span>Timestamps have limited precision.</span></div>
-<div class="sub" id="s10-sub2"><span>If you edit a file in the very same instant git writes</span></div>
-<div class="sub" id="s10-sub3"><span>the index, the timestamp can match even though the content changed.</span></div>
-<div class="sub" id="s10-sub4"><span>Git guards against this.</span></div>
-<div class="sub" id="s10-sub5"><span>Any entry whose timestamp is not clearly older than the index file</span></div>
-<div class="sub" id="s10-sub6"><span>itself is treated as suspicious,</span></div>
-<div class="sub" id="s10-sub7"><span>and its content is actually compared.</span></div>
-<div class="sub" id="s10-sub8"><span>Correctness first, speed second.</span></div>
+
 </div>
 <script>
 
@@ -324,15 +316,7 @@ tl.fromTo("#s10-e6", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, sca
 tl.fromTo("#s10-e7", { opacity: 0, rotationX: -70, y: 40, transformPerspective: 1200, transformOrigin: "50% 0%" }, { opacity: 1, rotationX: 0, y: 0, duration: 0.6, ease: "back.out(1.4)" }, at("Any entry whose timestamp", 0));
 tl.fromTo("#s10-e8", { opacity: 0, rotationX: -70, y: 40, transformPerspective: 1200, transformOrigin: "50% 0%" }, { opacity: 1, rotationX: 0, y: 0, duration: 0.6, ease: "back.out(1.4)" }, at("its content is actually compared", 0));
 
-tl.fromTo("#s10-sub0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 0.400);tl.to("#s10-sub0", { opacity: 0, duration: 0.12, ease: "none" }, 0.600);
-tl.fromTo("#s10-sub1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 0.436);tl.to("#s10-sub1", { opacity: 0, duration: 0.12, ease: "none" }, 0.636);
-tl.fromTo("#s10-sub2", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 0.460);tl.to("#s10-sub2", { opacity: 0, duration: 0.12, ease: "none" }, 3.430);
-tl.fromTo("#s10-sub3", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 3.600);tl.to("#s10-sub3", { opacity: 0, duration: 0.12, ease: "none" }, 7.600);
-tl.fromTo("#s10-sub4", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 7.770);tl.to("#s10-sub4", { opacity: 0, duration: 0.12, ease: "none" }, 9.150);
-tl.fromTo("#s10-sub5", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 9.460);tl.to("#s10-sub5", { opacity: 0, duration: 0.12, ease: "none" }, 12.920);
-tl.fromTo("#s10-sub6", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 13.090);tl.to("#s10-sub6", { opacity: 0, duration: 0.12, ease: "none" }, 14.820);
-tl.fromTo("#s10-sub7", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 14.990);tl.to("#s10-sub7", { opacity: 0, duration: 0.12, ease: "none" }, 17.230);
-tl.fromTo("#s10-sub8", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 17.400);tl.to("#s10-sub8", { opacity: 0, duration: 0.12, ease: "none" }, 20.230);
+
 tl.set({}, {}, DUR);
 window.__timelines["s10"] = tl;
 </script>

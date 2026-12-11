@@ -1,0 +1,212 @@
+{
+ "els": [
+  {
+   "type": "term",
+   "x": 160,
+   "y": 200,
+   "w": 780,
+   "size": 24,
+   "title": "without the heuristic",
+   "at": 0.3,
+   "dim": "git slides each block",
+   "lines": [
+    {
+     "print": "@@ -4,6 +4,10 @@ ROUTES = [",
+     "tone": "ref",
+     "at": 0.3,
+     "delay": 0.0
+    },
+    {
+     "print": "         \"view\": home,",
+     "tone": "ink",
+     "at": 0.3,
+     "delay": 0.02
+    },
+    {
+     "print": "     },",
+     "tone": "ink",
+     "at": 0.3,
+     "delay": 0.04
+    },
+    {
+     "print": "     {",
+     "tone": "ink",
+     "at": 0.3,
+     "delay": 0.06
+    },
+    {
+     "print": "+        \"path\": \"/blog\",",
+     "tone": "green",
+     "at": 0.3,
+     "delay": 0.08
+    },
+    {
+     "print": "+        \"view\": blog,",
+     "tone": "green",
+     "at": 0.3,
+     "delay": 0.1
+    },
+    {
+     "print": "+    },",
+     "tone": "green",
+     "at": 0.3,
+     "delay": 0.12
+    },
+    {
+     "print": "+    {",
+     "tone": "green",
+     "at": 0.3,
+     "delay": 0.14
+    },
+    {
+     "print": "         \"path\": \"/about\",",
+     "tone": "ink",
+     "at": 0.3,
+     "delay": 0.16
+    },
+    {
+     "print": "         \"view\": about,",
+     "tone": "ink",
+     "at": 0.3,
+     "delay": 0.18
+    },
+    {
+     "print": "     },",
+     "tone": "ink",
+     "at": 0.3,
+     "delay": 0.2
+    }
+   ]
+  },
+  {
+   "type": "term",
+   "x": 980,
+   "y": 200,
+   "w": 780,
+   "size": 24,
+   "title": "git 2.14+ (default)",
+   "at": "git slides each block",
+   "lines": [
+    {
+     "print": "@@ -3,6 +3,10 @@ ROUTES = [",
+     "tone": "ref",
+     "at": "git slides each block",
+     "delay": 0.0
+    },
+    {
+     "print": "         \"path\": \"/home\",",
+     "tone": "ink",
+     "at": "git slides each block",
+     "delay": 0.05
+    },
+    {
+     "print": "         \"view\": home,",
+     "tone": "ink",
+     "at": "git slides each block",
+     "delay": 0.1
+    },
+    {
+     "print": "     },",
+     "tone": "ink",
+     "at": "git slides each block",
+     "delay": 0.15
+    },
+    {
+     "print": "+    {",
+     "tone": "green",
+     "at": "git slides each block",
+     "delay": 0.2,
+     "hl": [
+      {
+       "at": "begins at its own opening",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "print": "+        \"path\": \"/blog\",",
+     "tone": "green",
+     "at": "git slides each block",
+     "delay": 0.25,
+     "hl": [
+      {
+       "at": "begins at its own opening",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "print": "+        \"view\": blog,",
+     "tone": "green",
+     "at": "git slides each block",
+     "delay": 0.3,
+     "hl": [
+      {
+       "at": "begins at its own opening",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "print": "+    },",
+     "tone": "green",
+     "at": "git slides each block",
+     "delay": 0.35,
+     "hl": [
+      {
+       "at": "begins at its own opening",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "print": "     {",
+     "tone": "ink",
+     "at": "git slides each block",
+     "delay": 0.4
+    },
+    {
+     "print": "         \"path\": \"/about\",",
+     "tone": "ink",
+     "at": "git slides each block",
+     "delay": 0.45
+    },
+    {
+     "print": "         \"view\": about,",
+     "tone": "ink",
+     "at": "git slides each block",
+     "delay": 0.5
+    }
+   ]
+  },
+  {
+   "type": "chip",
+   "x": 160,
+   "y": 140,
+   "w": 600,
+   "h": 46,
+   "size": 22,
+   "text": "scored by indentation + blank lines",
+   "tone": "tree",
+   "at": "It scores every position"
+  },
+  {
+   "type": "strip",
+   "x": 980,
+   "y": 720,
+   "w": 380,
+   "h": 64,
+   "gap": 20,
+   "size": 24,
+   "tokens": [
+    "2.11: added",
+    "2.14: default"
+   ],
+   "tones": [
+    "muted",
+    "green"
+   ],
+   "at": "The heuristic arrived"
+  }
+ ]
+}

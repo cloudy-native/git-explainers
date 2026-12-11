@@ -1,0 +1,108 @@
+{
+ "title": "How Git Works 05: Diff algorithms",
+ "format": "landscape",
+ "wps": 2.6,
+ "lead": 0.4,
+ "tail": 1.2,
+ "mark": "How Git Works",
+ "facts": "../../demo/out/ep05.json",
+ "notes": "Script approved 2026-12-05 (user: 'ep05 is great. render final with VO and no burnedin captions but yes .srt'). Narrated with Fish (6213fa0a...), no burned-in subtitles; the .srt carries captions. Silent captioned draft snapshots in out/snap-r1, snap-r2.",
+ "scenes": [
+  {
+   "id": "s01",
+   "yt_chapter": "Welcome"
+  },
+  {
+   "id": "s02",
+   "yt_chapter": "Snapshots, not diffs"
+  },
+  {
+   "id": "s03",
+   "yt_chapter": "What a diff is"
+  },
+  {
+   "id": "s04",
+   "yt_chapter": "The edit graph"
+  },
+  {
+   "id": "s05",
+   "yt_chapter": "Myers: one edit at a time"
+  },
+  {
+   "id": "s06",
+   "yt_chapter": "Snakes are free"
+  },
+  {
+   "id": "s07",
+   "yt_chapter": "Checking with git"
+  },
+  {
+   "id": "s08",
+   "yt_chapter": "Reading a hunk"
+  },
+  {
+   "id": "s09",
+   "yt_chapter": "Short but wrong"
+  },
+  {
+   "id": "s10",
+   "yt_chapter": "Patience"
+  },
+  {
+   "id": "s11",
+   "yt_chapter": "Same size, better story"
+  },
+  {
+   "id": "s12",
+   "yt_chapter": "Histogram"
+  },
+  {
+   "id": "s13",
+   "yt_chapter": "Four algorithms"
+  },
+  {
+   "id": "s14",
+   "yt_chapter": "Sliders"
+  },
+  {
+   "id": "s15",
+   "yt_chapter": "The indent heuristic"
+  },
+  {
+   "id": "s16",
+   "yt_chapter": "Word diff"
+  },
+  {
+   "id": "s17",
+   "yt_chapter": "Which files changed?"
+  },
+  {
+   "id": "s18",
+   "yt_chapter": "Renames"
+  },
+  {
+   "id": "s19",
+   "yt_chapter": "Binary files"
+  },
+  {
+   "id": "s20",
+   "yt_chapter": "Recap"
+  }
+ ],
+ "captions": false,
+ "audio": false,
+ "voice": {
+  "provider": "fish",
+  "style_tags": [
+   "[upbeat, confident]",
+   "[intrigued]",
+   "[bright, brisk]",
+   "[emphatic, punchy]",
+   "[warm, energetic]"
+  ],
+  "notes": "Same Fish clone and style tags as whambam-explainer (approved there 2026-11-17).",
+  "pronounce": {
+   "JGit": "J git"
+  }
+ }
+}

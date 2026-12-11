@@ -241,18 +241,7 @@ em {
 <div id="s04-e10" class="obj d" style="left:1000px;top:420px;width:760px;height:132px;border-color:#8a5a08"><div class="abs" style="left:0;top:0;width:760px;height:58px;background:rgba(201,138,30,0.13);border-bottom:2px solid #8a5a08"></div><div class="abs objtype" style="left:20px;top:13px;background:#8a5a08">BLOB</div><div class="abs" style="left:130px;top:0;height:58px;display:flex;align-items:center;font:600 26px/1 var(--mono);color:#2e323c;white-space:nowrap">ac4b817 · written now</div><div id="s04-e10-l0" class="abs" style="left:22px;top:72px;width:716px;white-space:pre;overflow:hidden;font:400 26px/38px var(--mono);color:#2e323c">    return &#x27;Hello, &#x27; + name</div></div>
 <div id="s04-e11" class="note d" style="left:160px;top:700px;width:1600px;text-align:left;font:700 40px/1.15 var(--sans);letter-spacing:-0.02em;color:#2e323c"><span class="w" style="display:inline-block">Staging</span> <span class="w" style="display:inline-block">=</span> <span class="w" style="display:inline-block">write</span> <span class="w" style="display:inline-block">a</span> <span class="w" style="display:inline-block">blob,</span> <span class="w" style="display:inline-block"><em>point the index at it</em></span><span class="w" style="display:inline-block">.</span></div>
 </div></div></div><div class="yt-cm-defocus" id="s04-defocus"></div>
-<div class="sub" id="s04-sub0"><span>Run git add.</span></div>
-<div class="sub" id="s04-sub1"><span>Two things happen.</span></div>
-<div class="sub" id="s04-sub2"><span>Git hashes the file and writes it into the object store as</span></div>
-<div class="sub" id="s04-sub3"><span>a new blob, right away,</span></div>
-<div class="sub" id="s04-sub4"><span>before any commit.</span></div>
-<div class="sub" id="s04-sub5"><span>Then it updates the index entry for greet dot py to point</span></div>
-<div class="sub" id="s04-sub6"><span>at that blob.</span></div>
-<div class="sub" id="s04-sub7"><span>Status now shows M and then a space:</span></div>
-<div class="sub" id="s04-sub8"><span>the index differs from HEAD,</span></div>
-<div class="sub" id="s04-sub9"><span>and the working tree matches the index.</span></div>
-<div class="sub" id="s04-sub10"><span>That is all staging is:</span></div>
-<div class="sub" id="s04-sub11"><span>writing a blob, and pointing the index at it.</span></div>
+
 </div>
 <script>
 
@@ -335,18 +324,7 @@ tl.fromTo("#s04-e10 [id^=s04-e10-l]", { opacity: 0, x: -24 }, { opacity: 1, x: 0
 tl.set("#s04-e11", { opacity: 1 }, at("That is all staging is", 0));
 tl.fromTo("#s04-e11 .w", { opacity: 0, x: 70, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out", stagger: 0.07 }, at("That is all staging is", 0));
 
-tl.fromTo("#s04-sub0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 0.450);tl.to("#s04-sub0", { opacity: 0, duration: 0.12, ease: "none" }, 1.800);
-tl.fromTo("#s04-sub1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 1.970);tl.to("#s04-sub1", { opacity: 0, duration: 0.12, ease: "none" }, 3.060);
-tl.fromTo("#s04-sub2", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 3.350);tl.to("#s04-sub2", { opacity: 0, duration: 0.12, ease: "none" }, 6.400);
-tl.fromTo("#s04-sub3", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 6.570);tl.to("#s04-sub3", { opacity: 0, duration: 0.12, ease: "none" }, 8.160);
-tl.fromTo("#s04-sub4", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 8.330);tl.to("#s04-sub4", { opacity: 0, duration: 0.12, ease: "none" }, 10.090);
-tl.fromTo("#s04-sub5", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 10.260);tl.to("#s04-sub5", { opacity: 0, duration: 0.12, ease: "none" }, 13.550);
-tl.fromTo("#s04-sub6", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 13.720);tl.to("#s04-sub6", { opacity: 0, duration: 0.12, ease: "none" }, 14.710);
-tl.fromTo("#s04-sub7", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 14.880);tl.to("#s04-sub7", { opacity: 0, duration: 0.12, ease: "none" }, 17.370);
-tl.fromTo("#s04-sub8", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 17.540);tl.to("#s04-sub8", { opacity: 0, duration: 0.12, ease: "none" }, 19.230);
-tl.fromTo("#s04-sub9", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 19.450);tl.to("#s04-sub9", { opacity: 0, duration: 0.12, ease: "none" }, 21.770);
-tl.fromTo("#s04-sub10", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 21.940);tl.to("#s04-sub10", { opacity: 0, duration: 0.12, ease: "none" }, 23.210);
-tl.fromTo("#s04-sub11", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 23.380);tl.to("#s04-sub11", { opacity: 0, duration: 0.12, ease: "none" }, 25.860);
+
 tl.set({}, {}, DUR);
 window.__timelines["s04"] = tl;
 </script>

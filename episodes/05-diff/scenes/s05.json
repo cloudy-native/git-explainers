@@ -1,0 +1,174 @@
+{
+ "els": [
+  {
+   "type": "editgraph",
+   "x": 760,
+   "y": 290,
+   "cell": 84,
+   "a": "ABCABBA",
+   "b": "CBABAC",
+   "at": 0.3,
+   "diag_at": 0.6,
+   "fronts": [
+    {
+     "pts": [
+      [
+       0,
+       0
+      ]
+     ],
+     "label": "D=0",
+     "tone": "blob",
+     "at": "With zero edits"
+    },
+    {
+     "pts": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "label": "D=1",
+     "tone": "blob",
+     "at": "Then with one"
+    },
+    {
+     "pts": [
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "label": "D=2",
+     "tone": "blob",
+     "at": "then two"
+    },
+    {
+     "pts": [
+      [
+       3,
+       6
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "label": "D=3",
+     "tone": "blob",
+     "at": "Round after round"
+    },
+    {
+     "pts": [
+      [
+       3,
+       7
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       7,
+       3
+      ]
+     ],
+     "label": "D=4",
+     "tone": "blob",
+     "at": "the frontier spreads"
+    },
+    {
+     "pts": [
+      [
+       3,
+       8
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       7,
+       6
+      ]
+     ],
+     "label": "D=5",
+     "tone": "green",
+     "at": "touches the corner"
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "x": 1430,
+   "y": 300,
+   "w": 340,
+   "size": 26,
+   "gap": 76,
+   "items": [
+    {
+     "mark": "1",
+     "text": "one step → or ↓",
+     "tone": "blob",
+     "at": "try one step right"
+    },
+    {
+     "mark": "2",
+     "text": "slide every diagonal",
+     "tone": "green",
+     "at": "slide down every diagonal"
+    },
+    {
+     "mark": "3",
+     "text": "keep the furthest",
+     "tone": "ref",
+     "at": "Keep only the point"
+    }
+   ]
+  },
+  {
+   "type": "stat",
+   "x": 160,
+   "y": 330,
+   "w": 380,
+   "value": 5,
+   "decimals": 0,
+   "label": "EDITS (D)",
+   "tone": "green",
+   "size": 120,
+   "at": "For our letters that is"
+  }
+ ]
+}

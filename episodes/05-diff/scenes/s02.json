@@ -1,0 +1,124 @@
+{
+ "els": [
+  {
+   "type": "object",
+   "x": 160,
+   "y": 170,
+   "w": 780,
+   "kind": "blob",
+   "title": "greet.py · commit 1",
+   "hash": "56fcf57",
+   "short": 7,
+   "lines": [
+    "def greet(name):",
+    "    return \"Hello, \" + name",
+    "",
+    "",
+    "print(greet(\"world\"))"
+   ],
+   "size": 24,
+   "at": "Ask git for each version"
+  },
+  {
+   "type": "object",
+   "x": 980,
+   "y": 170,
+   "w": 780,
+   "kind": "blob",
+   "title": "greet.py · commit 2",
+   "hash": "46ae0a4",
+   "short": 7,
+   "lines": [
+    "def greet(name):",
+    "    return f\"Hello, {name}!\"",
+    "",
+    "",
+    "print(greet(\"world\"))"
+   ],
+   "size": 24,
+   "at": "two complete blobs",
+   "delay": 0.3
+  },
+  {
+   "type": "chip",
+   "x": 560,
+   "y": 560,
+   "w": 800,
+   "h": 80,
+   "size": 30,
+   "text": "stored: no “line two changed” anywhere",
+   "tone": "muted",
+   "at": "Nowhere in the repository",
+   "strike": false,
+   "out": "takes the two versions"
+  },
+  {
+   "type": "term",
+   "x": 160,
+   "y": 560,
+   "w": 1600,
+   "size": 26,
+   "title": "~/app",
+   "at": "takes the two versions",
+   "lines": [
+    {
+     "cmd": "git diff HEAD~1 HEAD",
+     "at": "takes the two versions"
+    },
+    {
+     "print": "@@ -1,5 +1,5 @@",
+     "tone": "ref",
+     "at": "works out the difference",
+     "delay": 0.0
+    },
+    {
+     "print": " def greet(name):",
+     "tone": "ink",
+     "at": "works out the difference",
+     "delay": 0.08
+    },
+    {
+     "print": "-    return \"Hello, \" + name",
+     "tone": "red",
+     "at": "works out the difference",
+     "delay": 0.16
+    },
+    {
+     "print": "+    return f\"Hello, {name}!\"",
+     "tone": "green",
+     "at": "works out the difference",
+     "delay": 0.24
+    },
+    {
+     "print": " ",
+     "tone": "ink",
+     "at": "works out the difference",
+     "delay": 0.32
+    },
+    {
+     "print": " ",
+     "tone": "ink",
+     "at": "works out the difference",
+     "delay": 0.4
+    },
+    {
+     "print": " print(greet(\"world\"))",
+     "tone": "ink",
+     "at": "works out the difference",
+     "delay": 0.48
+    }
+   ]
+  },
+  {
+   "type": "clear",
+   "at": "A diff is not data"
+  },
+  {
+   "type": "statement",
+   "y": 380,
+   "size": 68,
+   "text": "A diff is an *answer*, not data.",
+   "at": "A diff is not data"
+  }
+ ]
+}
